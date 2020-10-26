@@ -1,8 +1,12 @@
 import React from "react";
-import { Image, View, TextInput, Text, TouchableHighlight } from "react-native";
+import { Image, View, TextInput, Text, TouchableHighlight, KeyboardAvoidingView } from "react-native";
 import login from "../assets/styles/loginStyles";
 export default function LoginSceen({ navigation }) {
   return (
+    <KeyboardAvoidingView
+    behavior={Platform.OS == "ios" ? "padding" : "height"}
+            style={login.container}
+            >
     <View style={login.bgGroundDark}>
       <View style={login.logoLogin}>
         <Image source={require("../assets/images/mpps-logo.png")} />
@@ -25,7 +29,7 @@ export default function LoginSceen({ navigation }) {
         />
       </View>
       <View style={login.contentButonLogin}>
-        <TouchableHighlight onPress={() => navigation.navigate('PrincipalPages')}>
+        <TouchableHighlight onPress={() => navigation.navigate('PrincipalPages')} underlayColor='transparent'>
           <View style={login.buttLogin}>
             <Text style={login.textButoon}>Iniciar</Text>
           </View>
@@ -53,5 +57,6 @@ export default function LoginSceen({ navigation }) {
         <Text style={login.suisText}>SUIS</Text>
       </View>
     </View>
+    </KeyboardAvoidingView>
   );
 }

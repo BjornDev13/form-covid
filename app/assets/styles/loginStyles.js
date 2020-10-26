@@ -1,6 +1,9 @@
 import { Platform, StyleSheet } from "react-native";
 
 const login = StyleSheet.create({
+  container:{
+    flex:1
+  },
   bgGroundDark: {
     flex: 1,
     backgroundColor: "#293241",

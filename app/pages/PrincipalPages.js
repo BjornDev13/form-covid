@@ -9,40 +9,14 @@ import Paginator from "../components/Paginator";
 import DataTable from "../components/dataTable"
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faPowerOff } from '@fortawesome/free-solid-svg-icons';
-
+import dataByDataTable from '../components/dataByDataTAable';
 function PrincipalPages({navigation}) {
-    const dataTable = [
-        { key: "1", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "processing" },
-        { key: "2", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "3", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "4", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "5", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "processing" },
-        { key: "6", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "processing" },
-        { key: "7", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "8", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "9", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "10", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "processing" },
-        { key: "11", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "12", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "13", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "14", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "processing" },
-        { key: "15", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "16", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "17", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "18", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "processing" },
-        { key: "19", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "20", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "21", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "22", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "save" },
-        { key: "23", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "processing" },
-        { key: "24", perso: "PERSONA APELLIDO XX.XXX.XXX", status: "processing" },
-    ]
+    
     return (
         <KeyboardAvoidingView
             behavior={Platform.OS == "ios" ? "padding" : "height"}
             style={principal.container}
         >
-            
                 <View style={principal.bgGroundLight}>
                     <ImageBackground source={require("../assets/images/bgPrincipal.jpg")} style={principal.bgImage}>
                         <View style={principal.btnLogout}>
@@ -63,7 +37,7 @@ function PrincipalPages({navigation}) {
                         </View>
                         <View style={principal.headerTable}>
                             <View style={{ flex: 1, alignItems: "center", }}>
-                                <TouchableHighlight>
+                                <TouchableHighlight onPress={() => navigation.navigate('Form')} underlayColor='transparent'>
                                     <View style={principal.buttonAdd}>
                                         <Text style={principal.textButtonAdd}>Crear Nuevo</Text>
                                     </View>
@@ -88,7 +62,7 @@ function PrincipalPages({navigation}) {
                             <DataTable
                                 styleInfoTable={principal.styleInfoTable}
                                 styleIconTables={principal.styleIconTables}
-                                dataTable={dataTable}
+                                dataTable={dataByDataTable}
                                 styeContItemList={principal.contItemList}
                                 styleItemList={principal.itemList}
                                 styleIconStatusDone={principal.styleIconStatusDone}
