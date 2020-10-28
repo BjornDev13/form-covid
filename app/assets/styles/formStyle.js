@@ -1,4 +1,4 @@
-import { Platform, StyleSheet } from "react-native";
+import { Platform, StyleSheet, Dimensions } from "react-native";
 const Form = StyleSheet.create({
 container:{
     flex:1,
@@ -67,12 +67,12 @@ PaginatorStepsNumberActive:{
  */
 formContent: {
     flex:3,
-    overflow:'scroll',
     width:'100%',
     display:'flex',
     flexDirection:'column',
     justifyContent:'flex-start',
     alignItems:'center',
+    overflow:"scroll"
 },
 /**
  * ? styles btn next and back
@@ -121,10 +121,10 @@ btnBackText:{
  * ? styles by Form 
  */
 Form:{
-    flex:1,
+    flex:3,
     marginTop:10,
     flexDirection:"column",
-    justifyContent: "center",
+    justifyContent: "flex-start",
     alignItems:"center",
     width:'100%',
     zIndex:99
@@ -140,6 +140,19 @@ FormHeadText:{
     fontWeight:"bold",
     color:"#E63946"
 },
+FormSubHead:{
+    display:"flex",
+    flexDirection:"row",
+    justifyContent:"flex-start",
+    alignItems:"flex-start",
+    alignContent:"flex-start"
+},
+FormSubHeadText:{
+    fontSize:14,
+    fontWeight:"bold",
+    color:"#293241",
+    textAlign:"left"
+},
 /**
  * ? style Input
  */
@@ -149,6 +162,15 @@ InputContOne:{
     justifyContent:"space-evenly",
     alignItems:"flex-start",
     width:"100%"
+},
+InputContTwo:{
+    display:"flex",
+    flexDirection:"column",
+    justifyContent:"center",
+    alignItems:"flex-start",
+    width:"49%",
+    //borderColor:"red",
+    //borderWidth:3
 },
 InputLabel: {
     color:"#BBBBBB",
@@ -165,6 +187,22 @@ Input:{
 /**
  * ! end 
  */
+
+
+ /**
+  * ?styled modal drop down
+  */
+DropDownContainer:{
+    width:"100%", 
+    height:50,
+ },
+ DropDown:{
+    backgroundColor:"transparent",
+    borderRadius: null,
+    borderColor:"transparent",
+    
+  }
+
 })
 
 export default Form;

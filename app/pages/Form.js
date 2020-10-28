@@ -9,15 +9,12 @@ import FormStyle from "../assets/styles/formStyle";
 import PaginatorStepForm from '../components/form/PaginatorStepForm';
 import StepOne from '../components/form/StepOne';
 import StepTwoA from '../components/form/StepTwoA';
-import StepTwoB from '../components/form/StepTwoB';
 import StepThreeA from '../components/form/StepThreeA';
-import StepThreeB from '../components/form/StepThreeB';
 import StepFourA from '../components/form/StepFourA';
-import StepFourB from '../components/form/StepFourB';
 import StepFive from '../components/form/StepFive';
 import Success from '../components/form/Success'
 const height = Dimensions.get("window").height;
-function Form(props) {
+function Form({navigation}) {
     const [contBtnJustify, setContBtnJustify] = useState('center')
     const [btnBackActive, setBtnBackActive] = useState('none');
     const [btnNextActive, setBtnNextActive] = useState('flex');
@@ -59,17 +56,18 @@ function Form(props) {
     return (
         <View style={[FormStyle.container, { height: height }]}>
             <PaginatorStepForm CurrentState={step} />
-            <ScrollView style={{ width: "100%" }}>
-                <View style={FormStyle.formContent}>
+            <View style={[FormStyle.formContent, { height: height }]}>
+                <ScrollView style={{ width: "100%", height: height }}>
                     <StepOne currentStep={step} />
                     <StepTwoA currentStep={step} />
                     <StepThreeA currentStep={step} />
                     <StepFourA currentStep={step} />
                     <StepFive currentStep={step} />
                     <Success currentStep={step} />
-                </View>
-            </ScrollView>
-            <View style={[FormStyle.contButtons, { justifyContent: contBtnJustify }]}>
+                </ScrollView>
+            </View>
+            {step < 6 && (
+                <View style={[FormStyle.contButtons, { justifyContent: contBtnJustify }]}>
                 <TouchableHighlight onPress={backStep} underlayColor='transparent'>
                     <View style={[FormStyle.btnBack, { width: 180, display: btnBackActive }]}>
                         <Text style={FormStyle.btnBackText}>Regresar</Text>
@@ -81,6 +79,16 @@ function Form(props) {
                     </View>
                 </TouchableHighlight>
             </View>
+            )}
+            {step > 5 && (
+                <View style={[FormStyle.contButtons, { justifyContent: "center" }]}>
+                    <TouchableHighlight onPress={nextStep} underlayColor='transparent'  onPress={() => navigation.navigate('PrincipalPages')}>
+                    <View style={[FormStyle.btnNext, { width: 360, display: "flex" }]}>
+                        <Text style={FormStyle.btnNextText}>Ok</Text>
+                    </View>
+                </TouchableHighlight>
+                </View>
+            )}
         </View>
     );
 }

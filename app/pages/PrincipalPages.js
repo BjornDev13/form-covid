@@ -1,7 +1,6 @@
 import React from 'react';
 import {
-    Text, View, ImageBackground, TouchableHighlight, Platform, KeyboardAvoidingView, TouchableWithoutFeedback
-    , Keyboard
+    Text, View, ImageBackground, TouchableHighlight, Platform, KeyboardAvoidingView
 } from "react-native";
 import principal from "../assets/styles/principalStyle";
 import InputSearch from "../components/InputSearch";

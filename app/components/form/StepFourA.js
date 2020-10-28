@@ -1,8 +1,45 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, TextInput } from 'react-native';
 import Form from "../../assets/styles/formStyle"
+import DateTimePicker from '@react-native-community/datetimepicker';
+import { Picker } from '@react-native-picker/picker';
 function StepFourA(props) {
     const [display, setDisplay] = useState('none');
+    const [complicacion, setComplicacion] = useState('No');
+    const [complicacionTwo, setComplicacionTwo] = useState('No');
+    const [resultado, setResultado] = useState('')
+    const [sexo, setSexo] = useState('')
+    const [date, setDate] = useState(new Date());
+    const [show, setShow] = useState(false);
+    const [fechaPrint, setFechaPrint] = useState('');
+    const [dateTwo, setDateTwo] = useState(new Date());
+    const [showTwo, setShowTwo] = useState(false);
+    const [fechaPrintTwo, setFechaPrintTwo] = useState('');
+    const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar'
+    const onChange = (event, selectedDate) => {
+        const currentDate = selectedDate || date;
+        setShow(Platform.OS === 'ios');
+        setDate(currentDate);
+        var dd = String(selectedDate.getDate()).padStart(2, '0');
+        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var yyyy = selectedDate.getFullYear();
+        setFechaPrint(dd + '/' + mm + '/' + yyyy)
+    };
+    const onChangeTwo = (event, selectedDate) => {
+        const currentDate = selectedDate || dateTwo;
+        setShowTwo(Platform.OS === 'ios');
+        setDateTwo(currentDate);
+        var dd = String(selectedDate.getDate()).padStart(2, '0');
+        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var yyyy = selectedDate.getFullYear();
+        setFechaPrintTwo(dd + '/' + mm + '/' + yyyy)
+    };
+    const showDatepicker = () => {
+        setShow(true);
+    };
+    const showDatepickerTwo = () => {
+        setShowTwo(true);
+    };
     useEffect(() => {
         if (props.currentStep === 4) {
             setDisplay('flex')
@@ -15,8 +52,179 @@ function StepFourA(props) {
             <View style={Form.FormHead}>
                 <Text style={Form.FormHeadText}>
                     EMBARAZADAS
-            </Text>
+                </Text>
             </View>
+            <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>NRO. SEMANA GESTACIÓN</Text>
+                    <TextInput
+                        style={Form.Input}
+                    />
+                </View>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>NRO. DE GESTA</Text>
+                    <TextInput
+                        style={Form.Input}
+                    />
+                </View>
+            </View>
+            <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>NRO. DE PARTOS</Text>
+                    <TextInput
+                        style={Form.Input}
+                    />
+                </View>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>NRO. DE ABORTOS</Text>
+                    <TextInput
+                        style={Form.Input}
+                    />
+                </View>
+            </View>
+
+            <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>NRO. DE CESAREAS</Text>
+                    <TextInput
+                        style={Form.Input}
+                    />
+                </View>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>CULMINACIÓN EMB</Text>
+                    <TextInput
+                    onFocus={showDatepickerTwo}
+                    defaultValue={fechaPrintTwo}
+                    style={Form.Input}
+                />
+                </View>
+            </View>
+
+            <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>PROCEDIMIENTO</Text>
+                    <TextInput
+                        style={Form.Input}
+                    />
+                </View>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>¿ALGUNA COMPLICACIÓN?</Text>
+                    <Picker
+                        prompt="Seleccione"
+                        selectedValue={complicacion}
+                        style={{ height: 50, width: "100%" }}
+                        onValueChange={(itemValue, itemIndex) => setComplicacion(itemValue)}
+                    >
+                        <Picker.Item label="No" value={false} />
+                        <Picker.Item label="Si" value={true} />
+                    </Picker>
+                </View>
+            </View>
+            <View style={Form.FormSubHead}>
+                <Text style={Form.FormSubHeadText}>
+                    DATOS DEL RECIÉN NACIDO
+                </Text>
+            </View>
+            <View style={[Form.InputContOne, { marginTop: 15, }]}>
+                <Text style={Form.InputLabel}>NACIMIENTO</Text>
+                <TextInput
+                    onFocus={showDatepicker}
+                    defaultValue={fechaPrint}
+                    style={Form.Input}
+                />
+            </View>
+            <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>EDAD GESTACIONAL</Text>
+                    <TextInput
+                        style={Form.Input}
+                    />
+                </View>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>SEXO</Text>
+                    <Picker
+                        selectedValue={sexo}
+                        style={{ height: 50, width: "100%" }}
+                        onValueChange={(itemValue, itemIndex) => setSexo(itemValue)}
+                        prompt="Seleccione"
+                    >
+                        <Picker.Item label="F" value='F' />
+                        <Picker.Item label="M" value='M' />
+                    </Picker>
+                </View>
+            </View>
+            <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>PESO</Text>
+                    <TextInput
+                        style={Form.Input}
+                    />
+                </View>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>TALLA</Text>
+                    <TextInput
+                        style={Form.Input}
+                    />
+                </View>
+            </View>
+            <View style={[Form.InputContOne, { marginTop: 15, }]}>
+                <Text style={Form.InputLabel}>¿ALGUNA COMPLICACIÓN?</Text>
+                    <Picker
+                        prompt="Seleccione"
+                        selectedValue={complicacionTwo}
+                        style={{ height: 50, width: "100%" }}
+                        onValueChange={(itemValue, itemIndex) => setComplicacionTwo(itemValue)}
+                    >
+                        <Picker.Item label="No" value={false} />
+                        <Picker.Item label="Si" value={true} />
+                    </Picker>
+            </View>
+            {complicacionTwo && (
+                <View style={[Form.InputContOne, { marginTop: 15, }]}>
+                <Text style={Form.InputLabel}>COMPLICACIÓN</Text>
+                <TextInput
+                    style={Form.Input}
+                />
+            </View>
+            )}
+            <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>REALIZACIÓN DE PCR</Text>
+                    <TextInput
+                        style={Form.Input}
+                    />
+                </View>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>RESULTADO</Text>
+                    <Picker
+                        selectedValue={resultado}
+                        style={{ height: 50, width: "100%" }}
+                        onValueChange={(itemValue, itemIndex) => setResultado(itemValue)}
+                        prompt="Seleccione"
+                    >
+                        <Picker.Item label="Negativo" value={false} />
+                        <Picker.Item label="Positivo" value={true} />
+                    </Picker>
+                </View>
+            </View>
+            {show && (
+                <DateTimePicker
+                    testID="dateTimePicker"
+                    value={date}
+                    mode={'data'}
+                    display={DisplayData}
+                    onChange={onChange}
+                />
+            )}
+            {showTwo && (
+                <DateTimePicker
+                    testID="dateTimePicker"
+                    value={dateTwo}
+                    mode={'data'}
+                    display={DisplayData}
+                    onChange={onChangeTwo}
+                />
+            )}
         </View>
     );
 }
