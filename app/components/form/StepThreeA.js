@@ -23,9 +23,10 @@ function StepThreeA(props) {
         setShow(Platform.OS === 'ios');
         setDate(currentDate);
         var dd = String(selectedDate.getDate()).padStart(2, '0');
-        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
         setFechaPrint(dd + '/' + mm + '/' + yyyy)
+        functionSetFechaSintoma(fechaPrint);
     };
     const showDatepicker = () => {
         setShow(true);
@@ -37,6 +38,15 @@ function StepThreeA(props) {
             setDisplay('none');
         }
     }, [props.currentStep])
+    const {
+        functionSetEstadoLugarAtencion,
+        functionSetMunicipioLugarAtencion,
+        functionSetParroquiaLugarAtencion,
+        functionSetMedico,
+        functionSetSintomatico,
+        functionSetFechaSintoma,
+        functionSetPoblacionRiesgo
+    } = props;
     return (
         <View style={[Form.Form, { display: display }]}>
             <View style={Form.FormHead}>
@@ -115,6 +125,7 @@ function StepThreeA(props) {
                 <Text style={Form.InputLabel}>MÉDICO</Text>
                 <TextInput
                     style={Form.Input}
+                    onChangeText={text => functionSetMedico(text)}
                 />
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
@@ -122,7 +133,7 @@ function StepThreeA(props) {
                 <Picker
                         selectedValue={sintomatico}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => setSintomatico(itemValue)}
+                        onValueChange={(itemValue, itemIndex) => {setSintomatico(itemValue); functionSetSintomatico(itemValue)}}
                     >
                         <Picker.Item label="No" value={false} />
                         <Picker.Item label="Si" value={true} />
@@ -147,6 +158,7 @@ function StepThreeA(props) {
                 <Text style={Form.InputLabel}>POBLACIÓN DE RIESGO</Text>
                 <TextInput
                     style={Form.Input}
+                    onChangeText={text => functionSetPoblacionRiesgo(text)}
                 />
             </View>
             {show && (

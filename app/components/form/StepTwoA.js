@@ -3,14 +3,14 @@ import { Text, View, TextInput } from 'react-native';
 import Form from "../../assets/styles/formStyle";
 import DropDownPicker from 'react-native-dropdown-picker';
 import { Picker } from '@react-native-picker/picker';
-
-
+import DateTimePicker from '@react-native-community/datetimepicker';
 function stepTwoA(props) {
+    const [display, setDisplay] = useState('none');
+    const [sexo, setSexo] = useState('');
     const [selectedValueOne, setSelectedValueOne] = useState("No");
     const [selectedValueTwo, setSelectedValueTwo] = useState("V");
     const [selectedValueThree, setSelectedValueThree] = useState("C");
     const [selectedValueFour, setSelectedValueFour] = useState("V");
-    const [display, setDisplay] = useState('none');
     const [valueEstado, setValueEstado] = useState(null);
     const [itemsEstado, setItemsEstado] = useState([]);
     const [valueMunicipio, setValueMunicipio] = useState(null);
@@ -19,16 +19,38 @@ function stepTwoA(props) {
     const [itemsParroquia, setItemsParroquia] = useState([]);
     const [valueOcupacion, setValueOcupacion] = useState(null);
     const [itemsOcupacion, setItemsOcupacion] = useState([]);
+    const [date, setDate] = useState(new Date());
+    const [show, setShow] = useState(false);
+    const [fechaPrint, setFechaPrint] = useState('');
+    const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
     let controller;
+    const onChange = (event, selectedDate) => {
+        const currentDate = selectedDate || date;
+        setShow(Platform.OS === 'ios');
+        setDate(currentDate);
+        var dd = String(selectedDate.getDate()).padStart(2, '0');
+        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var yyyy = selectedDate.getFullYear();
+        setFechaPrint(dd + '/' + mm + '/' + yyyy)
+        functionSetFechaNacimiento(fechaPrint)
+    };
+    const showDatepicker = () => {
+        setShow(true);
+    };
     useEffect(() => {
         if (props.currentStep === 2) {
             setDisplay('flex')
         } else {
             setDisplay('none');
         }
-
-
     }, [props.currentStep])
+    const {functionSetNinioCdulado, functionSetNacionalidad, functionSetTipoDocumento, functionSetCedula,
+        functionSetPrimerNombre, functionSetSegundoNombre,  functionSetPrimerApellido, functionSetSegundoApellido,
+        functionSetSexo, functionSetFechaNacimiento, functionSetEdad,
+        functionSetEstado, functionSetMunicipio, functionSetParroquia, 
+        functionSetZonaIndustrial, functionSetAvenidaCalle, functionSetCasaEdificio, functionSetPisoPlanta,
+        functionSetTlf, functionSetTlfHabitacion, functionSetOcupacion, 
+        functionSetNacionalidadRepresentante, functionSetCedulaRepresentante, functionSetNombreRepresentante} = props;
     return (
         <View style={[Form.Form, { display: display }]}>
             <View style={Form.FormHead}>
@@ -43,7 +65,7 @@ function stepTwoA(props) {
                         prompt="Seleccione"
                         selectedValue={selectedValueOne}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => setSelectedValueOne(itemValue)}
+                        onValueChange={(itemValue, itemIndex) => {setSelectedValueOne(itemValue); functionSetNinioCdulado(itemValue)}}
                     >
                         <Picker.Item label="No" value={false} />
                         <Picker.Item label="Si" value={true} />
@@ -55,7 +77,7 @@ function stepTwoA(props) {
                         prompt="Seleccione"
                         selectedValue={selectedValueTwo}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => setSelectedValueTwo(itemValue)}
+                        onValueChange={(itemValue, itemIndex) => {setSelectedValueTwo(itemValue);functionSetNacionalidad(itemValue)}}
                     >
                         <Picker.Item label="V" value='V' />
                         <Picker.Item label="E" value='E' />
@@ -68,7 +90,7 @@ function stepTwoA(props) {
                     prompt="Seleccione"
                     selectedValue={selectedValueThree}
                     style={{ height: 50, width: "100%" }}
-                    onValueChange={(itemValue, itemIndex) => setSelectedValueThree(itemValue)}
+                    onValueChange={(itemValue, itemIndex) => {setSelectedValueThree(itemValue); functionSetTipoDocumento(itemValue)}}
                 >
                     <Picker.Item label="Cedula" value='C' />
                     <Picker.Item label="Pasaporte" value='P' />
@@ -77,6 +99,7 @@ function stepTwoA(props) {
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>CEDULA</Text>
                 <TextInput
+                    onChangeText={text => functionSetCedula(text)}
                     style={Form.Input}
                 />
             </View>
@@ -85,12 +108,14 @@ function stepTwoA(props) {
                     <Text style={Form.InputLabel}>PRIMER NOMBRE</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetPrimerNombre(text)}
                     />
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>SEGUNDO NOMBRE</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetSegundoNombre(text)}
                     />
                 </View>
             </View>
@@ -99,12 +124,42 @@ function stepTwoA(props) {
                     <Text style={Form.InputLabel}>PRIMER APELLIDO</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetPrimerApellido(text)}
                     />
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>SEGUNDO APELLIDO</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetSegundoApellido(text)}
+                    />
+                </View>
+            </View>
+            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+                <Text style={Form.InputLabel}>SEXO</Text>
+                <Picker
+                    prompt="Seleccione"
+                    selectedValue={sexo}
+                    style={{ height: 50, width: "100%" }}
+                    onValueChange={(itemValue, itemIndex) => {setSexo(itemValue); functionSetSexo(itemValue)}}
+                >
+                    <Picker.Item label="F" value='F' />
+                    <Picker.Item label="M" value='M' />
+                </Picker>
+            </View>
+            <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>FECHA NACIMIENTO</Text>
+                    <TextInput
+                        onFocus={showDatepicker}
+                        style={Form.Input}
+                    />
+                </View>
+                <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>EDAD</Text>
+                    <TextInput
+                        style={Form.Input}
+                        onChangeText={text => functionSetEdad(text)}
                     />
                 </View>
             </View>
@@ -169,24 +224,28 @@ function stepTwoA(props) {
                 <Text style={Form.InputLabel}>URB/SECTOR/ZONA INDUSTRIAL</Text>
                 <TextInput
                     style={Form.Input}
+                    onChangeText={text => functionSetZonaIndustrial(text)}
                 />
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>AV/CARRETERA/CALLE/ESQUINA/VEREDA</Text>
                 <TextInput
                     style={Form.Input}
+                    onChangeText={text => functionSetAvenidaCalle(text)}
                 />
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>CASA/EDIF/QUINTA/GALPON</Text>
                 <TextInput
                     style={Form.Input}
+                    onChangeText={text => functionSetCasaEdificio(text)}
                 />
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>PISO/PLANTA/LOCAL</Text>
                 <TextInput
                     style={Form.Input}
+                    onChangeText={text => functionSetPisoPlanta(text)}
                 />
             </View>
             <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
@@ -194,12 +253,14 @@ function stepTwoA(props) {
                     <Text style={Form.InputLabel}>TELÉFONO CELULAR</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetTlf(text)}
                     />
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>TELEFONO DE HABITACIÓN</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetTlfHabitacion(text)}
                     />
                 </View>
             </View>
@@ -235,7 +296,7 @@ function stepTwoA(props) {
                             prompt="Seleccione"
                             selectedValue={selectedValueFour}
                             style={{ height: 50, width: "100%" }}
-                            onValueChange={(itemValue, itemIndex) => setSelectedValueFour(itemValue)}
+                            onValueChange={(itemValue, itemIndex) => {setSelectedValueFour(itemValue);functionSetNacionalidadRepresentante(itemValue)}}
                         >
                             <Picker.Item label="V" value='V' />
                             <Picker.Item label="E" value='E' />
@@ -245,15 +306,26 @@ function stepTwoA(props) {
                         <Text style={Form.InputLabel}>CEDULA</Text>
                         <TextInput
                             style={Form.Input}
+                            onChangeText={text => functionSetCedulaRepresentante(text)}
                         />
                     </View>
                     <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 25 }]}>
                         <Text style={Form.InputLabel}>NOMBRE COMPLETO</Text>
                         <TextInput
                             style={Form.Input}
+                            onChangeText={text => functionSetNombreRepresentante(text)}
                         />
                     </View>
                 </>
+            )}
+            {show && (
+                <DateTimePicker
+                    testID="dateTimePicker"
+                    value={date}
+                    mode={'data'}
+                    display={DisplayData}
+                    onChange={onChange}
+                />
             )}
         </View>
     );

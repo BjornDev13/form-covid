@@ -10,6 +10,12 @@ function StepFive(props) {
     const [show, setShow] = useState(false);
     const [fechaPrint, setFechaPrint] = useState('');
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
+    const {
+        functionSetTipoExamen,
+        functionSetFechaTomaMuestra,
+        functionSetCodigoBarra,
+        functionSetObservaciones
+    } = props;
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
         setShow(Platform.OS === 'ios');
@@ -17,7 +23,8 @@ function StepFive(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
         var yyyy = selectedDate.getFullYear();
-        setFechaPrint(dd + '/' + mm + '/' + yyyy)
+        setFechaPrint(dd + '/' + mm + '/' + yyyy);
+        functionSetFechaTomaMuestra(fechaPrint);
     };
     const showDatepicker = () => {
         setShow(true);
@@ -42,7 +49,7 @@ function StepFive(props) {
                     prompt="Seleccione"
                     selectedValue={tipoExamen}
                     style={{ height: 50, width: "100%" }}
-                    onValueChange={(itemValue, itemIndex) => setTipoExamen(itemValue)}
+                    onValueChange={(itemValue, itemIndex) => {setTipoExamen(itemValue); functionSetTipoExamen(itemValue)}}
                 >
                     <Picker.Item label="Tipo uno" value='uno' />
                     <Picker.Item label="Tipo dos" value='dos' />
@@ -60,12 +67,14 @@ function StepFive(props) {
                 <Text style={Form.InputLabel}>CÓDIGO DE BARRA</Text>
                 <TextInput
                     style={Form.Input}
+                    onChangeText={text => functionSetCodigoBarra(text)}
                 />
             </View>
             <View style={[Form.InputContOne, { marginTop: 15,  marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>OBSERVACIONES</Text>
                 <TextInput
                     style={Form.Input}
+                    onChangeText={text => functionSetObservaciones(text)}
                 />
             </View>
             {show && (

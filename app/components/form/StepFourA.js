@@ -3,6 +3,7 @@ import { View, Text, TextInput } from 'react-native';
 import Form from "../../assets/styles/formStyle"
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Picker } from '@react-native-picker/picker';
+import { text } from '@fortawesome/fontawesome-svg-core';
 function StepFourA(props) {
     const [display, setDisplay] = useState('none');
     const [complicacion, setComplicacion] = useState('No');
@@ -15,25 +16,48 @@ function StepFourA(props) {
     const [dateTwo, setDateTwo] = useState(new Date());
     const [showTwo, setShowTwo] = useState(false);
     const [fechaPrintTwo, setFechaPrintTwo] = useState('');
-    const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar'
+    const {
+        functionSetNroSemanasGestacion,
+        functionSetNroGesta,
+        functionSetNroPartos,
+        functionSetNroAbortos,
+        functionSetNroCesareas,
+        functionSetCulminacionEmbarazo,
+        functionSetProcedimiento,
+        functionSetIsComplicacion,
+        functionSetComplicacion,
+        functionSetNacimiento,
+        functionSetEdadGesta,
+        functionSetSexoRecienNacido,
+        functionSetPeso,
+        functionSetTalla,
+        functionSetIsComplicacionRecienNacido,
+        functionSetComplicacionRecienNacido,
+        functionSetRelacionPcr,
+        functionSetResultado
+    } = props;
+    const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
         setShow(Platform.OS === 'ios');
         setDate(currentDate);
         var dd = String(selectedDate.getDate()).padStart(2, '0');
-        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
-        setFechaPrint(dd + '/' + mm + '/' + yyyy)
+        setFechaPrint(dd + '/' + mm + '/' + yyyy);
+        functionSetCulminacionEmbarazo(fechaPrint);    
     };
     const onChangeTwo = (event, selectedDate) => {
         const currentDate = selectedDate || dateTwo;
         setShowTwo(Platform.OS === 'ios');
         setDateTwo(currentDate);
         var dd = String(selectedDate.getDate()).padStart(2, '0');
-        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
-        setFechaPrintTwo(dd + '/' + mm + '/' + yyyy)
+        setFechaPrintTwo(dd + '/' + mm + '/' + yyyy);
+        functionSetNacimiento(fechaPrintTwo);
     };
+
     const showDatepicker = () => {
         setShow(true);
     };
@@ -59,12 +83,14 @@ function StepFourA(props) {
                     <Text style={Form.InputLabel}>NRO. SEMANA GESTACIÓN</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetNroSemanasGestacion(text)}
                     />
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>NRO. DE GESTA</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetNroGesta(text)}
                     />
                 </View>
             </View>
@@ -73,12 +99,14 @@ function StepFourA(props) {
                     <Text style={Form.InputLabel}>NRO. DE PARTOS</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetNroPartos(text)}
                     />
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>NRO. DE ABORTOS</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetNroAbortos(text)}
                     />
                 </View>
             </View>
@@ -88,13 +116,14 @@ function StepFourA(props) {
                     <Text style={Form.InputLabel}>NRO. DE CESAREAS</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetNroCesareas(text)}
                     />
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>CULMINACIÓN EMB</Text>
                     <TextInput
-                    onFocus={showDatepickerTwo}
-                    defaultValue={fechaPrintTwo}
+                    onFocus={showDatepicker}
+                    defaultValue={fechaPrint}
                     style={Form.Input}
                 />
                 </View>
@@ -105,6 +134,7 @@ function StepFourA(props) {
                     <Text style={Form.InputLabel}>PROCEDIMIENTO</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetProcedimiento(text)}
                     />
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
@@ -113,13 +143,22 @@ function StepFourA(props) {
                         prompt="Seleccione"
                         selectedValue={complicacion}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => setComplicacion(itemValue)}
+                        onValueChange={(itemValue, itemIndex) => {setComplicacion(itemValue); functionSetIsComplicacion(itemValue)}}
                     >
                         <Picker.Item label="No" value={false} />
                         <Picker.Item label="Si" value={true} />
                     </Picker>
                 </View>
             </View>
+            {complicacion && (
+                <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15}]}>
+                    <Text style={Form.InputLabel}>COMPLICACIÓN</Text>
+                    <TextInput
+                        onChangeText={text => functionSetComplicacion(text)}
+                        style={Form.Input}
+                    />
+                </View>
+                )}
             <View style={Form.FormSubHead}>
                 <Text style={Form.FormSubHeadText}>
                     DATOS DEL RECIÉN NACIDO
@@ -128,9 +167,10 @@ function StepFourA(props) {
             <View style={[Form.InputContOne, { marginTop: 15, }]}>
                 <Text style={Form.InputLabel}>NACIMIENTO</Text>
                 <TextInput
-                    onFocus={showDatepicker}
-                    defaultValue={fechaPrint}
+                    onFocus={showDatepickerTwo}
+                    defaultValue={fechaPrintTwo}
                     style={Form.Input}
+                    
                 />
             </View>
             <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
@@ -138,6 +178,7 @@ function StepFourA(props) {
                     <Text style={Form.InputLabel}>EDAD GESTACIONAL</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetEdadGesta(text)}
                     />
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
@@ -145,7 +186,7 @@ function StepFourA(props) {
                     <Picker
                         selectedValue={sexo}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => setSexo(itemValue)}
+                        onValueChange={(itemValue, itemIndex) => {setSexo(itemValue); functionSetSexoRecienNacido(itemValue)}}
                         prompt="Seleccione"
                     >
                         <Picker.Item label="F" value='F' />
@@ -158,12 +199,15 @@ function StepFourA(props) {
                     <Text style={Form.InputLabel}>PESO</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetPeso(text)}
+
                     />
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>TALLA</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetTalla(text)}
                     />
                 </View>
             </View>
@@ -173,7 +217,7 @@ function StepFourA(props) {
                         prompt="Seleccione"
                         selectedValue={complicacionTwo}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => setComplicacionTwo(itemValue)}
+                        onValueChange={(itemValue, itemIndex) => {setComplicacionTwo(itemValue); functionSetIsComplicacionRecienNacido(itemValue)}}
                     >
                         <Picker.Item label="No" value={false} />
                         <Picker.Item label="Si" value={true} />
@@ -184,6 +228,7 @@ function StepFourA(props) {
                 <Text style={Form.InputLabel}>COMPLICACIÓN</Text>
                 <TextInput
                     style={Form.Input}
+                    onChangeText={text => functionSetComplicacionRecienNacido(text)}
                 />
             </View>
             )}
@@ -192,6 +237,7 @@ function StepFourA(props) {
                     <Text style={Form.InputLabel}>REALIZACIÓN DE PCR</Text>
                     <TextInput
                         style={Form.Input}
+                        onChangeText={text => functionSetRelacionPcr(text)}
                     />
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
@@ -199,7 +245,7 @@ function StepFourA(props) {
                     <Picker
                         selectedValue={resultado}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => setResultado(itemValue)}
+                        onValueChange={(itemValue, itemIndex) => {setResultado(itemValue); functionSetResultado(itemValue)}}
                         prompt="Seleccione"
                     >
                         <Picker.Item label="Negativo" value={false} />

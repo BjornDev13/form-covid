@@ -1,10 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { Text, View, Platform } from 'react-native';
 import { TextInput } from 'react-native-gesture-handler';
 import Form from "../../assets/styles/formStyle";
 import DateTimePicker from '@react-native-community/datetimepicker';
 import DropDownPicker from 'react-native-dropdown-picker';
 function StepOne(props) {
+    const {functionSetNroFicha,
+        functionSetFechaElaboracion,
+        functionSetEstSalud} = props;
     const [display, setDisplay] = useState('flex');
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
@@ -19,7 +22,7 @@ function StepOne(props) {
         setShow(Platform.OS === 'ios');
         setDate(currentDate);
         var dd = String(selectedDate.getDate()).padStart(2, '0');
-        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
         setFechaPrint(dd + '/' + mm + '/' + yyyy)
     };
@@ -42,10 +45,11 @@ function StepOne(props) {
                 </Text>
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, }]}>
-                <Text style={Form.InputLabel}>NUMERO DE FICHA</Text>
-                <TextInput
-                    style={Form.Input}
-                />
+    <Text style={Form.InputLabel}>NUMERO DE FICHA</Text>
+                    <TextInput
+                        style={Form.Input}
+                        onChangeText={text => functionSetNroFicha(text)}
+                    />
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, }]}>
                 <Text style={Form.InputLabel}>FECHA ELABORACIÓN</Text>
@@ -53,6 +57,7 @@ function StepOne(props) {
                     onFocus={showDatepicker}
                     defaultValue={fechaPrint}
                     style={Form.Input}
+                    onChangeText={text => functionSetFechaElaboracion(text)}
                 />
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 350 }]}>
