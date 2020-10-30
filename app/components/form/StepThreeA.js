@@ -6,7 +6,8 @@ import { Picker } from '@react-native-picker/picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 function StepThreeA(props) {
     const [display, setDisplay] = useState('none');
-    const [sintomatico, setSintomatico] = useState('No')
+    const [sintomatico, setSintomatico] = useState('No');
+    const [showFechaSintomas, setShowFechaSintomas] = useState(false)
     const [valueEstado, setValueEstado] = useState(null);
     const [itemsEstado, setItemsEstado] = useState([]);
     const [valueMunicipio, setValueMunicipio] = useState(null);
@@ -47,6 +48,11 @@ function StepThreeA(props) {
         functionSetFechaSintoma,
         functionSetPoblacionRiesgo
     } = props;
+    const sintomaticoSetValues = (itemValue) => {
+        setSintomatico(itemValue); 
+        functionSetSintomatico(itemValue); 
+        setShowFechaSintomas(itemValue)
+    }
     return (
         <View style={[Form.Form, { display: display }]}>
             <View style={Form.FormHead}>
@@ -133,13 +139,13 @@ function StepThreeA(props) {
                 <Picker
                         selectedValue={sintomatico}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => {setSintomatico(itemValue); functionSetSintomatico(itemValue)}}
+                        onValueChange={(itemValue, itemIndex) => sintomaticoSetValues(itemValue)}
                     >
                         <Picker.Item label="No" value={false} />
                         <Picker.Item label="Si" value={true} />
                     </Picker>
             </View>
-            {sintomatico && (
+            {showFechaSintomas && (
                 <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>FECHA INICIO DE SINTOMAS</Text>
                 <TextInput

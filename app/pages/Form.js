@@ -13,8 +13,9 @@ import StepThreeA from '../components/form/StepThreeA';
 import StepFourA from '../components/form/StepFourA';
 import StepFive from '../components/form/StepFive';
 import Success from '../components/form/Success';
+import Buttons from '../components/form/Buttons';
 import { database } from "../db/database"
-import {GlobalContext} from '../context/MyContext'
+import { GlobalContext } from '../context/MyContext'
 const height = Dimensions.get("window").height;
 function Form({ navigation }) {
     const gC = useContext(GlobalContext);
@@ -28,9 +29,10 @@ function Form({ navigation }) {
      */
     /**
      * * BEGIN NOTIFICACION
+     * TODO !change the value by userId
      */
     const [userId, setUserId] = useState(1)
-    const [statusSend, setStatusSend] = useState('processing')
+    const [statusSend, setStatusSend] = useState('processing');
     const [nroFicha, setNroFicha] = useState('');
     const [fechaElaboracion, setFechaElaboracion] = useState('');
     const [estSalud, setEstSalud] = useState('');
@@ -298,64 +300,15 @@ function Form({ navigation }) {
         }
     }, [step]);
     const dataSend = [
-        userId,
-        statusSend,
-        nroFicha,
-        fechaElaboracion,
-        estSalud,
-        ninioCdulado,
-        nacionalidad,
-        tipoDocumento,
-        cedula,
-        primerNombre,
-        segundoNombre,
-        primerApellido,
-        segundoApellido,
-        sexo,
-        fechaNacimiento,
-        edad,
-        estado,
-        municipio,
-        parroquia,
-        zonaIndustrial,
-        avenidaCalle,
-        casaEdificio,
-        pisoPlanta,
-        tlf,
-        tlfHabitacion,
-        ocupacion,
-        nacionalidadRepresentante,
-        cedulaRepresentante,
-        nombreRepresentante,
-        estadoLugarAtencion,
-        municipioLugarAtencion,
-        parroquiaLugarAtencion,
-        medico,
-        sintomatico,
-        fechaSintoma,
-        poblacionRiesgo,
-        nroSemanasGestacion,
-        nroGesta,
-        nroPartos,
-        nroAbortos,
-        nroCesareas,
-        culminacionEmbarazo,
-        procedimiento,
-        isComplicacion,
-        complicacion,
-        nacimiento,
-        edadGesta,
-        sexoRecienNacido,
-        peso,
-        talla,
-        isComplicacionRecienNacido,
-        complicacionRecienNacido,
-        relacionPcr,
-        resultado,
-        tipoExamen,
-        fechaTomaMuestra,
-        codigoBarra,
-        observaciones
+        userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado,
+        nacionalidad, tipoDocumento, cedula, primerNombre, segundoNombre, primerApellido, 
+        segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, 
+        zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf,tlfHabitacion,
+        ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, municipioLugarAtencion, parroquiaLugarAtencion,
+        medico, sintomatico, fechaSintoma, poblacionRiesgo, nroSemanasGestacion, nroGesta,
+        nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion,
+        complicacion, nacimiento, edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido,
+        complicacionRecienNacido,relacionPcr, resultado, tipoExamen, fechaTomaMuestra, codigoBarra, observaciones
     ];
     async function loadDataAsync() {
         try {
@@ -364,7 +317,7 @@ function Form({ navigation }) {
             console.warn(e);
         }
     }
-    const saveData = () =>{
+    const saveData = () => {
         loadDataAsync();
         database.insertFicha(dataSend, nextStep)
         database.getFicha(gC.setDataGlobal);
@@ -379,7 +332,8 @@ function Form({ navigation }) {
                         functionSetNroFicha={functionSetNroFicha}
                         functionSetFechaElaboracion={functionSetFechaElaboracion}
                     />
-                    <StepTwoA currentStep={step}
+                    <StepTwoA 
+                        currentStep={step}
                         functionSetNinioCdulado={functionSetNinioCdulado}
                         functionSetNacionalidad={functionSetNacionalidad}
                         functionSetTipoDocumento={functionSetTipoDocumento}
@@ -405,7 +359,8 @@ function Form({ navigation }) {
                         functionSetCedulaRepresentante={functionSetCedulaRepresentante}
                         functionSetNombreRepresentante={functionSetNombreRepresentante}
                     />
-                    <StepThreeA currentStep={step}
+                    <StepThreeA 
+                        currentStep={step}
                         functionSetEstadoLugarAtencion={functionSetEstadoLugarAtencion}
                         functionSetMunicipioLugarAtencion={functionSetMunicipioLugarAtencion}
                         functionSetParroquiaLugarAtencion={functionSetParroquiaLugarAtencion}
@@ -414,7 +369,8 @@ function Form({ navigation }) {
                         functionSetFechaSintoma={functionSetFechaSintoma}
                         functionSetPoblacionRiesgo={functionSetPoblacionRiesgo}
                     />
-                    <StepFourA currentStep={step}
+                    <StepFourA 
+                        currentStep={step}
                         functionSetNroSemanasGestacion={functionSetNroSemanasGestacion}
                         functionSetNroGesta={functionSetNroGesta}
                         functionSetNroPartos={functionSetNroPartos}
@@ -444,37 +400,17 @@ function Form({ navigation }) {
                     <Success currentStep={step} />
                 </ScrollView>
             </View>
-            {step < 6 && (
-                <View style={[FormStyle.contButtons, { justifyContent: contBtnJustify }]}>
-                    <TouchableHighlight onPress={backStep} underlayColor='transparent'>
-                        <View style={[FormStyle.btnBack, { width: 180, display: btnBackActive }]}>
-                            <Text style={FormStyle.btnBackText}>Regresar</Text>
-                        </View>
-                    </TouchableHighlight>
-                    {step === 5 ? (
-                        <TouchableHighlight onPress={() => saveData()} underlayColor='transparent'>
-                            <View style={[FormStyle.btnNext, { width: widthBtnNext, display: btnNextActive }]}>
-                                <Text style={FormStyle.btnNextText}>Guardar</Text>
-                            </View>
-                        </TouchableHighlight>
-                    ) : (
-                            <TouchableHighlight onPress={nextStep} underlayColor='transparent'>
-                                <View style={[FormStyle.btnNext, { width: widthBtnNext, display: btnNextActive }]}>
-                                    <Text style={FormStyle.btnNextText}>Siguiente</Text>
-                                </View>
-                            </TouchableHighlight>
-                        )}
-                </View>
-            )}
-            {step > 5 && (
-                <View style={[FormStyle.contButtons, { justifyContent: "center" }]}>
-                    <TouchableHighlight underlayColor='transparent' onPress={() => navigation.navigate('PrincipalPages')}>
-                        <View style={[FormStyle.btnNext, { width: 360, display: "flex" }]}>
-                            <Text style={FormStyle.btnNextText}>Ok</Text>
-                        </View>
-                    </TouchableHighlight>
-                </View>
-            )}
+            <Buttons
+                step={step}
+                navigation={navigation}
+                FormStyle={FormStyle}
+                nextStep={nextStep}
+                backStep={backStep}
+                widthBtnNext={widthBtnNext}
+                saveData={saveData}
+                btnBackActive={btnBackActive}
+                btnNextActive={btnNextActive}
+                contBtnJustify={contBtnJustify} />
         </View>
     );
 }

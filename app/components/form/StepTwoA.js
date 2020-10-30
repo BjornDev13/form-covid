@@ -8,6 +8,7 @@ function stepTwoA(props) {
     const [display, setDisplay] = useState('none');
     const [sexo, setSexo] = useState('');
     const [selectedValueOne, setSelectedValueOne] = useState("No");
+    const [showDataPadres, setShowDataPadre] = useState (false)
     const [selectedValueTwo, setSelectedValueTwo] = useState("V");
     const [selectedValueThree, setSelectedValueThree] = useState("C");
     const [selectedValueFour, setSelectedValueFour] = useState("V");
@@ -34,6 +35,11 @@ function stepTwoA(props) {
         setFechaPrint(dd + '/' + mm + '/' + yyyy)
         functionSetFechaNacimiento(fechaPrint)
     };
+    const ninioCeduladoSetValues = itemValue => {
+        setSelectedValueOne(itemValue); 
+        functionSetNinioCdulado(itemValue); 
+        setShowDataPadre(itemValue)
+    }
     const showDatepicker = () => {
         setShow(true);
     };
@@ -65,7 +71,7 @@ function stepTwoA(props) {
                         prompt="Seleccione"
                         selectedValue={selectedValueOne}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => {setSelectedValueOne(itemValue); functionSetNinioCdulado(itemValue)}}
+                        onValueChange={(itemValue, itemIndex) => {ninioCeduladoSetValues(itemValue)}}
                     >
                         <Picker.Item label="No" value={false} />
                         <Picker.Item label="Si" value={true} />
@@ -283,7 +289,7 @@ function stepTwoA(props) {
                     onChangeItem={item => setValueOcupacion(item.value)}
                 />
             </View>
-            {selectedValueOne && (
+            {showDataPadres ? (
                 <>
                     <View style={Form.FormSubHead}>
                         <Text style={Form.FormSubHeadText}>
@@ -317,7 +323,7 @@ function stepTwoA(props) {
                         />
                     </View>
                 </>
-            )}
+            ):(null)}
             {show && (
                 <DateTimePicker
                     testID="dateTimePicker"

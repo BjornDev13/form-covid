@@ -3,11 +3,12 @@ import { View, Text, TextInput } from 'react-native';
 import Form from "../../assets/styles/formStyle"
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Picker } from '@react-native-picker/picker';
-import { text } from '@fortawesome/fontawesome-svg-core';
 function StepFourA(props) {
     const [display, setDisplay] = useState('none');
     const [complicacion, setComplicacion] = useState('No');
     const [complicacionTwo, setComplicacionTwo] = useState('No');
+    const [showComplicacion, setShowComplicacion] = useState(false);
+    const [showComplicacionTwo, setShowComplicacionTwo] = useState(false);
     const [resultado, setResultado] = useState('')
     const [sexo, setSexo] = useState('')
     const [date, setDate] = useState(new Date());
@@ -16,27 +17,13 @@ function StepFourA(props) {
     const [dateTwo, setDateTwo] = useState(new Date());
     const [showTwo, setShowTwo] = useState(false);
     const [fechaPrintTwo, setFechaPrintTwo] = useState('');
+    const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
     const {
-        functionSetNroSemanasGestacion,
-        functionSetNroGesta,
-        functionSetNroPartos,
-        functionSetNroAbortos,
-        functionSetNroCesareas,
-        functionSetCulminacionEmbarazo,
-        functionSetProcedimiento,
-        functionSetIsComplicacion,
-        functionSetComplicacion,
-        functionSetNacimiento,
-        functionSetEdadGesta,
-        functionSetSexoRecienNacido,
-        functionSetPeso,
-        functionSetTalla,
-        functionSetIsComplicacionRecienNacido,
-        functionSetComplicacionRecienNacido,
-        functionSetRelacionPcr,
+        functionSetNroSemanasGestacion, functionSetNroGesta, functionSetNroPartos, functionSetNroAbortos, functionSetNroCesareas,
+        functionSetCulminacionEmbarazo, functionSetProcedimiento, functionSetIsComplicacion, functionSetComplicacion, functionSetNacimiento, functionSetEdadGesta,
+        functionSetSexoRecienNacido, functionSetPeso, functionSetTalla, functionSetIsComplicacionRecienNacido, functionSetComplicacionRecienNacido, functionSetRelacionPcr,
         functionSetResultado
     } = props;
-    const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
         setShow(Platform.OS === 'ios');
@@ -45,7 +32,7 @@ function StepFourA(props) {
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
         setFechaPrint(dd + '/' + mm + '/' + yyyy);
-        functionSetCulminacionEmbarazo(fechaPrint);    
+        functionSetCulminacionEmbarazo(fechaPrint);
     };
     const onChangeTwo = (event, selectedDate) => {
         const currentDate = selectedDate || dateTwo;
@@ -70,7 +57,17 @@ function StepFourA(props) {
         } else {
             setDisplay('none');
         }
-    }, [props.currentStep])
+    }, [props.currentStep]);
+    const showSetComplication = itemValue => {
+        setComplicacion(itemValue);
+        functionSetIsComplicacion(itemValue);
+        setShowComplicacion(itemValue)
+    }
+    const showSetComplicationTwo = itemValue => {
+        setComplicacionTwo(itemValue);
+        functionSetIsComplicacionRecienNacido(itemValue);
+        setShowComplicacionTwo(itemValue)
+    }
     return (
         <View style={[Form.Form, { display: display }]}>
             <View style={Form.FormHead}>
@@ -122,10 +119,10 @@ function StepFourA(props) {
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>CULMINACIÓN EMB</Text>
                     <TextInput
-                    onFocus={showDatepicker}
-                    defaultValue={fechaPrint}
-                    style={Form.Input}
-                />
+                        onFocus={showDatepicker}
+                        defaultValue={fechaPrint}
+                        style={Form.Input}
+                    />
                 </View>
             </View>
 
@@ -143,22 +140,22 @@ function StepFourA(props) {
                         prompt="Seleccione"
                         selectedValue={complicacion}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => {setComplicacion(itemValue); functionSetIsComplicacion(itemValue)}}
+                        onValueChange={(itemValue, itemIndex) => { showSetComplication(itemValue) }}
                     >
                         <Picker.Item label="No" value={false} />
                         <Picker.Item label="Si" value={true} />
                     </Picker>
                 </View>
             </View>
-            {complicacion && (
-                <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15}]}>
+            {showComplicacion && (
+                <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>COMPLICACIÓN</Text>
                     <TextInput
                         onChangeText={text => functionSetComplicacion(text)}
                         style={Form.Input}
                     />
                 </View>
-                )}
+            )}
             <View style={Form.FormSubHead}>
                 <Text style={Form.FormSubHeadText}>
                     DATOS DEL RECIÉN NACIDO
@@ -170,7 +167,7 @@ function StepFourA(props) {
                     onFocus={showDatepickerTwo}
                     defaultValue={fechaPrintTwo}
                     style={Form.Input}
-                    
+
                 />
             </View>
             <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
@@ -186,7 +183,7 @@ function StepFourA(props) {
                     <Picker
                         selectedValue={sexo}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => {setSexo(itemValue); functionSetSexoRecienNacido(itemValue)}}
+                        onValueChange={(itemValue, itemIndex) => { setSexo(itemValue); functionSetSexoRecienNacido(itemValue) }}
                         prompt="Seleccione"
                     >
                         <Picker.Item label="F" value='F' />
@@ -213,24 +210,24 @@ function StepFourA(props) {
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, }]}>
                 <Text style={Form.InputLabel}>¿ALGUNA COMPLICACIÓN?</Text>
-                    <Picker
-                        prompt="Seleccione"
-                        selectedValue={complicacionTwo}
-                        style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => {setComplicacionTwo(itemValue); functionSetIsComplicacionRecienNacido(itemValue)}}
-                    >
-                        <Picker.Item label="No" value={false} />
-                        <Picker.Item label="Si" value={true} />
-                    </Picker>
+                <Picker
+                    prompt="Seleccione"
+                    selectedValue={complicacionTwo}
+                    style={{ height: 50, width: "100%" }}
+                    onValueChange={(itemValue, itemIndex) => showSetComplicationTwo(itemValue)}
+                >
+                    <Picker.Item label="No" value={false} />
+                    <Picker.Item label="Si" value={true} />
+                </Picker>
             </View>
-            {complicacionTwo && (
+            {showComplicacionTwo && (
                 <View style={[Form.InputContOne, { marginTop: 15, }]}>
-                <Text style={Form.InputLabel}>COMPLICACIÓN</Text>
-                <TextInput
-                    style={Form.Input}
-                    onChangeText={text => functionSetComplicacionRecienNacido(text)}
-                />
-            </View>
+                    <Text style={Form.InputLabel}>COMPLICACIÓN</Text>
+                    <TextInput
+                        style={Form.Input}
+                        onChangeText={text => functionSetComplicacionRecienNacido(text)}
+                    />
+                </View>
             )}
             <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
@@ -245,7 +242,7 @@ function StepFourA(props) {
                     <Picker
                         selectedValue={resultado}
                         style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => {setResultado(itemValue); functionSetResultado(itemValue)}}
+                        onValueChange={(itemValue, itemIndex) => { setResultado(itemValue); functionSetResultado(itemValue) }}
                         prompt="Seleccione"
                     >
                         <Picker.Item label="Negativo" value={false} />
