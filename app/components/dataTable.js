@@ -5,9 +5,10 @@ import { faHourglassStart, faCheckCircle, faWrench, faTrashAlt } from '@fortawes
 function dataTable(props) {
     return (
         <FlatList data={props.dataTable}
+            keyExtractor={item => item.id.toString()}
             renderItem={
                 ({ item }) => 
-                <View style={props.styeContItemList} key={item.id}>
+                <View style={props.styeContItemList}>
                     <View style={props.styleInfoTable}>
                         <Text style={props.styleItemList}>
                             {item.id}

@@ -44,14 +44,14 @@ function StepOne(props) {
                     NOTIFICACIÓN
                 </Text>
             </View>
-            <View style={[Form.InputContOne, { marginTop: 15, }]}>
+            <View style={[Form.InputContOne, { marginTop: 15,  marginBottom: 15 }]}>
     <Text style={Form.InputLabel}>NUMERO DE FICHA</Text>
                     <TextInput
                         style={Form.Input}
                         onChangeText={text => functionSetNroFicha(text)}
                     />
             </View>
-            <View style={[Form.InputContOne, { marginTop: 15, }]}>
+            <View style={[Form.InputContOne, { marginTop: 15,  marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>FECHA ELABORACIÓN</Text>
                 <TextInput
                     onFocus={showDatepicker}

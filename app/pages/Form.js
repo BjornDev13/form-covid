@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
 import {
     View, Text,
     TouchableHighlight,
@@ -14,8 +14,10 @@ import StepFourA from '../components/form/StepFourA';
 import StepFive from '../components/form/StepFive';
 import Success from '../components/form/Success';
 import { database } from "../db/database"
+import {GlobalContext} from '../context/MyContext'
 const height = Dimensions.get("window").height;
 function Form({ navigation }) {
+    const gC = useContext(GlobalContext);
     const [contBtnJustify, setContBtnJustify] = useState('center')
     const [btnBackActive, setBtnBackActive] = useState('none');
     const [btnNextActive, setBtnNextActive] = useState('flex');
@@ -354,7 +356,19 @@ function Form({ navigation }) {
         fechaTomaMuestra,
         codigoBarra,
         observaciones
-    ]
+    ];
+    async function loadDataAsync() {
+        try {
+            await database.getFicha(gC.setDataGlobal);
+        } catch (e) {
+            console.warn(e);
+        }
+    }
+    const saveData = () =>{
+        loadDataAsync();
+        database.insertFicha(dataSend, nextStep)
+        database.getFicha(gC.setDataGlobal);
+    }
     return (
         <View style={[FormStyle.container, { height: height }]}>
             <PaginatorStepForm CurrentState={step} />
@@ -438,7 +452,7 @@ function Form({ navigation }) {
                         </View>
                     </TouchableHighlight>
                     {step === 5 ? (
-                        <TouchableHighlight onPress={() => database.insertFicha(dataSend, nextStep)} underlayColor='transparent'>
+                        <TouchableHighlight onPress={() => saveData()} underlayColor='transparent'>
                             <View style={[FormStyle.btnNext, { width: widthBtnNext, display: btnNextActive }]}>
                                 <Text style={FormStyle.btnNextText}>Guardar</Text>
                             </View>

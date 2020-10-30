@@ -1,9 +1,15 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Image, View, TextInput, Text, TouchableHighlight, KeyboardAvoidingView } from "react-native";
 import login from "../assets/styles/loginStyles";
-import {database} from "../db/database"
+import {database} from "../db/database";
+import {GlobalContext} from '../context/MyContext'
 export default function LoginSceen({ navigation }) {
-  
+  const gC = useContext(GlobalContext)
+  const goToHome  = () => {
+    navigation.navigate('PrincipalPages');
+    database.setupDatabaseAsync()
+    database.getFicha(gC.setDataGlobal)
+  }
   return (
     <KeyboardAvoidingView
     behavior={Platform.OS == "ios" ? "padding" : "height"}
@@ -31,7 +37,7 @@ export default function LoginSceen({ navigation }) {
         />
       </View>
       <View style={login.contentButonLogin}>
-        <TouchableHighlight onPress={() => {navigation.navigate('PrincipalPages'); database.setupDatabaseAsync()}} underlayColor='transparent'>
+        <TouchableHighlight onPress={() => goToHome()} underlayColor='transparent'>
           <View style={login.buttLogin}>
             <Text style={login.textButoon}>Iniciar</Text>
           </View>

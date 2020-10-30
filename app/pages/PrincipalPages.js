@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import {
     Text, View, ImageBackground, TouchableHighlight, Platform, KeyboardAvoidingView
 } from "react-native";
@@ -8,21 +8,9 @@ import Paginator from "../components/Paginator";
 import DataTable from "../components/dataTable"
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faPowerOff } from '@fortawesome/free-solid-svg-icons';
-import { database } from "../db/database"
+import {GlobalContext} from '../context/MyContext'
 function PrincipalPages({ navigation }) {
-    const [data, setData] = useState([]);
-
-    useEffect(() => {
-        async function loadDataAsync() {
-            try {
-                await database.getFicha(setData);
-            } catch (e) {
-                console.warn(e);
-            }
-        }
-        loadDataAsync();
-    }, [])
-    console.log(data)
+    const gC = useContext(GlobalContext)
     return (
         <KeyboardAvoidingView
             behavior={Platform.OS == "ios" ? "padding" : "height"}
@@ -73,7 +61,7 @@ function PrincipalPages({ navigation }) {
                         <DataTable
                             styleInfoTable={principal.styleInfoTable}
                             styleIconTables={principal.styleIconTables}
-                            dataTable={data}
+                            dataTable={gC.dataGlobal}
                             styeContItemList={principal.contItemList}
                             styleItemList={principal.itemList}
                             styleIconStatusDone={principal.styleIconStatusDone}
