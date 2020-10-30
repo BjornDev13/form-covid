@@ -1,7 +1,9 @@
 import React from "react";
 import { Image, View, TextInput, Text, TouchableHighlight, KeyboardAvoidingView } from "react-native";
 import login from "../assets/styles/loginStyles";
+import {database} from "../db/database"
 export default function LoginSceen({ navigation }) {
+  
   return (
     <KeyboardAvoidingView
     behavior={Platform.OS == "ios" ? "padding" : "height"}
@@ -29,7 +31,7 @@ export default function LoginSceen({ navigation }) {
         />
       </View>
       <View style={login.contentButonLogin}>
-        <TouchableHighlight onPress={() => navigation.navigate('PrincipalPages')} underlayColor='transparent'>
+        <TouchableHighlight onPress={() => {navigation.navigate('PrincipalPages'); database.setupDatabaseAsync()}} underlayColor='transparent'>
           <View style={login.buttLogin}>
             <Text style={login.textButoon}>Iniciar</Text>
           </View>

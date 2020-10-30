@@ -1,0 +1,47 @@
+import * as SQLite from 'expo-sqlite'
+const db = SQLite.openDatabase('db.suis');
+
+const setupDatabaseAsync = async () => {
+    return new Promise((resolve, reject) => {
+        db.transaction(tx => {
+            tx.executeSql(
+                'CREATE TABLE IF NOT EXISTS covid ( id INTEGER PRIMARY KEY AUTOINCREMENT,  userId text,  statusSend text, nroFicha text, fechaElaboracion text, estSalud text, ninioCdulado text,  nacionalidad text,  tipoDocumento text,  cedula text,  primerNombre text,  segundoNombre text,  primerApellido text,  segundoApellido text,  sexo text,  fechaNacimiento text,  edad text,  estado text,  municipio text,  parroquia text,  zonaIndustrial text,  avenidaCalle text,  casaEdificio text,  pisoPlanta text,  tlf text,  tlfHabitacion text,  ocupacion text,  nacionalidadRepresentante text,  cedulaRepresentante text,  nombreRepresentante text,  estadoLugarAtencion text,  municipioLugarAtencion text,  parroquiaLugarAtencion text,  medico text,  sintomatico text,  fechaSintoma text,  poblacionRiesgo text,  nroSemanasGestacion text,  nroGesta text,  nroPartos text,  nroAbortos text,  nroCesareas text,  culminacionEmbarazo text,  procedimiento text,  isComplicacion text,  complicacion text,  nacimiento text,  edadGesta text,  sexoRecienNacido text,  peso text,  talla text,  isComplicacionRecienNacido text,  complicacionRecienNacido text,  relacionPcr text,  resultado text,  tipoExamen text,  fechaTomaMuestra date,  codigoBarra text,  observaciones text )'
+            )
+        },
+            (_, error) => { console.warn("db error creating tables"); console.warn(error); reject(error) },
+            (_, success) => { resolve(success) }
+        )
+    })
+}
+
+const getFicha = (setDataFunc) => {
+    db.transaction(
+        tx => {
+            tx.executeSql(
+                'select * from covid',
+                [],
+                (_, { rows: { _array } }) => {
+                    setDataFunc(_array)
+                }
+            );
+        },
+        (t, error) => { console.warn("db error load data" + t); console.warn(error) },
+        (_t, _success) => { console.info("data cargada") }
+    );
+}
+
+//TODO CAMBIAR EL VALOR DEL USER ID
+const insertFicha = (dataFicha, nextStep) => {
+    db.transaction(tx => {
+        tx.executeSql('insert into covid ( userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado, nacionalidad, tipoDocumento, cedula, primerNombre, segundoNombre, primerApellido, segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf, tlfHabitacion, ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, municipioLugarAtencion, parroquiaLugarAtencion, medico, sintomatico, fechaSintoma, poblacionRiesgo, nroSemanasGestacion, nroGesta, nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion, complicacion, nacimiento, edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido, complicacionRecienNacido, relacionPcr, resultado, tipoExamen, fechaTomaMuestra, codigoBarra, observaciones ) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', dataFicha);
+    },
+        (t, error) => { console.log("db error insertUser " + t); console.log(error); },
+        (t, success) => { nextStep() }
+    )
+}
+
+export const database = {
+    setupDatabaseAsync,
+    getFicha,
+    insertFicha,
+}

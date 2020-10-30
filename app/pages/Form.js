@@ -12,30 +12,26 @@ import StepTwoA from '../components/form/StepTwoA';
 import StepThreeA from '../components/form/StepThreeA';
 import StepFourA from '../components/form/StepFourA';
 import StepFive from '../components/form/StepFive';
-import Success from '../components/form/Success'
+import Success from '../components/form/Success';
+import { database } from "../db/database"
 const height = Dimensions.get("window").height;
-function Form({navigation}) {
+function Form({ navigation }) {
     const [contBtnJustify, setContBtnJustify] = useState('center')
     const [btnBackActive, setBtnBackActive] = useState('none');
     const [btnNextActive, setBtnNextActive] = useState('flex');
     const [widthBtnNext, setWidthBtnNext] = useState(360);
     const [step, setStep] = useState(1);
-    const [textBtnNext, setTextBtnNext] = useState('Siguiente');
     /**
      * ! values of form
      */
     /**
      * * BEGIN NOTIFICACION
      */
+    const [userId, setUserId] = useState(1)
+    const [statusSend, setStatusSend] = useState('processing')
     const [nroFicha, setNroFicha] = useState('');
     const [fechaElaboracion, setFechaElaboracion] = useState('');
     const [estSalud, setEstSalud] = useState('');
-    /**
-     * * END NOTIFICACION
-     */
-    /**
-     * *BEGIN DATOS PERSONA
-     */
     const [ninioCdulado, setNinioCdulado] = useState(false);
     const [nacionalidad, setNacionalidad] = useState('');
     const [tipoDocumento, setTipoDocumento] = useState('');
@@ -60,9 +56,6 @@ function Form({navigation}) {
     const [nacionalidadRepresentante, setNacionalidadRepresentante] = useState('');
     const [cedulaRepresentante, setCedulaRepresentante] = useState('');
     const [nombreRepresentante, setNombreRepresentante] = useState('');
-    /**
-     * *BEGIN DATOS PERSONA
-     */
     const [estadoLugarAtencion, setEstadoLugarAtencion] = useState('');
     const [municipioLugarAtencion, setMunicipioLugarAtencion] = useState('');
     const [parroquiaLugarAtencion, setParroquiaLugarAtencion] = useState('');
@@ -301,108 +294,171 @@ function Form({navigation}) {
             setBtnBackActive('none')
             setWidthBtnNext(340)
         }
-        if (step === 5) {
-            setTextBtnNext('Guardar')
-        } else {
-            setTextBtnNext('Siguiente')
-        }
-    }, [step])
+    }, [step]);
+    const dataSend = [
+        userId,
+        statusSend,
+        nroFicha,
+        fechaElaboracion,
+        estSalud,
+        ninioCdulado,
+        nacionalidad,
+        tipoDocumento,
+        cedula,
+        primerNombre,
+        segundoNombre,
+        primerApellido,
+        segundoApellido,
+        sexo,
+        fechaNacimiento,
+        edad,
+        estado,
+        municipio,
+        parroquia,
+        zonaIndustrial,
+        avenidaCalle,
+        casaEdificio,
+        pisoPlanta,
+        tlf,
+        tlfHabitacion,
+        ocupacion,
+        nacionalidadRepresentante,
+        cedulaRepresentante,
+        nombreRepresentante,
+        estadoLugarAtencion,
+        municipioLugarAtencion,
+        parroquiaLugarAtencion,
+        medico,
+        sintomatico,
+        fechaSintoma,
+        poblacionRiesgo,
+        nroSemanasGestacion,
+        nroGesta,
+        nroPartos,
+        nroAbortos,
+        nroCesareas,
+        culminacionEmbarazo,
+        procedimiento,
+        isComplicacion,
+        complicacion,
+        nacimiento,
+        edadGesta,
+        sexoRecienNacido,
+        peso,
+        talla,
+        isComplicacionRecienNacido,
+        complicacionRecienNacido,
+        relacionPcr,
+        resultado,
+        tipoExamen,
+        fechaTomaMuestra,
+        codigoBarra,
+        observaciones
+    ]
     return (
         <View style={[FormStyle.container, { height: height }]}>
             <PaginatorStepForm CurrentState={step} />
             <View style={[FormStyle.formContent, { height: height }]}>
                 <ScrollView style={{ width: "100%", height: height }}>
-                    <StepOne 
-                    currentStep={step} 
-                    functionSetNroFicha={functionSetNroFicha} 
-                    functionSetFechaElaboracion={functionSetFechaElaboracion}
+                    <StepOne
+                        currentStep={step}
+                        functionSetNroFicha={functionSetNroFicha}
+                        functionSetFechaElaboracion={functionSetFechaElaboracion}
                     />
                     <StepTwoA currentStep={step}
-                    functionSetNinioCdulado={functionSetNinioCdulado}
-                    functionSetNacionalidad={functionSetNacionalidad}
-                    functionSetTipoDocumento={functionSetTipoDocumento}
-                    functionSetCedula={functionSetCedula}
-                    functionSetPrimerNombre={functionSetPrimerNombre}
-                    functionSetSegundoNombre={functionSetSegundoNombre}
-                    functionSetPrimerApellido={functionSetPrimerApellido}
-                    functionSetSegundoApellido={functionSetSegundoApellido}
-                    functionSetSexo={functionSetSexo}
-                    functionSetFechaNacimiento={functionSetFechaNacimiento}
-                    functionSetEdad={functionSetEdad}
-                    functionSetEstado={functionSetEstado}
-                    functionSetMunicipio={functionSetMunicipio}
-                    functionSetParroquia={functionSetParroquia}
-                    functionSetZonaIndustrial={functionSetZonaIndustrial}
-                    functionSetAvenidaCalle={functionSetAvenidaCalle}
-                    functionSetCasaEdificio={functionSetCasaEdificio}
-                    functionSetPisoPlanta={functionSetPisoPlanta}
-                    functionSetTlf={functionSetTlf}
-                    functionSetTlfHabitacion={functionSetTlfHabitacion}
-                    functionSetOcupacion={functionSetOcupacion}
-                    functionSetNacionalidadRepresentante={functionSetNacionalidadRepresentante}
-                    functionSetCedulaRepresentante={functionSetCedulaRepresentante}
-                    functionSetNombreRepresentante={functionSetNombreRepresentante}
+                        functionSetNinioCdulado={functionSetNinioCdulado}
+                        functionSetNacionalidad={functionSetNacionalidad}
+                        functionSetTipoDocumento={functionSetTipoDocumento}
+                        functionSetCedula={functionSetCedula}
+                        functionSetPrimerNombre={functionSetPrimerNombre}
+                        functionSetSegundoNombre={functionSetSegundoNombre}
+                        functionSetPrimerApellido={functionSetPrimerApellido}
+                        functionSetSegundoApellido={functionSetSegundoApellido}
+                        functionSetSexo={functionSetSexo}
+                        functionSetFechaNacimiento={functionSetFechaNacimiento}
+                        functionSetEdad={functionSetEdad}
+                        functionSetEstado={functionSetEstado}
+                        functionSetMunicipio={functionSetMunicipio}
+                        functionSetParroquia={functionSetParroquia}
+                        functionSetZonaIndustrial={functionSetZonaIndustrial}
+                        functionSetAvenidaCalle={functionSetAvenidaCalle}
+                        functionSetCasaEdificio={functionSetCasaEdificio}
+                        functionSetPisoPlanta={functionSetPisoPlanta}
+                        functionSetTlf={functionSetTlf}
+                        functionSetTlfHabitacion={functionSetTlfHabitacion}
+                        functionSetOcupacion={functionSetOcupacion}
+                        functionSetNacionalidadRepresentante={functionSetNacionalidadRepresentante}
+                        functionSetCedulaRepresentante={functionSetCedulaRepresentante}
+                        functionSetNombreRepresentante={functionSetNombreRepresentante}
                     />
-                    <StepThreeA currentStep={step} 
-                    functionSetEstadoLugarAtencion={functionSetEstadoLugarAtencion}
-                    functionSetMunicipioLugarAtencion={functionSetMunicipioLugarAtencion}
-                    functionSetParroquiaLugarAtencion={functionSetParroquiaLugarAtencion}
-                    functionSetMedico={functionSetMedico}
-                    functionSetSintomatico={functionSetSintomatico}
-                    functionSetFechaSintoma={functionSetFechaSintoma}
-                    functionSetPoblacionRiesgo={functionSetPoblacionRiesgo}
+                    <StepThreeA currentStep={step}
+                        functionSetEstadoLugarAtencion={functionSetEstadoLugarAtencion}
+                        functionSetMunicipioLugarAtencion={functionSetMunicipioLugarAtencion}
+                        functionSetParroquiaLugarAtencion={functionSetParroquiaLugarAtencion}
+                        functionSetMedico={functionSetMedico}
+                        functionSetSintomatico={functionSetSintomatico}
+                        functionSetFechaSintoma={functionSetFechaSintoma}
+                        functionSetPoblacionRiesgo={functionSetPoblacionRiesgo}
                     />
                     <StepFourA currentStep={step}
-                    functionSetNroSemanasGestacion={functionSetNroSemanasGestacion}
-                    functionSetNroGesta={functionSetNroGesta}
-                    functionSetNroPartos={functionSetNroPartos}
-                    functionSetNroAbortos={functionSetNroAbortos}
-                    functionSetNroCesareas={functionSetNroCesareas}
-                    functionSetCulminacionEmbarazo={functionSetCulminacionEmbarazo}
-                    functionSetProcedimiento={functionSetProcedimiento}
-                    functionSetIsComplicacion={functionSetIsComplicacion}
-                    functionSetComplicacion={functionSetComplicacion}
-                    functionSetNacimiento={functionSetNacimiento}
-                    functionSetEdadGesta={functionSetEdadGesta}
-                    functionSetSexoRecienNacido={functionSetSexoRecienNacido}
-                    functionSetPeso={functionSetPeso}
-                    functionSetTalla={functionSetTalla}
-                    functionSetIsComplicacionRecienNacido={functionSetIsComplicacionRecienNacido}
-                    functionSetComplicacionRecienNacido={functionSetComplicacionRecienNacido}
-                    functionSetRelacionPcr={functionSetRelacionPcr}
-                    functionSetResultado={functionSetResultado}
+                        functionSetNroSemanasGestacion={functionSetNroSemanasGestacion}
+                        functionSetNroGesta={functionSetNroGesta}
+                        functionSetNroPartos={functionSetNroPartos}
+                        functionSetNroAbortos={functionSetNroAbortos}
+                        functionSetNroCesareas={functionSetNroCesareas}
+                        functionSetCulminacionEmbarazo={functionSetCulminacionEmbarazo}
+                        functionSetProcedimiento={functionSetProcedimiento}
+                        functionSetIsComplicacion={functionSetIsComplicacion}
+                        functionSetComplicacion={functionSetComplicacion}
+                        functionSetNacimiento={functionSetNacimiento}
+                        functionSetEdadGesta={functionSetEdadGesta}
+                        functionSetSexoRecienNacido={functionSetSexoRecienNacido}
+                        functionSetPeso={functionSetPeso}
+                        functionSetTalla={functionSetTalla}
+                        functionSetIsComplicacionRecienNacido={functionSetIsComplicacionRecienNacido}
+                        functionSetComplicacionRecienNacido={functionSetComplicacionRecienNacido}
+                        functionSetRelacionPcr={functionSetRelacionPcr}
+                        functionSetResultado={functionSetResultado}
                     />
-                    <StepFive 
-                    currentStep={step}
-                    functionSetTipoExamen={functionSetTipoExamen}
-                    functionSetFechaTomaMuestra={functionSetFechaTomaMuestra}
-                    functionSetCodigoBarra={functionSetCodigoBarra}
-                    functionSetObservaciones={functionSetObservaciones}
+                    <StepFive
+                        currentStep={step}
+                        functionSetTipoExamen={functionSetTipoExamen}
+                        functionSetFechaTomaMuestra={functionSetFechaTomaMuestra}
+                        functionSetCodigoBarra={functionSetCodigoBarra}
+                        functionSetObservaciones={functionSetObservaciones}
                     />
                     <Success currentStep={step} />
                 </ScrollView>
             </View>
             {step < 6 && (
                 <View style={[FormStyle.contButtons, { justifyContent: contBtnJustify }]}>
-                <TouchableHighlight onPress={backStep} underlayColor='transparent'>
-                    <View style={[FormStyle.btnBack, { width: 180, display: btnBackActive }]}>
-                        <Text style={FormStyle.btnBackText}>Regresar</Text>
-                    </View>
-                </TouchableHighlight>
-                <TouchableHighlight onPress={nextStep} underlayColor='transparent'>
-                    <View style={[FormStyle.btnNext, { width: widthBtnNext, display: btnNextActive }]}>
-                        <Text style={FormStyle.btnNextText}>{textBtnNext}</Text>
-                    </View>
-                </TouchableHighlight>
-            </View>
+                    <TouchableHighlight onPress={backStep} underlayColor='transparent'>
+                        <View style={[FormStyle.btnBack, { width: 180, display: btnBackActive }]}>
+                            <Text style={FormStyle.btnBackText}>Regresar</Text>
+                        </View>
+                    </TouchableHighlight>
+                    {step === 5 ? (
+                        <TouchableHighlight onPress={() => database.insertFicha(dataSend, nextStep)} underlayColor='transparent'>
+                            <View style={[FormStyle.btnNext, { width: widthBtnNext, display: btnNextActive }]}>
+                                <Text style={FormStyle.btnNextText}>Guardar</Text>
+                            </View>
+                        </TouchableHighlight>
+                    ) : (
+                            <TouchableHighlight onPress={nextStep} underlayColor='transparent'>
+                                <View style={[FormStyle.btnNext, { width: widthBtnNext, display: btnNextActive }]}>
+                                    <Text style={FormStyle.btnNextText}>Siguiente</Text>
+                                </View>
+                            </TouchableHighlight>
+                        )}
+                </View>
             )}
             {step > 5 && (
                 <View style={[FormStyle.contButtons, { justifyContent: "center" }]}>
-                    <TouchableHighlight onPress={nextStep} underlayColor='transparent'  onPress={() => navigation.navigate('PrincipalPages')}>
-                    <View style={[FormStyle.btnNext, { width: 360, display: "flex" }]}>
-                        <Text style={FormStyle.btnNextText}>Ok</Text>
-                    </View>
-                </TouchableHighlight>
+                    <TouchableHighlight underlayColor='transparent' onPress={() => navigation.navigate('PrincipalPages')}>
+                        <View style={[FormStyle.btnNext, { width: 360, display: "flex" }]}>
+                            <Text style={FormStyle.btnNextText}>Ok</Text>
+                        </View>
+                    </TouchableHighlight>
                 </View>
             )}
         </View>

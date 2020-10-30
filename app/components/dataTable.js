@@ -7,17 +7,17 @@ function dataTable(props) {
         <FlatList data={props.dataTable}
             renderItem={
                 ({ item }) => 
-                <View style={props.styeContItemList}>
+                <View style={props.styeContItemList} key={item.id}>
                     <View style={props.styleInfoTable}>
                         <Text style={props.styleItemList}>
-                            {item.key}
+                            {item.id}
                         </Text>
                         <Text style={props.styleItemList}>
-                            {item.perso}
+                            {item.primerNombre + ' '+ item.primerApellido + ' '+ item.cedula}
                         </Text>
                     </View>
                     <View style={props.styleIconTables}>
-                        {(item.status === "save") ? (
+                        {(item.status === "done") ? (
                             <View style={props.styleIconStatusDone}>
                                 <FontAwesomeIcon icon={faCheckCircle} style={{ color: '#81f499' }}/>
                             </View>
