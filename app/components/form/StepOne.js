@@ -1,21 +1,23 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { Text, View, Platform } from 'react-native';
-import { TextInput } from 'react-native-gesture-handler';
+import React, { useState, useEffect } from 'react';
+import { Text, View, Platform, StyleSheet, Modal } from 'react-native';
+import { TextInput, TouchableHighlight } from 'react-native-gesture-handler';
 import Form from "../../assets/styles/formStyle";
 import DateTimePicker from '@react-native-community/datetimepicker';
-import DropDownPicker from 'react-native-dropdown-picker';
+import MyModal from './MyModal';
+import MyDropDown from './MyDropDown'
+import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
+import { faSearch } from '@fortawesome/free-solid-svg-icons';
 function StepOne(props) {
-    const {functionSetNroFicha,
+    const { functionSetNroFicha,
         functionSetFechaElaboracion,
-        functionSetEstSalud} = props;
+        functionSetEstSalud } = props;
     const [display, setDisplay] = useState('flex');
+    const [textInputEstSalud, setTextInputEstSalud] = useState('seleccione uno...')
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
+    const [showDropDown, setShowDropDown] = useState(false)
     const [fechaPrint, setFechaPrint] = useState('');
-    const [value, setValue] = useState(null);
-    const [items, setItems] = useState([{ label: 'Seleccione', value: '', selected: true },
-    { label: 'Item 2', value: 'item2' },]);
-    let controller;
+    const [modalVisible, setModalVisible] = useState(false);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar'
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
@@ -26,6 +28,9 @@ function StepOne(props) {
         var yyyy = selectedDate.getFullYear();
         setFechaPrint(dd + '/' + mm + '/' + yyyy)
     };
+    const toggleDropDown = () => {
+        setModalVisible(!modalVisible);
+    }
     const showDatepicker = () => {
         setShow(true);
     };
@@ -44,14 +49,14 @@ function StepOne(props) {
                     NOTIFICACIÓN
                 </Text>
             </View>
-            <View style={[Form.InputContOne, { marginTop: 15,  marginBottom: 15 }]}>
-    <Text style={Form.InputLabel}>NUMERO DE FICHA</Text>
-                    <TextInput
-                        style={Form.Input}
-                        onChangeText={text => functionSetNroFicha(text)}
-                    />
+            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+                <Text style={Form.InputLabel}>NUMERO DE FICHA</Text>
+                <TextInput
+                    style={Form.Input}
+                    onChangeText={text => functionSetNroFicha(text)}
+                />
             </View>
-            <View style={[Form.InputContOne, { marginTop: 15,  marginBottom: 15 }]}>
+            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>FECHA ELABORACIÓN</Text>
                 <TextInput
                     onFocus={showDatepicker}
@@ -62,22 +67,20 @@ function StepOne(props) {
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 350 }]}>
                 <Text style={Form.InputLabel}>ESTABLECIMIENTO DE SALUD</Text>
-                <DropDownPicker
-                    items={items}
-                    style={Form.DropDown}
-                    containerStyle={Form.DropDownContainer}
-                    controller={instance => controller = instance}
-                    onChangeList={(items, callback) => {
-                        new Promise((resolve, reject) => resolve(setItems(items)))
-                            .then(() => callback())
-                            .catch(() => { });
-                    }}
-                    searchable={true}
-                    searchablePlaceholder="Search for an item"
-                    searchablePlaceholderTextColor="gray"
-                    defaultValue={value}
-                    onChangeItem={item => setValue(item.value)}
-                />
+                <View style={Form.InputAndBtnSearch}>
+                    <TextInput
+                        style={Form.InputAndButton}
+                        editable={false}
+                        defaultValue={textInputEstSalud}
+                    />
+                    <TouchableHighlight onPress={toggleDropDown} underlayColor='transparent'>
+                        <View style={Form.BtnSeaerchInput}>
+                            <Text style={{ color: '#FFFFFF' }}>
+                                <FontAwesomeIcon icon={faSearch} style={{ color: '#FFFFFF' }} />
+                            </Text>
+                        </View>
+                    </TouchableHighlight>
+                </View>
             </View>
             {show && (
                 <DateTimePicker
@@ -88,8 +91,16 @@ function StepOne(props) {
                     onChange={onChange}
                 />
             )}
+            {showDropDown && (<MyDropDown setShow={toggleDropDown} />)}
+            <MyModal
+                modalVisible={modalVisible}
+            >
+                <MyDropDown setShow={toggleDropDown}/>
+            </MyModal>
         </View>
     );
 }
+
+
 
 export default StepOne;
