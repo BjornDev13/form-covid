@@ -4,7 +4,7 @@ import { TextInput, TouchableHighlight } from 'react-native-gesture-handler';
 import Form from "../../assets/styles/formStyle";
 import DateTimePicker from '@react-native-community/datetimepicker';
 import MyModal from './MyModal';
-import MyDropDown from './MyDropDown'
+import EstablecimientoDropDown from './EstablecimientoDropDown'
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faSearch } from '@fortawesome/free-solid-svg-icons';
 function StepOne(props) {
@@ -91,11 +91,11 @@ function StepOne(props) {
                     onChange={onChange}
                 />
             )}
-            {showDropDown && (<MyDropDown setShow={toggleDropDown} />)}
+            {showDropDown && (<EstablecimientoDropDown setShow={toggleDropDown} />)}
             <MyModal
                 modalVisible={modalVisible}
             >
-                <MyDropDown setShow={toggleDropDown}/>
+                <EstablecimientoDropDown setShow={toggleDropDown}/>
             </MyModal>
         </View>
     );

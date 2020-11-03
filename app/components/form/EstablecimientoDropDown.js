@@ -1,16 +1,16 @@
 import React from 'react';
 import { Text, View, Button } from 'react-native';
 import Form from '../../assets/styles/formStyle';
-function MyDropDown(props) {
+function EstablecimientoDropDown(props) {
     const {setShow} = props;
     return (
-        <View style={Form.MyDropDownCont}>
+        <View style={Form.EstablecimientoDropDown}>
             <Text>
-                DropDown
+                Establecimiento
             </Text>
             <Button onPress={setShow} title="close" />
         </View>
     );
 }
 
-export default MyDropDown;
+export default EstablecimientoDropDown;

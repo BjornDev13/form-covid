@@ -1,9 +1,11 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
+import axios from 'axios';
 import { Image, View, TextInput, Text, TouchableHighlight, KeyboardAvoidingView } from "react-native";
 import login from "../assets/styles/loginStyles";
 import {database} from "../db/database";
 import {GlobalContext} from '../context/MyContext'
 export default function LoginSceen({ navigation }) {
+  const [isLogin, setIsLogin] = useState(false)
   const gC = useContext(GlobalContext)
   const goToHome  = () => {
     navigation.navigate('PrincipalPages');
