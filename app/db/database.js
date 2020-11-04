@@ -64,8 +64,11 @@ const getUser = (usuario, clave, setDataUser) => {
                 'select idsuis from users where username=? AND password=?',
                 [usuario, clave],
                 (_, { rows: { _array } }) => {
-                    
-                    setDataUser(_array)
+                    if (_array.length > 0) {
+                        setDataUser(_array[0]);
+                    } else {
+                        setDataUser({});
+                    }
                 }
             );
         },
@@ -87,13 +90,14 @@ const insertFicha = (dataFicha, nextStep) => {
     )
 }
 // *obtenemos el valor del usuario
-const insertUser = (idSuis, username, pass, setregisterLocal) => {
+const insertUser = (idSuis, username, pass, setDataUser) => {
     db.transaction(tx => {
         tx.executeSql('insert into users (idsuis, username, password) values (?,?,?)', [idSuis, username, pass])
     },
-        (t, error) => { console.log("db error insertUser " + t); console.log(error); },
-        (t, success) => { setregisterLocal();console.log(`usuario creada para ${idSuis}`) }
-        )
+    (t, error) => { console.log("db error insertUser " + t); console.log(error); },
+    (t, success) => {
+        getUser(username, pass, setDataUser);
+    })
 }
 
 const dropDatabaseTablesAsync = async () => {
