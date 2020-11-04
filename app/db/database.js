@@ -40,8 +40,23 @@ const insertFicha = (dataFicha, nextStep) => {
     )
 }
 
+const dropDatabaseTablesAsync = async () => {
+    return new Promise((resolve, reject) => {
+      db.transaction(tx => {
+        tx.executeSql(
+          'drop table covid',
+          [],
+          (_, result) => { resolve(result) },
+          (_, error) => { console.log("error dropping users table"); reject(error)
+          }
+        )
+      })
+    })
+  }
+
 export const database = {
     setupDatabaseAsync,
     getFicha,
     insertFicha,
+    dropDatabaseTablesAsync
 }

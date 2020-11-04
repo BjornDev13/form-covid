@@ -8,7 +8,7 @@ function stepTwoA(props) {
     const [display, setDisplay] = useState('none');
     const [sexo, setSexo] = useState('');
     const [selectedValueOne, setSelectedValueOne] = useState("No");
-    const [showDataPadres, setShowDataPadre] = useState (false)
+    const [showDataPadres, setShowDataPadre] = useState (false);
     const [selectedValueTwo, setSelectedValueTwo] = useState("V");
     const [selectedValueThree, setSelectedValueThree] = useState("C");
     const [selectedValueFour, setSelectedValueFour] = useState("V");
@@ -49,7 +49,7 @@ function stepTwoA(props) {
         } else {
             setDisplay('none');
         }
-    }, [props.currentStep])
+    }, [props.currentStep]);
     const {functionSetNinioCdulado, functionSetNacionalidad, functionSetTipoDocumento, functionSetCedula,
         functionSetPrimerNombre, functionSetSegundoNombre,  functionSetPrimerApellido, functionSetSegundoApellido,
         functionSetSexo, functionSetFechaNacimiento, functionSetEdad,
@@ -102,13 +102,22 @@ function stepTwoA(props) {
                     <Picker.Item label="Pasaporte" value='P' />
                 </Picker>
             </View>
-            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
-                <Text style={Form.InputLabel}>CEDULA</Text>
-                <TextInput
-                    onChangeText={text => functionSetCedula(text)}
-                    style={Form.Input}
-                />
-            </View>
+            {selectedValueThree === 'C' ?
+                (<View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>CEDULA</Text>
+                    <TextInput
+                        onChangeText={text => functionSetCedula(text)}
+                        style={Form.Input}
+                    />
+                </View>) :
+                (<View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>PASAPORTE</Text>
+                    <TextInput
+                        onChangeText={text => functionSetPasaporte(text)}
+                        style={Form.Input}
+                    />
+                </View>)
+            }
             <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>PRIMER NOMBRE</Text>

@@ -40,6 +40,7 @@ function Form({ navigation }) {
     const [nacionalidad, setNacionalidad] = useState('');
     const [tipoDocumento, setTipoDocumento] = useState('');
     const [cedula, setCedula] = useState('');
+    const [pasaporte, setPasaporte] = useState('');
     const [primerNombre, setPrimerNombre] = useState('');
     const [segundoNombre, setSegundoNombre] = useState('');
     const [primerApellido, setPrimerApellido] = useState('');
@@ -115,6 +116,9 @@ function Form({ navigation }) {
     }
     const functionSetCedula = (value) => {
         setCedula(value)
+    }
+    const functionSetPasaporte = (value) => {
+        setPasaporte(value)
     }
     const functionSetPrimerNombre = (value) => {
         setPrimerNombre(value)
@@ -301,7 +305,7 @@ function Form({ navigation }) {
     }, [step]);
     const dataSend = [
         userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado,
-        nacionalidad, tipoDocumento, cedula, primerNombre, segundoNombre, primerApellido, 
+        nacionalidad, tipoDocumento, cedula, pasaporte, primerNombre, segundoNombre, primerApellido, 
         segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, 
         zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf,tlfHabitacion,
         ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, municipioLugarAtencion, parroquiaLugarAtencion,
@@ -338,6 +342,7 @@ function Form({ navigation }) {
                         functionSetNacionalidad={functionSetNacionalidad}
                         functionSetTipoDocumento={functionSetTipoDocumento}
                         functionSetCedula={functionSetCedula}
+                        functionSetPasaporte={functionSetPasaporte}
                         functionSetPrimerNombre={functionSetPrimerNombre}
                         functionSetSegundoNombre={functionSetSegundoNombre}
                         functionSetPrimerApellido={functionSetPrimerApellido}
