@@ -73,7 +73,7 @@ export default function LoginSceen({ navigation }) {
             console.log('no esta seteando el valor')
           }
         })
-    }else if (dataUser !== null) {
+    }else if (dataUser !== null || dataUser.length > 0) {
       dataUser.map((val)=> {
         gC.setIdUser(val.idsuis);
       });

@@ -5,9 +5,13 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { Picker } from '@react-native-picker/picker';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faCalendar } from '@fortawesome/free-solid-svg-icons';
+import tipoExamenVal from '../data-insert/tipoExamen'
+import tipoResultadoVal from '../data-insert/tipoResultado'
+//TODO CREAR DROP DOWN PARA TIPO RESULTADO
 function StepFive(props) {
     const [display, setDisplay] = useState('none');
     const [tipoExamen, setTipoExamen] = useState('');
+    const [tipoResultado, setTipoResultado] = useState('');
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
@@ -52,8 +56,9 @@ function StepFive(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) => {setTipoExamen(itemValue); functionSetTipoExamen(itemValue)}}
                 >
-                    <Picker.Item label="Tipo uno" value='uno' />
-                    <Picker.Item label="Tipo dos" value='dos' />
+                    {tipoExamenVal.map((v, i)=> ( 
+                        <Picker.Item label={v.descripcion} value={v.idexamen} key={i} />
+                        ))}
                 </Picker>
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>

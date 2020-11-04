@@ -22,23 +22,25 @@ const setupDatabaseUserAsync = async () => {
             )
         },
             (_, error) => { console.warn("db error creating tables"); console.warn(error); reject(error) },
-            (_, success) => { console.log('creo') }
+            (_, success) => { console.log('tabla de usuarios creada') }
         )
     })
 }
 
-const createTableTipoExamen = async () => {
+const createTableEstavblecimiento = async () => {
     return new Promise((resolve, reject) => {
         db.transaction(tx => {
             tx.executeSql(
-                'CREATE TABLE IF NOT EXISTS tipo_examen ( id INTEGER PRIMARY KEY AUTOINCREMENT,  idexamen text, descripcion text)'
+                'CREATE TABLE IF NOT EXISTS establecimiento ( id INTEGER PRIMARY KEY AUTOINCREMENT,  idestb text, descripcion text, parroquia INTEGER)'
             )
         },
             (_, error) => { console.warn("db error creating table tipo examen"); console.warn(error); reject(error) },
-            (_, success) => { resolve(success) }
+            (_, success) => { console.info('tabla ESTABLECIMIENTO creada exitosamente') }
         )
     })
 }
+
+
 
 const getFicha = (setDataFunc, userId) => {
     db.transaction(
@@ -48,12 +50,11 @@ const getFicha = (setDataFunc, userId) => {
                 [userId],
                 (_, { rows: { _array } }) => {
                     setDataFunc(_array)
-                    console.log(_array)
                 }
             );
         },
         (t, error) => { console.warn("db error get ficaha" + t); console.warn(error) },
-        (_t, _success) => { console.info("data cargada") }
+        (_t, _success) => { console.info("data de la ficha cargada") }
     );
 }
 const getUser = (usuario, clave, setDataUser) => {
@@ -72,7 +73,7 @@ const getUser = (usuario, clave, setDataUser) => {
             //console.warn(t);
             setupDatabaseUserAsync()
         },
-        (_t, _success) => { console.info("data cargada") }
+        (_t, _success) => { console.info("data del usuario cargada") }
     );
 }
 
@@ -91,7 +92,7 @@ const insertUser = (idSuis, username, pass, setregisterLocal) => {
         tx.executeSql('insert into users (idsuis, username, password) values (?,?,?)', [idSuis, username, pass])
     },
         (t, error) => { console.log("db error insertUser " + t); console.log(error); },
-        (t, success) => { setregisterLocal();console.log('okokok') }
+        (t, success) => { setregisterLocal();console.log(`usuario creada para ${idSuis}`) }
         )
 }
 
@@ -101,7 +102,7 @@ const dropDatabaseTablesAsync = async () => {
         tx.executeSql(
           'drop table covid',
           [],
-          (_, result) => { resolve(result) },
+          (_, result) => { console.log('tabla covid eliminada correctamente') },
           (_, error) => { console.log("error dropping users table"); reject(error)
           }
         )
