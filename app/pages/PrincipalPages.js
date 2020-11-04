@@ -11,6 +11,14 @@ import { faPowerOff } from '@fortawesome/free-solid-svg-icons';
 import {GlobalContext} from '../context/MyContext'
 function PrincipalPages({ navigation }) {
     const gC = useContext(GlobalContext)
+    const closeSession = () => {
+        gC.setIdUser(null)
+    }
+    useEffect(() => {
+        if (gC.idUser === null) {
+            navigation.navigate('LoginScreen')
+        }
+    }, [gC.idUser])
     return (
         <KeyboardAvoidingView
             behavior={Platform.OS == "ios" ? "padding" : "height"}
@@ -19,7 +27,7 @@ function PrincipalPages({ navigation }) {
             <View style={principal.bgGroundLight}>
                 <ImageBackground source={require("../assets/images/bgPrincipal.jpg")} style={principal.bgImage}>
                     <View style={principal.btnLogout}>
-                        <TouchableHighlight onPress={() => navigation.navigate('LoginScreen')}>
+                        <TouchableHighlight onPress={() => {navigation.navigate('LoginScreen');closeSession()}}>
                             <FontAwesomeIcon icon={faPowerOff} style={{ color: "#ffffff" }} />
                         </TouchableHighlight>
                     </View>

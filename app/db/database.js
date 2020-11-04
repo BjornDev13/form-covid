@@ -14,6 +14,19 @@ const setupDatabaseAsync = async () => {
     })
 }
 
+const setupDatabaseUserAsync = async () => {
+    return new Promise((resolve, reject) => {
+        db.transaction(tx => {
+            tx.executeSql(
+                'CREATE TABLE IF NOT EXISTS users ( id INTEGER PRIMARY KEY AUTOINCREMENT,  idsuis INTEGER UNIQUE, username text, password text)'
+            )
+        },
+            (_, error) => { console.warn("db error creating tables"); console.warn(error); reject(error) },
+            (_, success) => { resolve(success) }
+        )
+    })
+}
+
 const getFicha = (setDataFunc) => {
     db.transaction(
         tx => {
@@ -29,15 +42,42 @@ const getFicha = (setDataFunc) => {
         (_t, _success) => { console.info("data cargada") }
     );
 }
+const getUSer = (usuario, clave, setDataUser) => {
+    db.transaction(
+        tx => {
+            tx.executeSql(
+                'select idsuis from users where username=? AND password=?',
+                [usuario, clave],
+                (_, { rows: { _array } }) => {
+                    setDataUser(_array)
+                }
+            );
+        },
+        (t, error) => { 
+            console.warn(error); 
+            console.info(t)
+        },
+        (_t, _success) => { console.info("data cargada") }
+    );
+}
 
 //TODO CAMBIAR EL VALOR DEL USER ID
 const insertFicha = (dataFicha, nextStep) => {
     db.transaction(tx => {
         tx.executeSql('insert into covid ( userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado, nacionalidad, tipoDocumento, cedula,pasaporte, primerNombre, segundoNombre, primerApellido, segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf, tlfHabitacion, ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, municipioLugarAtencion, parroquiaLugarAtencion, medico, sintomatico, fechaSintoma, poblacionRiesgo, nroSemanasGestacion, nroGesta, nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion, complicacion, nacimiento, edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido, complicacionRecienNacido, relacionPcr, resultado, tipoExamen, fechaTomaMuestra, codigoBarra, observaciones ) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', dataFicha);
     },
-        (t, error) => { console.log("db error insertUser " + t); console.log(error); },
+        (t, error) => { console.log("db error ficha " + t); console.log(error); },
         (t, success) => { nextStep() }
     )
+}
+// *obtenemos el valor del usuario
+const insertUser = (idSuis, username, pass, setregisterLocal) => {
+    db.transaction(tx => {
+        tx.executeSql('insert into users (idsuis, username, password) values (?,?,?)', [idSuis, username, pass])
+    },
+        (t, error) => { console.log("db error insertUser " + t); console.log(error); },
+        (t, success) => { setregisterLocal() }
+        )
 }
 
 const dropDatabaseTablesAsync = async () => {
@@ -53,10 +93,27 @@ const dropDatabaseTablesAsync = async () => {
       })
     })
   }
+  const dropDatabaseTablesUserAsync = async () => {
+    return new Promise((resolve, reject) => {
+      db.transaction(tx => {
+        tx.executeSql(
+          'drop table users',
+          [],
+          (_, result) => { resolve(result) },
+          (_, error) => { console.log("error dropping users table"); reject(error)
+          }
+        )
+      })
+    })
+  }
 
 export const database = {
     setupDatabaseAsync,
     getFicha,
     insertFicha,
-    dropDatabaseTablesAsync
+    dropDatabaseTablesAsync, 
+    setupDatabaseUserAsync, 
+    getUSer, 
+    insertUser,
+    dropDatabaseTablesUserAsync
 }

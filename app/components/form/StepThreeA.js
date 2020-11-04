@@ -1,22 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { Text, View, TextInput } from 'react-native';
+import { Text, View, TextInput, TouchableHighlight } from 'react-native';
 import Form from "../../assets/styles/formStyle"
 import DropDownPicker from 'react-native-dropdown-picker';
 import { Picker } from '@react-native-picker/picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
+import MyModal from './MyModal';
+import MunicipioDropDown from './drop-down/MunicipioDropDown'
+import ParroquiaDropDown from './drop-down/ParroquiaDropDown';
+import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
+import { faSearch,faCalendar } from '@fortawesome/free-solid-svg-icons';
 function StepThreeA(props) {
     const [display, setDisplay] = useState('none');
     const [sintomatico, setSintomatico] = useState('No');
     const [showFechaSintomas, setShowFechaSintomas] = useState(false)
     const [valueEstado, setValueEstado] = useState(null);
     const [itemsEstado, setItemsEstado] = useState([]);
-    const [valueMunicipio, setValueMunicipio] = useState(null);
-    const [itemsMunicipio, setItemsMunicipio] = useState([]);
-    const [valueParroquia, setValueParroquia] = useState(null);
-    const [itemsParroquia, setItemsParroquia] = useState([]);
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
-    const [fechaPrint, setFechaPrint] = useState('');
+    const [modalVisible, setModalVisible] = useState(false);
+    const [modalVisibleTwo, setModalVisibleTwo] = useState(false);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
     let controller;
     const onChange = (event, selectedDate) => {
@@ -26,8 +28,7 @@ function StepThreeA(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
-        setFechaPrint(dd + '/' + mm + '/' + yyyy)
-        functionSetFechaSintoma(fechaPrint);
+        functionSetFechaSintoma(dd + '/' + mm + '/' + yyyy);
     };
     const showDatepicker = () => {
         setShow(true);
@@ -38,7 +39,13 @@ function StepThreeA(props) {
         } else {
             setDisplay('none');
         }
-    }, [props.currentStep])
+    }, [props.currentStep]);
+    const toggleDropDown = () => {
+        setModalVisible(!modalVisible);
+    }
+    const toggleDropDownTwo = () => {
+        setModalVisibleTwo(!modalVisibleTwo);
+    }
     const {
         functionSetEstadoLugarAtencion,
         functionSetMunicipioLugarAtencion,
@@ -46,7 +53,10 @@ function StepThreeA(props) {
         functionSetMedico,
         functionSetSintomatico,
         functionSetFechaSintoma,
-        functionSetPoblacionRiesgo
+        functionSetPoblacionRiesgo,
+        municipioLugarAtencion,
+        parroquiaLugarAtencion,
+        fechaSintoma
     } = props;
     const sintomaticoSetValues = (itemValue) => {
         setSintomatico(itemValue); 
@@ -86,41 +96,37 @@ function StepThreeA(props) {
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>MUNICIPIO</Text>
-                <DropDownPicker
-                    items={itemsMunicipio}
-                    style={Form.DropDown}
-                    containerStyle={Form.DropDownContainer}
-                    controller={instance => controller = instance}
-                    onChangeList={(items, callback) => {
-                        new Promise((resolve, reject) => resolve(setItemsMunicipio(items)))
-                            .then(() => callback())
-                            .catch(() => { });
-                    }}
-                    searchable={true}
-                    searchablePlaceholder="Search for an item"
-                    searchablePlaceholderTextColor="gray"
-                    defaultValue={valueMunicipio}
-                    onChangeItem={item => setValueMunicipio(item.value)}
-                />
+                <View style={Form.InputAndBtnSearch}>
+                    <TextInput
+                        style={Form.InputAndButton}
+                        editable={false}
+                        defaultValue={municipioLugarAtencion}
+                    />
+                    <TouchableHighlight onPress={toggleDropDown} underlayColor='transparent'>
+                        <View style={Form.BtnSeaerchInput}>
+                            <Text style={{ color: '#FFFFFF' }}>
+                                <FontAwesomeIcon icon={faSearch} style={{ color: '#FFFFFF' }} />
+                            </Text>
+                        </View>
+                    </TouchableHighlight>
+                </View>
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>PARROQUIA</Text>
-                <DropDownPicker
-                    items={itemsParroquia}
-                    style={Form.DropDown}
-                    containerStyle={Form.DropDownContainer}
-                    controller={instance => controller = instance}
-                    onChangeList={(items, callback) => {
-                        new Promise((resolve, reject) => resolve(setItemsParroquia(items)))
-                            .then(() => callback())
-                            .catch(() => { });
-                    }}
-                    searchable={true}
-                    searchablePlaceholder="Search for an item"
-                    searchablePlaceholderTextColor="gray"
-                    defaultValue={valueParroquia}
-                    onChangeItem={item => setValueParroquia(item.value)}
-                />
+                <View style={Form.InputAndBtnSearch}>
+                    <TextInput
+                        style={Form.InputAndButton}
+                        editable={false}
+                        defaultValue={parroquiaLugarAtencion}
+                    />
+                    <TouchableHighlight onPress={toggleDropDownTwo} underlayColor='transparent'>
+                        <View style={Form.BtnSeaerchInput}>
+                            <Text style={{ color: '#FFFFFF' }}>
+                                <FontAwesomeIcon icon={faSearch} style={{ color: '#FFFFFF' }} />
+                            </Text>
+                        </View>
+                    </TouchableHighlight>
+                </View>
             </View>
             <View style={Form.FormSubHead}>
                 <Text style={Form.FormSubHeadText}>
@@ -148,12 +154,21 @@ function StepThreeA(props) {
             {showFechaSintomas && (
                 <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>FECHA INICIO DE SINTOMAS</Text>
-                <TextInput
-                    onFocus={showDatepicker}
-                    defaultValue={fechaPrint}
-                    style={Form.Input}
-                />
-            </View>
+                <View style={Form.InputAndBtnSearch}>
+                    <TextInput
+                        style={Form.InputAndButton}
+                        editable={false}
+                        defaultValue={fechaSintoma}
+                    />
+                    <TouchableHighlight onPress={showDatepicker} underlayColor='transparent'>
+                        <View style={Form.BtnSeaerchInput}>
+                            <Text style={{ color: '#FFFFFF' }}>
+                                <FontAwesomeIcon icon={faCalendar} style={{ color: '#FFFFFF' }} />
+                            </Text>
+                        </View>
+                    </TouchableHighlight>
+                </View>
+                </View>
             )}
             <View style={Form.FormSubHead}>
                 <Text style={Form.FormSubHeadText}>
@@ -176,6 +191,16 @@ function StepThreeA(props) {
                     onChange={onChange}
                 />
             )}
+            <MyModal
+                modalVisible={modalVisible}
+            >
+                <MunicipioDropDown setShow={toggleDropDown} />
+            </MyModal>
+            <MyModal
+                modalVisible={modalVisibleTwo}
+            >
+                <ParroquiaDropDown setShow={toggleDropDownTwo} />
+            </MyModal>
         </View>
     );
 }

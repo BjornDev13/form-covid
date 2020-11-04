@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput } from 'react-native';
+import { View, Text, TextInput, TouchableHighlight } from 'react-native';
 import Form from "../../assets/styles/formStyle"
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Picker } from '@react-native-picker/picker';
+import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
+import { faCalendar } from '@fortawesome/free-solid-svg-icons';
 function StepFourA(props) {
     const [display, setDisplay] = useState('none');
     const [complicacion, setComplicacion] = useState('No');
@@ -13,16 +15,14 @@ function StepFourA(props) {
     const [sexo, setSexo] = useState('')
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
-    const [fechaPrint, setFechaPrint] = useState('');
     const [dateTwo, setDateTwo] = useState(new Date());
     const [showTwo, setShowTwo] = useState(false);
-    const [fechaPrintTwo, setFechaPrintTwo] = useState('');
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
     const {
         functionSetNroSemanasGestacion, functionSetNroGesta, functionSetNroPartos, functionSetNroAbortos, functionSetNroCesareas,
         functionSetCulminacionEmbarazo, functionSetProcedimiento, functionSetIsComplicacion, functionSetComplicacion, functionSetNacimiento, functionSetEdadGesta,
         functionSetSexoRecienNacido, functionSetPeso, functionSetTalla, functionSetIsComplicacionRecienNacido, functionSetComplicacionRecienNacido, functionSetRelacionPcr,
-        functionSetResultado
+        functionSetResultado, culminacionEmbarazo,nacimiento
     } = props;
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
@@ -31,8 +31,7 @@ function StepFourA(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
-        setFechaPrint(dd + '/' + mm + '/' + yyyy);
-        functionSetCulminacionEmbarazo(fechaPrint);
+        functionSetCulminacionEmbarazo(dd + '/' + mm + '/' + yyyy);
     };
     const onChangeTwo = (event, selectedDate) => {
         const currentDate = selectedDate || dateTwo;
@@ -41,8 +40,7 @@ function StepFourA(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
-        setFechaPrintTwo(dd + '/' + mm + '/' + yyyy);
-        functionSetNacimiento(fechaPrintTwo);
+        functionSetNacimiento(dd + '/' + mm + '/' + yyyy);
     };
 
     const showDatepicker = () => {
@@ -118,11 +116,20 @@ function StepFourA(props) {
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>CULMINACIÓN EMB</Text>
-                    <TextInput
-                        onFocus={showDatepicker}
-                        defaultValue={fechaPrint}
-                        style={Form.Input}
-                    />
+                    <View style={Form.InputAndBtnSearch}>
+                        <TextInput
+                            style={[Form.InputAndButton, {width:"80%"}]}
+                            editable={false}
+                            defaultValue={culminacionEmbarazo}
+                        />
+                        <TouchableHighlight onPress={showDatepicker} underlayColor='transparent'>
+                            <View style={Form.BtnSeaerchInput}>
+                                <Text style={{ color: '#FFFFFF' }}>
+                                    <FontAwesomeIcon icon={faCalendar} style={{ color: '#FFFFFF' }} />
+                                </Text>
+                            </View>
+                        </TouchableHighlight>
+                    </View>
                 </View>
             </View>
 
@@ -161,15 +168,23 @@ function StepFourA(props) {
                     DATOS DEL RECIÉN NACIDO
                 </Text>
             </View>
-            <View style={[Form.InputContOne, { marginTop: 15, }]}>
-                <Text style={Form.InputLabel}>NACIMIENTO</Text>
-                <TextInput
-                    onFocus={showDatepickerTwo}
-                    defaultValue={fechaPrintTwo}
-                    style={Form.Input}
-
-                />
-            </View>
+            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>NACIMIENTO</Text>
+                    <View style={Form.InputAndBtnSearch}>
+                        <TextInput
+                            style={Form.InputAndButton}
+                            editable={false}
+                            defaultValue={nacimiento}
+                        />
+                        <TouchableHighlight onPress={showDatepickerTwo} underlayColor='transparent'>
+                            <View style={Form.BtnSeaerchInput}>
+                                <Text style={{ color: '#FFFFFF' }}>
+                                    <FontAwesomeIcon icon={faCalendar} style={{ color: '#FFFFFF' }} />
+                                </Text>
+                            </View>
+                        </TouchableHighlight>
+                    </View>
+                </View>
             <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>EDAD GESTACIONAL</Text>

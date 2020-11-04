@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, View, Button } from 'react-native';
-import Form from '../../assets/styles/formStyle';
+import Form from '../../../assets/styles/formStyle';
 function EstablecimientoDropDown(props) {
     const {setShow} = props;
     return (

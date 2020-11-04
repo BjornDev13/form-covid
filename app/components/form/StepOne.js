@@ -1,22 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { Text, View, Platform, StyleSheet, Modal } from 'react-native';
+import { Text, View, Platform } from 'react-native';
 import { TextInput, TouchableHighlight } from 'react-native-gesture-handler';
 import Form from "../../assets/styles/formStyle";
 import DateTimePicker from '@react-native-community/datetimepicker';
 import MyModal from './MyModal';
-import EstablecimientoDropDown from './EstablecimientoDropDown'
+import EstablecimientoDropDown from './drop-down/EstablecimientoDropDown'
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
-import { faSearch } from '@fortawesome/free-solid-svg-icons';
+import { faSearch, faCalendar } from '@fortawesome/free-solid-svg-icons';
 function StepOne(props) {
     const { functionSetNroFicha,
         functionSetFechaElaboracion,
-        functionSetEstSalud } = props;
+        functionSetEstSalud, estSalud, fechaElaboracion } = props;
     const [display, setDisplay] = useState('flex');
-    const [textInputEstSalud, setTextInputEstSalud] = useState('seleccione uno...')
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
-    const [showDropDown, setShowDropDown] = useState(false)
-    const [fechaPrint, setFechaPrint] = useState('');
     const [modalVisible, setModalVisible] = useState(false);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar'
     const onChange = (event, selectedDate) => {
@@ -26,7 +23,7 @@ function StepOne(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
-        setFechaPrint(dd + '/' + mm + '/' + yyyy)
+        functionSetFechaElaboracion(dd + '/' + mm + '/' + yyyy)
     };
     const toggleDropDown = () => {
         setModalVisible(!modalVisible);
@@ -58,20 +55,28 @@ function StepOne(props) {
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>FECHA ELABORACIÓN</Text>
-                <TextInput
-                    onFocus={showDatepicker}
-                    defaultValue={fechaPrint}
-                    style={Form.Input}
-                    onChangeText={text => functionSetFechaElaboracion(text)}
-                />
+                <View style={Form.InputAndBtnSearch}>
+                    <TextInput
+                        style={Form.InputAndButton}
+                        editable={false}
+                        defaultValue={fechaElaboracion}
+                    />
+                    <TouchableHighlight onPress={showDatepicker} underlayColor='transparent'>
+                        <View style={Form.BtnSeaerchInput}>
+                            <Text style={{ color: '#FFFFFF' }}>
+                                <FontAwesomeIcon icon={faCalendar} style={{ color: '#FFFFFF' }} />
+                            </Text>
+                        </View>
+                    </TouchableHighlight>
+                </View>
             </View>
-            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 350 }]}>
+            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>ESTABLECIMIENTO DE SALUD</Text>
                 <View style={Form.InputAndBtnSearch}>
                     <TextInput
                         style={Form.InputAndButton}
                         editable={false}
-                        defaultValue={textInputEstSalud}
+                        defaultValue={estSalud}
                     />
                     <TouchableHighlight onPress={toggleDropDown} underlayColor='transparent'>
                         <View style={Form.BtnSeaerchInput}>
@@ -91,7 +96,7 @@ function StepOne(props) {
                     onChange={onChange}
                 />
             )}
-            {showDropDown && (<EstablecimientoDropDown setShow={toggleDropDown} />)}
+            
             <MyModal
                 modalVisible={modalVisible}
             >
