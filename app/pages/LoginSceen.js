@@ -5,37 +5,49 @@ import { Image, View, TextInput, Text, TouchableHighlight, KeyboardAvoidingView,
 import login from "../assets/styles/loginStyles";
 import { database } from "../db/database";
 import { GlobalContext } from '../context/MyContext'
+
 export default function LoginSceen({ navigation }) {
-  const [dataUser, setDataUser] = useState([]);
+  const [dataUser, setDataUser] = useState(null);
   const [tableUserCreate, setTableUserCreate] = useState(false);
   const [isRegisterLocal, setregisterLocal] = useState(false)
   const [username, setUsername] = useState('');
-  const [passsword, setPassword] = useState();
+  const [password, setPassword] = useState();
   const [existTable, setExistTable] = useState(false);
   const gC = useContext(GlobalContext);
+
   const funcSetregisterLocal = () => {
     setregisterLocal(true);
   }
+
   const functSetExistTable = () => {
     setExistTable(true)
   }
+
   const funcSetDataUser = (val) => {
     setDataUser(val)
   }
-  const formData = new FormData();
-  // TODO AGG PANTALLA DE CARGA
-  //TODO VERIFICAR EL METODO PARA QUE GUARDE BIEN LOS DATOS DEL USUARIO LOCALMENTE
-  /**
-   * ? consultamos si existe la table de usuarios si es asi consultamos alli primero
+
+  /*
+   * Crea las tablas en BD al inicio
    */
-  const goToHome =  () => {
-    database.getUser(username, passsword, funcSetDataUser);
-    /**
-     * !validamos si dataUser esta vacia
-     */
-    if (dataUser === null || dataUser.length === 0) {
+  useEffect(() => {
+    database.setupDatabaseAsync();
+    database.setupDatabaseUserAsync();
+  }, []);
+
+  /*
+   * Al cambiar dataUser realiza la accion segun su valor 
+   */
+  useEffect(() => {
+    //Si es null, no hace nada
+    if (!dataUser) return;
+
+    //Si no se encontro el usuario en la BD busca en el suis
+    if (Object.keys(dataUser).length === 0) {
+      console.log("No encontro el usuario en BD");
+      const formData = new FormData();
       formData.append("user", username);
-      formData.append("password", passsword);
+      formData.append("password", password);
       axios.post(`http://sistemas.mpps.gob.ve/index.php/api/login`,
         formData,
         {
@@ -43,48 +55,40 @@ export default function LoginSceen({ navigation }) {
             'Content-Type': 'application/x-www-form-urlencoded'
           }
         }).then(r => {
-          if (r.data !== null || r.data.lenght > 0) {
-              gC.setIdUser(r.data);
+          if (r.data) {
+            database.insertUser(r.data, username, password, funcSetDataUser);
+          } else {
+            gC.setIdUser(null);
+            setDataUser(null);
           }
         })
         .catch(e => {
           console.error(e)
-          alert('Sus datos son incorrecto');
+          alert('Sus datos son incorrectos');
           gC.setIdUser(null);
-        }).finally(()=>{
-          if (gC.idUser !== null) {
-            //console.info('aqui one')
-            console.log(gC.idUser)
-            /**
-             * ! insertamos el id username y clave del usuario localmente
-             */
-            database.insertUser(gC.idUser, username, passsword, funcSetregisterLocal);
-            if (isRegisterLocal) {
-              database.setupDatabaseAsync();
-              database.getFicha(gC.setDataGlobal, gC.idUser);
-              navigation.navigate('PrincipalPages');
-            }else {
-              alert('no se pudieron guardar los datos del usuario localmente');
-              database.setupDatabaseAsync();
-              database.getFicha(gC.setDataGlobal, gC.idUser);
-              navigation.navigate('PrincipalPages');
-            } 
-          }else{
-            console.log('no esta seteando el valor')
-          }
-        })
-    }else if (dataUser !== null || dataUser.length > 0) {
-      dataUser.map((val)=> {
-        gC.setIdUser(val.idsuis);
-      });
-      //console.log(gC.idUser)
-      //console.log(dataUser)
+          setDataUser(null);
+        });
+    } else {
+      //Encontro el usuario en BD, asigna los valores
+      console.log("Encontro el usuario en BD: ", dataUser);
+      gC.setIdUser(dataUser.idsuis);
       database.getFicha(gC.setDataGlobal, gC.idUser);
-      database.setupDatabaseAsync();
       navigation.navigate('PrincipalPages');
-    }else {
-      alert('Error del Servidor')
     }
+  }, [dataUser]);
+
+  // TODO AGG PANTALLA DE CARGA
+  //TODO VERIFICAR EL METODO PARA QUE GUARDE BIEN LOS DATOS DEL USUARIO LOCALMENTE
+  /*
+   * Busca el usuario en BD
+   */
+  const searchUser = () => {
+    if (!username || !password) {
+      alert("No se ingresaron los datos");
+      return;
+    }
+
+    database.getUser(username, password, funcSetDataUser);
   }
 
   return (
@@ -116,7 +120,7 @@ export default function LoginSceen({ navigation }) {
           />
         </View>
         <View style={login.contentButonLogin}>
-          <TouchableHighlight onPress={() => goToHome()} underlayColor='transparent'>
+          <TouchableHighlight onPress={searchUser} underlayColor='transparent'>
             <View style={login.buttLogin}>
               <Text style={login.textButoon}>Iniciar</Text>
             </View>
