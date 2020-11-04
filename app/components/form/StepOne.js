@@ -14,8 +14,12 @@ function StepOne(props) {
     const [display, setDisplay] = useState('flex');
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
+    const [textEstb, setTextEstb] = useState('seleccione una');
     const [modalVisible, setModalVisible] = useState(false);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar'
+    const setTextEstbFunc = (val) => {
+        setTextEstb(val)
+    }
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
         setShow(Platform.OS === 'ios');
@@ -76,7 +80,7 @@ function StepOne(props) {
                     <TextInput
                         style={Form.InputAndButton}
                         editable={false}
-                        defaultValue={estSalud}
+                        defaultValue={textEstb}
                     />
                     <TouchableHighlight onPress={toggleDropDown} underlayColor='transparent'>
                         <View style={Form.BtnSeaerchInput}>
@@ -96,11 +100,13 @@ function StepOne(props) {
                     onChange={onChange}
                 />
             )}
-            
             <MyModal
                 modalVisible={modalVisible}
             >
-                <EstablecimientoDropDown setShow={toggleDropDown}/>
+                <EstablecimientoDropDown 
+                setShow={toggleDropDown} 
+                functionSetEstSalud={functionSetEstSalud} 
+                setTextEstbFunc={setTextEstbFunc}/>
             </MyModal>
         </View>
     );

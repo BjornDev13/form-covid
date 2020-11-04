@@ -5,7 +5,7 @@ const setupDatabaseAsync = async () => {
     return new Promise((resolve, reject) => {
         db.transaction(tx => {
             tx.executeSql(
-                'CREATE TABLE IF NOT EXISTS covid ( id INTEGER PRIMARY KEY AUTOINCREMENT,  userId text,  statusSend text, nroFicha text, fechaElaboracion text, estSalud text, ninioCdulado text,  nacionalidad text,  tipoDocumento text,  cedula text, pasaporte text,  primerNombre text,  segundoNombre text,  primerApellido text,  segundoApellido text,  sexo text,  fechaNacimiento text,  edad text,  estado text,  municipio text,  parroquia text,  zonaIndustrial text,  avenidaCalle text,  casaEdificio text,  pisoPlanta text,  tlf text,  tlfHabitacion text,  ocupacion text,  nacionalidadRepresentante text,  cedulaRepresentante text,  nombreRepresentante text,  estadoLugarAtencion text,  municipioLugarAtencion text,  parroquiaLugarAtencion text,  medico text,  sintomatico text,  fechaSintoma text,  poblacionRiesgo text,  nroSemanasGestacion text,  nroGesta text,  nroPartos text,  nroAbortos text,  nroCesareas text,  culminacionEmbarazo text,  procedimiento text,  isComplicacion text,  complicacion text,  nacimiento text,  edadGesta text,  sexoRecienNacido text,  peso text,  talla text,  isComplicacionRecienNacido text,  complicacionRecienNacido text,  relacionPcr text,  resultado text,  tipoExamen text,  fechaTomaMuestra date,  codigoBarra text,  observaciones text )'
+                'CREATE TABLE IF NOT EXISTS covid ( id INTEGER PRIMARY KEY AUTOINCREMENT,  userId INTEGER,  statusSend text, nroFicha text, fechaElaboracion text, estSalud text, ninioCdulado text,  nacionalidad text,  tipoDocumento text,  cedula text, pasaporte text,  primerNombre text,  segundoNombre text,  primerApellido text,  segundoApellido text,  sexo text,  fechaNacimiento text,  edad text,  estado text,  municipio text,  parroquia text,  zonaIndustrial text,  avenidaCalle text,  casaEdificio text,  pisoPlanta text,  tlf text,  tlfHabitacion text,  ocupacion text,  nacionalidadRepresentante text,  cedulaRepresentante text,  nombreRepresentante text,  estadoLugarAtencion text,  municipioLugarAtencion text,  parroquiaLugarAtencion text,  medico text,  sintomatico text,  fechaSintoma text,  poblacionRiesgo text,  nroSemanasGestacion text,  nroGesta text,  nroPartos text,  nroAbortos text,  nroCesareas text,  culminacionEmbarazo text,  procedimiento text,  isComplicacion text,  complicacion text,  nacimiento text,  edadGesta text,  sexoRecienNacido text,  peso text,  talla text,  isComplicacionRecienNacido text,  complicacionRecienNacido text,  relacionPcr text,  resultado text,  tipoExamen text,  fechaTomaMuestra date,  codigoBarra text,  observaciones text )'
             )
         },
             (_, error) => { console.warn("db error creating tables"); console.warn(error); reject(error) },
@@ -22,40 +22,55 @@ const setupDatabaseUserAsync = async () => {
             )
         },
             (_, error) => { console.warn("db error creating tables"); console.warn(error); reject(error) },
+            (_, success) => { console.log('creo') }
+        )
+    })
+}
+
+const createTableTipoExamen = async () => {
+    return new Promise((resolve, reject) => {
+        db.transaction(tx => {
+            tx.executeSql(
+                'CREATE TABLE IF NOT EXISTS tipo_examen ( id INTEGER PRIMARY KEY AUTOINCREMENT,  idexamen text, descripcion text)'
+            )
+        },
+            (_, error) => { console.warn("db error creating table tipo examen"); console.warn(error); reject(error) },
             (_, success) => { resolve(success) }
         )
     })
 }
 
-const getFicha = (setDataFunc) => {
+const getFicha = (setDataFunc, userId) => {
     db.transaction(
         tx => {
             tx.executeSql(
-                'select * from covid',
-                [],
+                'select * from covid where userId = ?',
+                [userId],
                 (_, { rows: { _array } }) => {
                     setDataFunc(_array)
+                    console.log(_array)
                 }
             );
         },
-        (t, error) => { console.warn("db error load data" + t); console.warn(error) },
+        (t, error) => { console.warn("db error get ficaha" + t); console.warn(error) },
         (_t, _success) => { console.info("data cargada") }
     );
 }
-const getUSer = (usuario, clave, setDataUser) => {
+const getUser = (usuario, clave, setDataUser) => {
     db.transaction(
         tx => {
             tx.executeSql(
                 'select idsuis from users where username=? AND password=?',
                 [usuario, clave],
                 (_, { rows: { _array } }) => {
+                    
                     setDataUser(_array)
                 }
             );
         },
         (t, error) => { 
-            console.warn(error); 
-            console.info(t)
+            //console.warn(t);
+            setupDatabaseUserAsync()
         },
         (_t, _success) => { console.info("data cargada") }
     );
@@ -64,7 +79,7 @@ const getUSer = (usuario, clave, setDataUser) => {
 //TODO CAMBIAR EL VALOR DEL USER ID
 const insertFicha = (dataFicha, nextStep) => {
     db.transaction(tx => {
-        tx.executeSql('insert into covid ( userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado, nacionalidad, tipoDocumento, cedula,pasaporte, primerNombre, segundoNombre, primerApellido, segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf, tlfHabitacion, ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, municipioLugarAtencion, parroquiaLugarAtencion, medico, sintomatico, fechaSintoma, poblacionRiesgo, nroSemanasGestacion, nroGesta, nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion, complicacion, nacimiento, edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido, complicacionRecienNacido, relacionPcr, resultado, tipoExamen, fechaTomaMuestra, codigoBarra, observaciones ) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', dataFicha);
+        tx.executeSql('insert into covid ( userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado, nacionalidad, tipoDocumento, cedula, pasaporte, primerNombre, segundoNombre, primerApellido, segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf, tlfHabitacion, ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, municipioLugarAtencion, parroquiaLugarAtencion, medico, sintomatico, fechaSintoma, poblacionRiesgo, nroSemanasGestacion, nroGesta, nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion, complicacion, nacimiento, edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido, complicacionRecienNacido, relacionPcr, resultado, tipoExamen, fechaTomaMuestra, codigoBarra, observaciones ) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', dataFicha);
     },
         (t, error) => { console.log("db error ficha " + t); console.log(error); },
         (t, success) => { nextStep() }
@@ -76,7 +91,7 @@ const insertUser = (idSuis, username, pass, setregisterLocal) => {
         tx.executeSql('insert into users (idsuis, username, password) values (?,?,?)', [idSuis, username, pass])
     },
         (t, error) => { console.log("db error insertUser " + t); console.log(error); },
-        (t, success) => { setregisterLocal() }
+        (t, success) => { setregisterLocal();console.log('okokok') }
         )
 }
 
@@ -99,7 +114,7 @@ const dropDatabaseTablesAsync = async () => {
         tx.executeSql(
           'drop table users',
           [],
-          (_, result) => { resolve(result) },
+          (_, result) => { console.log('ok') },
           (_, error) => { console.log("error dropping users table"); reject(error)
           }
         )
@@ -113,7 +128,7 @@ export const database = {
     insertFicha,
     dropDatabaseTablesAsync, 
     setupDatabaseUserAsync, 
-    getUSer, 
+    getUser, 
     insertUser,
     dropDatabaseTablesUserAsync
 }

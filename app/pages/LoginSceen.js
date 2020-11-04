@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import axios from 'axios';
 import qs from 'qs';
 import { Image, View, TextInput, Text, TouchableHighlight, KeyboardAvoidingView, Platform, Alert } from "react-native";
@@ -7,12 +7,17 @@ import { database } from "../db/database";
 import { GlobalContext } from '../context/MyContext'
 export default function LoginSceen({ navigation }) {
   const [dataUser, setDataUser] = useState([]);
+  const [tableUserCreate, setTableUserCreate] = useState(false);
   const [isRegisterLocal, setregisterLocal] = useState(false)
   const [username, setUsername] = useState('');
   const [passsword, setPassword] = useState();
+  const [existTable, setExistTable] = useState(false);
   const gC = useContext(GlobalContext);
   const funcSetregisterLocal = () => {
-    setregisterLocal();
+    setregisterLocal(true);
+  }
+  const functSetExistTable = () => {
+    setExistTable(true)
   }
   const funcSetDataUser = (val) => {
     setDataUser(val)
@@ -20,74 +25,68 @@ export default function LoginSceen({ navigation }) {
   const formData = new FormData();
   // TODO AGG PANTALLA DE CARGA
   //TODO VERIFICAR EL METODO PARA QUE GUARDE BIEN LOS DATOS DEL USUARIO LOCALMENTE
-  const goToHome = async  () => {
+  /**
+   * ? consultamos si existe la table de usuarios si es asi consultamos alli primero
+   */
+  const goToHome =  () => {
+    database.getUser(username, passsword, funcSetDataUser);
     /**
-     * ? consultamos si existe la table de usuarios si es asi consultamos alli primero
+     * !validamos si dataUser esta vacia
      */
-    //database.setupDatabaseUserAsync()
-    //database.getUSer(username, passsword, funcSetDataUser);
-    //console.log(dataUser)
-    /*if (dataUser === null || dataUser.length === 0) {
-     formData.append("user", username);
-     formData.append("password", passsword);
-     await axios.post(`http://sistemas.mpps.gob.ve/index.php/api/login`,
-       formData,
-       {
-         header: {
-           'Content-Type': 'application/x-www-form-urlencoded'
-         }
-       }).then(r => {
-         if (r.data !== null) {
-           
-           database.insertUser(r.data, username, passsword, funcSetregisterLocal);
-           if (isRegisterLocal) {
-             gC.setIdUser(r.data);
-             database.setupDatabaseAsync();
-             database.getFicha(gC.setDataGlobal);
-             navigation.navigate('PrincipalPages');
-           }else {
-             alert('no se pudieron guardar los datos del usuario localmente');
-             gC.setIdUser(r.data);
-             database.setupDatabaseAsync();
-             database.getFicha(gC.setDataGlobal);
-             navigation.navigate('PrincipalPages');
-           } 
-         }
-       })
-       .catch(e => {
-         alert('Sus datos son incorrecto');
-       })
-   }else if (dataUser !== null || dataUser.length > 0) {
-     dataUser.map((val)=> {
-       console.log(val.idsuis)
-       gC.setIdUser(val.idsuis);
-     });
-     database.getFicha(gC.setDataGlobal);
-     database.setupDatabaseAsync();
-     navigation.navigate('PrincipalPages');
-   }else {
-     alert('Error del Servidor')
-   } */
-    formData.append("user", username);
-    formData.append("password", passsword);
-    await axios.post(`http://sistemas.mpps.gob.ve/index.php/api/login`,
-      formData,
-      {
-        header: {
-          'Content-Type': 'application/x-www-form-urlencoded'
-        }
-      }).then(r => {
-        if (r.data !== null) {
-            gC.setIdUser(r.data);
-            database.setupDatabaseAsync();
-            database.getFicha(gC.setDataGlobal);
-            navigation.navigate('PrincipalPages');
-        }
-      })
-      .catch(e => {
-        alert('Sus datos son incorrecto');
-      })
+    if (dataUser === null || dataUser.length === 0) {
+      formData.append("user", username);
+      formData.append("password", passsword);
+      axios.post(`http://sistemas.mpps.gob.ve/index.php/api/login`,
+        formData,
+        {
+          header: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          }
+        }).then(r => {
+          if (r.data !== null || r.data.lenght > 0) {
+              gC.setIdUser(r.data);
+          }
+        })
+        .catch(e => {
+          console.error(e)
+          alert('Sus datos son incorrecto');
+          gC.setIdUser(null);
+        }).finally(()=>{
+          if (gC.idUser !== null) {
+            //console.info('aqui one')
+            console.log(gC.idUser)
+            /**
+             * ! insertamos el id username y clave del usuario localmente
+             */
+            database.insertUser(gC.idUser, username, passsword, funcSetregisterLocal);
+            if (isRegisterLocal) {
+              database.setupDatabaseAsync();
+              database.getFicha(gC.setDataGlobal, gC.idUser);
+              navigation.navigate('PrincipalPages');
+            }else {
+              alert('no se pudieron guardar los datos del usuario localmente');
+              database.setupDatabaseAsync();
+              database.getFicha(gC.setDataGlobal, gC.idUser);
+              navigation.navigate('PrincipalPages');
+            } 
+          }else{
+            console.log('no esta seteando el valor')
+          }
+        })
+    }else if (dataUser !== null) {
+      dataUser.map((val)=> {
+        gC.setIdUser(val.idsuis);
+      });
+      //console.log(gC.idUser)
+      //console.log(dataUser)
+      database.getFicha(gC.setDataGlobal, gC.idUser);
+      database.setupDatabaseAsync();
+      navigation.navigate('PrincipalPages');
+    }else {
+      alert('Error del Servidor')
+    }
   }
+
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS == "ios" ? "padding" : "height"}

@@ -31,7 +31,7 @@ function Form({ navigation }) {
      * * BEGIN NOTIFICACION
      * TODO !change the value by userId
      */
-    const [userId, setUserId] = useState(1)
+    const [userId, setUserId] = useState(gC.idUsers)
     const [statusSend, setStatusSend] = useState('processing');
     const [nroFicha, setNroFicha] = useState('');
     const [fechaElaboracion, setFechaElaboracion] = useState('');
@@ -316,7 +316,7 @@ function Form({ navigation }) {
     ];
     async function loadDataAsync() {
         try {
-            await database.getFicha(gC.setDataGlobal);
+            await database.getFicha(gC.setDataGlobal, gC.idUser);
         } catch (e) {
             console.warn(e);
         }
@@ -324,7 +324,7 @@ function Form({ navigation }) {
     const saveData = () => {
         loadDataAsync();
         database.insertFicha(dataSend, nextStep)
-        database.getFicha(gC.setDataGlobal);
+        database.getFicha(gC.setDataGlobal, gC.idUser);
     }
     return (
         <View style={[FormStyle.container, { height: height }]}>
@@ -333,6 +333,7 @@ function Form({ navigation }) {
                 <ScrollView style={{ width: "100%", height: height }}>
                     <StepOne
                         currentStep={step}
+                        functionSetEstSalud={functionSetEstSalud}
                         fechaElaboracion={fechaElaboracion}
                         functionSetNroFicha={functionSetNroFicha}
                         functionSetFechaElaboracion={functionSetFechaElaboracion}
