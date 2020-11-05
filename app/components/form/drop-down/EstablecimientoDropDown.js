@@ -16,7 +16,7 @@ function EstablecimientoDropDown(props) {
     }
 
     /**
-     * ? filtramos
+     * ? filtramos dependiendo de la palabra
      */
     useEffect(() => {
         if (wordSearch.length > 4) {
@@ -46,13 +46,7 @@ function EstablecimientoDropDown(props) {
                 style={Form.inputSearch}
                 placeholder='Buscar'
                 onChangeText={text => setWordSearch(text)} />
-                <TouchableHighlight  underlayColor='transparent' style={Form.btnSearch}>
-                    <View >
-                        <Text>
-                            <FontAwesomeIcon icon={faSearch} style={{color:"#FFFFFF"}} />
-                        </Text>
-                    </View>
-                </TouchableHighlight>
+               
             </View>
             <FlatList
             data={est}

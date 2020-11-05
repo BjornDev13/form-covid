@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Text, View, TextInput, TouchableHighlight } from 'react-native';
 import Form from "../../assets/styles/formStyle";
-import DropDownPicker from 'react-native-dropdown-picker';
 import { Picker } from '@react-native-picker/picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
@@ -10,9 +9,15 @@ import MyModal from './MyModal';
 import OcupacionDropDown from './drop-down/OcupacionDropDown';
 import MunicipioDropDown from './drop-down/MunicipioDropDown'
 import ParroquiaDropDown from './drop-down/ParroquiaDropDown';
+import estadoVal from '../data-insert/estado'
 function stepTwoA(props) {
     const [display, setDisplay] = useState('none');
+    const [textOcupacion, setTextOcupacion] = useState('seleccione una...')
     const [sexo, setSexo] = useState('');
+    const [estadoSelect, setEstadoSelect] = useState('');
+    const [municipioText, setMunicipioText] = useState('seleccione uno');
+    const [municipioByParroquia, setMunicipioByParroquia] = useState('');
+    const [parroquiaText, setParroquiaText] = useState('seleccione una')
     const [modalVisible, setModalVisible] = useState(false);
     const [modalVisibleTwo, setModalVisibleTwo] = useState(false);
     const [modalVisibleThree, setModalVisibleThree] = useState(false);
@@ -21,12 +26,9 @@ function stepTwoA(props) {
     const [selectedValueTwo, setSelectedValueTwo] = useState("V");
     const [selectedValueThree, setSelectedValueThree] = useState("C");
     const [selectedValueFour, setSelectedValueFour] = useState("V");
-    const [valueEstado, setValueEstado] = useState(null);
-    const [itemsEstado, setItemsEstado] = useState([]);
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
-    let controller;
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
         setShow(Platform.OS === 'ios');
@@ -36,6 +38,12 @@ function stepTwoA(props) {
         var yyyy = selectedDate.getFullYear();
         functionSetFechaNacimiento(dd + '/' + mm + '/' + yyyy)
     };
+    const textOcupacionV = (val) => {
+        setTextOcupacion(val)
+    }
+    const textParroquiaV = (val) => {
+        setParroquiaText(val)
+    }
     const toggleDropDown = () => {
         setModalVisible(!modalVisible);
     }
@@ -50,9 +58,18 @@ function stepTwoA(props) {
         functionSetNinioCdulado(itemValue);
         setShowDataPadre(itemValue)
     }
+    const estadoSetValues = (itemvalues) => {
+        setEstadoSelect(itemvalues);
+        functionSetEstado(itemvalues)
+    }
     const showDatepicker = () => {
         setShow(true);
     };
+
+    const funcSetMunicipioByParroquia = (val) => {
+        setMunicipioByParroquia(val)
+    }
+    
     useEffect(() => {
         if (props.currentStep === 2) {
             setDisplay('flex')
@@ -178,7 +195,7 @@ function stepTwoA(props) {
                     <Text style={Form.InputLabel}>FECHA NACIMIENTO</Text>
                     <View style={Form.InputAndBtnSearch}>
                         <TextInput
-                            style={[Form.InputAndButton, {width:"80%"}]}
+                            style={[Form.InputAndButton, { width: "80%" }]}
                             editable={false}
                             defaultValue={fechaNacimiento}
                         />
@@ -201,22 +218,16 @@ function stepTwoA(props) {
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>ESTADO</Text>
-                <DropDownPicker
-                    items={itemsEstado}
-                    style={Form.DropDown}
-                    containerStyle={Form.DropDownContainer}
-                    controller={instance => controller = instance}
-                    onChangeList={(items, callback) => {
-                        new Promise((resolve, reject) => resolve(setItemsEstado(items)))
-                            .then(() => callback())
-                            .catch(() => { });
-                    }}
-                    searchable={true}
-                    searchablePlaceholder="Search for an item"
-                    searchablePlaceholderTextColor="gray"
-                    defaultValue={valueEstado}
-                    onChangeItem={item => setValueEstado(item.value)}
-                />
+                <Picker
+                    prompt="Seleccione"
+                    selectedValue={estadoSelect}
+                    style={{ height: 50, width: "100%" }}
+                    onValueChange={(itemValue, itemIndex) =>  estadoSetValues(itemValue) }
+                >
+                    {estadoVal.map((v, i) => (
+                        <Picker.Item label={v.nombre} value={v.id} key={i} />
+                    ))}
+                </Picker>
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>MUNICIPIO</Text>
@@ -224,7 +235,7 @@ function stepTwoA(props) {
                     <TextInput
                         style={Form.InputAndButton}
                         editable={false}
-                        defaultValue={municipio}
+                        defaultValue={municipioText}
                     />
                     <TouchableHighlight onPress={toggleDropDownTwo} underlayColor='transparent'>
                         <View style={Form.BtnSeaerchInput}>
@@ -241,7 +252,7 @@ function stepTwoA(props) {
                     <TextInput
                         style={Form.InputAndButton}
                         editable={false}
-                        defaultValue={parroquia}
+                        defaultValue={parroquiaText}
                     />
                     <TouchableHighlight onPress={toggleDropDownThree} underlayColor='transparent'>
                         <View style={Form.BtnSeaerchInput}>
@@ -302,7 +313,7 @@ function stepTwoA(props) {
                     <TextInput
                         style={Form.InputAndButton}
                         editable={false}
-                        defaultValue={ocupacion}
+                        defaultValue={textOcupacion}
                     />
                     <TouchableHighlight onPress={toggleDropDown} underlayColor='transparent'>
                         <View style={Form.BtnSeaerchInput}>
@@ -357,20 +368,27 @@ function stepTwoA(props) {
                     onChange={onChange}
                 />
             )}
-            <MyModal
-                modalVisible={modalVisible}
-            >
-                <OcupacionDropDown setShow={toggleDropDown} />
+            <MyModal modalVisible={modalVisible}>
+                <OcupacionDropDown 
+                setShow={toggleDropDown}
+                functionSetOcupacion={functionSetOcupacion}
+                setTextOcupacionFunc={textOcupacionV}
+                />
             </MyModal>
-            <MyModal
-                modalVisible={modalVisibleTwo}
-            >
-                <MunicipioDropDown setShow={toggleDropDownTwo} />
+            <MyModal modalVisible={modalVisibleTwo}>
+                <MunicipioDropDown 
+                setShow={toggleDropDownTwo}
+                functionSetMunicipio={functionSetMunicipio}
+                setTextMunicipioFunc={setMunicipioText}
+                idEsta={estadoSelect}
+                />
             </MyModal>
-            <MyModal
-                modalVisible={modalVisibleThree}
-            >
-                <ParroquiaDropDown setShow={toggleDropDownThree} />
+            <MyModal modalVisible={modalVisibleThree}>
+                <ParroquiaDropDown 
+                setShow={toggleDropDownThree}
+                functionSetParroquia={functionSetParroquia}
+                setTextParroquiaFunc={textParroquiaV}
+                />
             </MyModal>
         </View>
     );

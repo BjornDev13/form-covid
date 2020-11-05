@@ -1144,4 +1144,4 @@ const parroquia = [
     {idparroquia:'1143', nombre:'EL PARAISO', idmunicipio: '308'},
     {idparroquia:'1145', nombre:'CAPITAL GIRARDOT', idmunicipio: '36'}
     ];
-export default parroquia
+export default parroquia;

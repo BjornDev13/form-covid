@@ -35,7 +35,7 @@ function Form({ navigation }) {
     const [statusSend, setStatusSend] = useState('processing');
     const [nroFicha, setNroFicha] = useState('');
     const [fechaElaboracion, setFechaElaboracion] = useState('');
-    const [estSalud, setEstSalud] = useState('seleccione uno...');
+    const [estSalud, setEstSalud] = useState('');
     const [ninioCdulado, setNinioCdulado] = useState(false);
     const [nacionalidad, setNacionalidad] = useState('');
     const [tipoDocumento, setTipoDocumento] = useState('');
@@ -49,21 +49,21 @@ function Form({ navigation }) {
     const [fechaNacimiento, setFechaNacimiento] = useState('');
     const [edad, setEdad] = useState(0);
     const [estado, setEstado] = useState('');
-    const [municipio, setMunicipio] = useState('seleccione uno...');
-    const [parroquia, setParroquia] = useState('seleccione una...');
+    const [municipio, setMunicipio] = useState('');
+    const [parroquia, setParroquia] = useState('');
     const [zonaIndustrial, setZonaIndustrial] = useState('');
     const [avenidaCalle, setAvenidaCalle] = useState('');
     const [casaEdificio, setCasaEdificio] = useState('');
     const [pisoPlanta, setPisoPlanta] = useState('');
     const [tlf, setTlf] = useState('');
     const [tlfHabitacion, setTlfHabitacion] = useState('');
-    const [ocupacion, setOcupacion] = useState('seleccione una...');
+    const [ocupacion, setOcupacion] = useState('');
     const [nacionalidadRepresentante, setNacionalidadRepresentante] = useState('');
     const [cedulaRepresentante, setCedulaRepresentante] = useState('');
     const [nombreRepresentante, setNombreRepresentante] = useState('');
     const [estadoLugarAtencion, setEstadoLugarAtencion] = useState('');
-    const [municipioLugarAtencion, setMunicipioLugarAtencion] = useState('seleccione una...');
-    const [parroquiaLugarAtencion, setParroquiaLugarAtencion] = useState('seleccione uno...');
+    const [municipioLugarAtencion, setMunicipioLugarAtencion] = useState('');
+    const [parroquiaLugarAtencion, setParroquiaLugarAtencion] = useState('');
     const [medico, setMedico] = useState('');
     const [sintomatico, setSintomatico] = useState('');
     const [fechaSintoma, setFechaSintoma] = useState('');
@@ -94,6 +94,17 @@ function Form({ navigation }) {
     /**
      * ? methods that set values of form
      */
+    useEffect(()=>{
+        if(municipio !== '') {
+            gC.setMunicipio(municipio)
+        }
+    }, [municipio])
+
+    useEffect(()=>{
+        if(estado !== '') {
+            gC.setEstado(estado)
+        }
+    }, [estado]);
     const functionSetNroFicha = (value) => {
         setNroFicha(value)
     }
@@ -146,7 +157,7 @@ function Form({ navigation }) {
         setEstado(value)
     }
     const functionSetMunicipio = (value) => {
-        setMunicipio(value)
+        setMunicipio(value);
     }
     const functionSetParroquia = (value) => {
         setParroquia(value)
@@ -307,6 +318,9 @@ function Form({ navigation }) {
             setWidthBtnNext(340)
         }
     }, [step]);
+
+
+
     const dataSend = [
         userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado,
         nacionalidad, tipoDocumento, cedula, pasaporte, primerNombre, segundoNombre, primerApellido, 
