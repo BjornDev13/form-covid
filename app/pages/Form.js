@@ -95,16 +95,22 @@ function Form({ navigation }) {
      * ? methods that set values of form
      */
     useEffect(()=>{
-        if(municipio !== '') {
-            gC.setMunicipio(municipio)
-        }
-    }, [municipio])
-
-    useEffect(()=>{
         if(estado !== '') {
             gC.setEstado(estado)
         }
-    }, [estado]);
+        if(municipio !== '') {
+            gC.setMunicipio(municipio)
+        }
+
+        if(estadoLugarAtencion !== ''){
+            gC.setEstadoTwo(estadoLugarAtencion)
+        }
+        if(municipioLugarAtencion !== ''){
+            gC.setMunicipioTwo(municipioLugarAtencion)
+        }
+    }, [estado, municipio, estadoLugarAtencion, municipioLugarAtencion])
+
+   
     const functionSetNroFicha = (value) => {
         setNroFicha(value)
     }

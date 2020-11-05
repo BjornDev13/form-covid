@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { Text, View, TextInput, TouchableHighlight } from 'react-native';
 import Form from "../../assets/styles/formStyle";
 import { Picker } from '@react-native-picker/picker';
@@ -9,14 +9,14 @@ import MyModal from './MyModal';
 import OcupacionDropDown from './drop-down/OcupacionDropDown';
 import MunicipioDropDown from './drop-down/MunicipioDropDown'
 import ParroquiaDropDown from './drop-down/ParroquiaDropDown';
-import estadoVal from '../data-insert/estado'
+import estadoVal from '../data-insert/estado';
+import {GlobalContext} from '../../context/MyContext'
 function stepTwoA(props) {
     const [display, setDisplay] = useState('none');
     const [textOcupacion, setTextOcupacion] = useState('seleccione una...')
     const [sexo, setSexo] = useState('');
     const [estadoSelect, setEstadoSelect] = useState('');
     const [municipioText, setMunicipioText] = useState('seleccione uno');
-    const [municipioByParroquia, setMunicipioByParroquia] = useState('');
     const [parroquiaText, setParroquiaText] = useState('seleccione una')
     const [modalVisible, setModalVisible] = useState(false);
     const [modalVisibleTwo, setModalVisibleTwo] = useState(false);
@@ -29,6 +29,7 @@ function stepTwoA(props) {
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
+    const gC = useContext(GlobalContext);
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
         setShow(Platform.OS === 'ios');
@@ -65,10 +66,6 @@ function stepTwoA(props) {
     const showDatepicker = () => {
         setShow(true);
     };
-
-    const funcSetMunicipioByParroquia = (val) => {
-        setMunicipioByParroquia(val)
-    }
     
     useEffect(() => {
         if (props.currentStep === 2) {
@@ -380,7 +377,7 @@ function stepTwoA(props) {
                 setShow={toggleDropDownTwo}
                 functionSetMunicipio={functionSetMunicipio}
                 setTextMunicipioFunc={setMunicipioText}
-                idEsta={estadoSelect}
+                idEsta={gC.estado}
                 />
             </MyModal>
             <MyModal modalVisible={modalVisibleThree}>
@@ -388,6 +385,7 @@ function stepTwoA(props) {
                 setShow={toggleDropDownThree}
                 functionSetParroquia={functionSetParroquia}
                 setTextParroquiaFunc={textParroquiaV}
+                idMuni={gC.municipio}
                 />
             </MyModal>
         </View>

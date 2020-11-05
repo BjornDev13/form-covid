@@ -10,27 +10,24 @@ function MunicipioDropDown(props) {
     const gC = useContext(GlobalContext);
     const [wordToSearch, setWordSearch] = useState('');
     const [municipio, setMunicipio] = useState([]);
-    const {setShow, functionSetMunicipio, setTextMunicipioFunc} = props;
+    const {setShow, functionSetMunicipio, setTextMunicipioFunc, idEsta} = props;
     const setValor = (val, valText) => {
         functionSetMunicipio(val);
         setTextMunicipioFunc(valText);
         setShow();
     }
-    const est = gC.estado;
+    const est = idEsta;
     /**
      * ? filtramos dependiendo de la palabra
      */
     useEffect(() => {
-        if (wordToSearch.length > 2) {
-            const mu = municipioVal.filter(mcp => {
-                const regex = new RegExp(wordToSearch, 'gi');
-                return mcp.nombre.match(regex);
+        if (est !== '') {
+            const mu = municipioVal.filter(m => {
+                return m.id_estado === est;
             })
             setMunicipio(mu)
-        }else{
-            setMunicipio(municipioVal)
         }
-    },[wordToSearch])
+    },[est])
     
 
     return (
@@ -43,13 +40,6 @@ function MunicipioDropDown(props) {
                         </Text>
                     </View>
                 </TouchableHighlight>
-            </View>
-            <View style={Form.inputSearchCont}>
-                <TextInput
-                style={Form.inputSearch}
-                placeholder='Buscar'
-                onChangeText={text => setWordSearch(text)} />
-               
             </View>
             <FlatList
             data={municipio}

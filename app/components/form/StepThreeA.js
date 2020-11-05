@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { Text, View, TextInput, TouchableHighlight } from 'react-native';
 import Form from "../../assets/styles/formStyle"
-import DropDownPicker from 'react-native-dropdown-picker';
 import { Picker } from '@react-native-picker/picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import MyModal from './MyModal';
@@ -9,18 +8,21 @@ import MunicipioDropDown from './drop-down/MunicipioDropDown'
 import ParroquiaDropDown from './drop-down/ParroquiaDropDown';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faSearch,faCalendar } from '@fortawesome/free-solid-svg-icons';
+import estadoVal from '../data-insert/estado';
+import {GlobalContext} from '../../context/MyContext'
 function StepThreeA(props) {
     const [display, setDisplay] = useState('none');
     const [sintomatico, setSintomatico] = useState('No');
-    const [showFechaSintomas, setShowFechaSintomas] = useState(false)
-    const [valueEstado, setValueEstado] = useState(null);
-    const [itemsEstado, setItemsEstado] = useState([]);
+    const [showFechaSintomas, setShowFechaSintomas] = useState(false);
+    const [municipioText, setMunicipioText] = useState('seleccione uno');
+    const [parroquiaText, setParroquiaText] = useState('seleccione una');
+    const [estadoSelect, setEstadoSelect] = useState('');
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
     const [modalVisible, setModalVisible] = useState(false);
     const [modalVisibleTwo, setModalVisibleTwo] = useState(false);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
-    let controller;
+    const gC = useContext(GlobalContext);
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
         setShow(Platform.OS === 'ios');
@@ -46,6 +48,10 @@ function StepThreeA(props) {
     const toggleDropDownTwo = () => {
         setModalVisibleTwo(!modalVisibleTwo);
     }
+    const estadoSetValues = (itemvalues) => {
+        setEstadoSelect(itemvalues);
+        functionSetEstadoLugarAtencion(itemvalues)
+    }
     const {
         functionSetEstadoLugarAtencion,
         functionSetMunicipioLugarAtencion,
@@ -54,8 +60,6 @@ function StepThreeA(props) {
         functionSetSintomatico,
         functionSetFechaSintoma,
         functionSetPoblacionRiesgo,
-        municipioLugarAtencion,
-        parroquiaLugarAtencion,
         fechaSintoma
     } = props;
     const sintomaticoSetValues = (itemValue) => {
@@ -77,22 +81,16 @@ function StepThreeA(props) {
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>ESTADO</Text>
-                <DropDownPicker
-                    items={itemsEstado}
-                    style={Form.DropDown}
-                    containerStyle={Form.DropDownContainer}
-                    controller={instance => controller = instance}
-                    onChangeList={(items, callback) => {
-                        new Promise((resolve, reject) => resolve(setItemsEstado(items)))
-                            .then(() => callback())
-                            .catch(() => { });
-                    }}
-                    searchable={true}
-                    searchablePlaceholder="Search for an item"
-                    searchablePlaceholderTextColor="gray"
-                    defaultValue={valueEstado}
-                    onChangeItem={item => setValueEstado(item.value)}
-                />
+                <Picker
+                    prompt="Seleccione"
+                    selectedValue={estadoSelect}
+                    style={{ height: 50, width: "100%" }}
+                    onValueChange={(itemValue, itemIndex) =>  estadoSetValues(itemValue) }
+                >
+                    {estadoVal.map((v, i) => (
+                        <Picker.Item label={v.nombre} value={v.id} key={i} />
+                    ))}
+                </Picker>
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>MUNICIPIO</Text>
@@ -100,7 +98,7 @@ function StepThreeA(props) {
                     <TextInput
                         style={Form.InputAndButton}
                         editable={false}
-                        defaultValue={municipioLugarAtencion}
+                        defaultValue={municipioText}
                     />
                     <TouchableHighlight onPress={toggleDropDown} underlayColor='transparent'>
                         <View style={Form.BtnSeaerchInput}>
@@ -117,7 +115,7 @@ function StepThreeA(props) {
                     <TextInput
                         style={Form.InputAndButton}
                         editable={false}
-                        defaultValue={parroquiaLugarAtencion}
+                        defaultValue={parroquiaText}
                     />
                     <TouchableHighlight onPress={toggleDropDownTwo} underlayColor='transparent'>
                         <View style={Form.BtnSeaerchInput}>
@@ -194,12 +192,20 @@ function StepThreeA(props) {
             <MyModal
                 modalVisible={modalVisible}
             >
-                <MunicipioDropDown setShow={toggleDropDown} />
+                <MunicipioDropDown 
+                setShow={toggleDropDown}
+                functionSetMunicipio={functionSetMunicipioLugarAtencion}
+                setTextMunicipioFunc={setMunicipioText}
+                idEsta={gC.estadoTwo} />
             </MyModal>
             <MyModal
                 modalVisible={modalVisibleTwo}
             >
-                <ParroquiaDropDown setShow={toggleDropDownTwo} />
+                <ParroquiaDropDown 
+                setShow={toggleDropDownTwo}
+                functionSetParroquia={functionSetParroquiaLugarAtencion}
+                setTextParroquiaFunc={setParroquiaText}
+                idMuni={gC.municipioTwo} />
             </MyModal>
         </View>
     );

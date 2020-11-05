@@ -10,13 +10,13 @@ function ParroquiaDropDown(props) {
     const gC = useContext(GlobalContext);
     const [wordToSearch, setWordSearch] = useState('');
     const [parroquia, setParroquia] = useState([]);
-    const {setShow, functionSetParroquia, setTextParroquiaFunc} = props;
+    const {setShow, functionSetParroquia, setTextParroquiaFunc, idMuni} = props;
     const setValor = (val, valText) => {
         functionSetParroquia(val)
         setTextParroquiaFunc(valText)
         setShow();
     }
-    const municipio_id = gC.municipio;
+    const municipio_id = idMuni;
     /**
      * ? filtramos dependiendo de la palabra
      */
