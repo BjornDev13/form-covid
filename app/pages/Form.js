@@ -405,8 +405,6 @@ function Form({ navigation }) {
                         functionSetSintomatico={functionSetSintomatico}
                         functionSetFechaSintoma={functionSetFechaSintoma}
                         functionSetPoblacionRiesgo={functionSetPoblacionRiesgo}
-                        municipioLugarAtencion={municipioLugarAtencion}
-                        parroquiaLugarAtencion={parroquiaLugarAtencion}
                         fechaSintoma={fechaSintoma}
                     />
                     <StepFourA 

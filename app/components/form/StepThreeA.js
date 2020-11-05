@@ -10,6 +10,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faSearch,faCalendar } from '@fortawesome/free-solid-svg-icons';
 import estadoVal from '../data-insert/estado';
 import {GlobalContext} from '../../context/MyContext'
+import poblacionRiesgoVal from '../data-insert/poblacionRiesgo';
 function StepThreeA(props) {
     const [display, setDisplay] = useState('none');
     const [sintomatico, setSintomatico] = useState('No');
@@ -17,6 +18,7 @@ function StepThreeA(props) {
     const [municipioText, setMunicipioText] = useState('seleccione uno');
     const [parroquiaText, setParroquiaText] = useState('seleccione una');
     const [estadoSelect, setEstadoSelect] = useState('');
+    const [poblacionRiesgoSelect, setPoblacionRiesgoSelect] = useState('');
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
     const [modalVisible, setModalVisible] = useState(false);
@@ -51,6 +53,10 @@ function StepThreeA(props) {
     const estadoSetValues = (itemvalues) => {
         setEstadoSelect(itemvalues);
         functionSetEstadoLugarAtencion(itemvalues)
+    }
+    const poblacionRiesgoSetValues = (itemvalues) => {
+        setPoblacionRiesgoSelect(itemvalues);
+        functionSetPoblacionRiesgo(itemvalues)
     }
     const {
         functionSetEstadoLugarAtencion,
@@ -175,10 +181,16 @@ function StepThreeA(props) {
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>POBLACIÓN DE RIESGO</Text>
-                <TextInput
-                    style={Form.Input}
-                    onChangeText={text => functionSetPoblacionRiesgo(text)}
-                />
+                <Picker
+                    prompt="Seleccione"
+                    selectedValue={poblacionRiesgoSelect}
+                    style={{ height: 50, width: "100%" }}
+                    onValueChange={(itemValue, itemIndex) =>  poblacionRiesgoSetValues(itemValue) }
+                >
+                    {poblacionRiesgoVal.map((v, i) => (
+                        <Picker.Item label={v.descripcion} value={v.id} key={i} />
+                    ))}
+                </Picker>
             </View>
             {show && (
                 <DateTimePicker
