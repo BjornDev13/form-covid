@@ -17,6 +17,8 @@ function PrincipalPages({ navigation }) {
     useEffect(() => {
         if (gC.idUser === null) {
             navigation.navigate('LoginScreen')
+        }else{
+            console.log(gC.idUser)
         }
     }, [gC.idUser])
     return (

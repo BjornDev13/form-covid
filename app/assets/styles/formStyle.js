@@ -242,7 +242,8 @@ const Form = StyleSheet.create({
         width:'90%',
         height:'100%',
         borderRadius: 20,
-        padding: 10,
+        paddingVertical:10,
+        paddingHorizontal:15,
         alignItems: "center",
         shadowColor: "#000",
         shadowOffset: {

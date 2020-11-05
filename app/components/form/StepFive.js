@@ -20,7 +20,8 @@ function StepFive(props) {
         functionSetFechaTomaMuestra,
         functionSetCodigoBarra,
         functionSetObservaciones,
-        fechaTomaMuestra
+        fechaTomaMuestra,
+        functionSetResultadoTipoExamen
     } = props;
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
@@ -58,6 +59,19 @@ function StepFive(props) {
                 >
                     {tipoExamenVal.map((v, i)=> ( 
                         <Picker.Item label={v.descripcion} value={v.idexamen} key={i} />
+                        ))}
+                </Picker>
+            </View>
+            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+                <Text style={Form.InputLabel}>TIPO DEL RESULTADO</Text>
+                <Picker
+                    prompt="Seleccione"
+                    selectedValue={tipoResultado}
+                    style={{ height: 50, width: "100%" }}
+                    onValueChange={(itemValue, itemIndex) => {setTipoResultado(itemValue); functionSetResultadoTipoExamen(itemValue)}}
+                >
+                    {tipoResultadoVal.map((v, i)=> ( 
+                        <Picker.Item label={v.descripcion} value={v.idresultado} key={i} />
                         ))}
                 </Picker>
             </View>

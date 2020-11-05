@@ -72,13 +72,11 @@ export default function LoginSceen({ navigation }) {
       //Encontro el usuario en BD, asigna los valores
       console.log("Encontro el usuario en BD: ", dataUser);
       gC.setIdUser(dataUser.idsuis);
-      database.getFicha(gC.setDataGlobal, gC.idUser);
+      database.getFicha(gC.setDataGlobal, dataUser.idsuis);
       navigation.navigate('PrincipalPages');
     }
   }, [dataUser]);
 
-  // TODO AGG PANTALLA DE CARGA
-  //TODO VERIFICAR EL METODO PARA QUE GUARDE BIEN LOS DATOS DEL USUARIO LOCALMENTE
   /*
    * Busca el usuario en BD
    */

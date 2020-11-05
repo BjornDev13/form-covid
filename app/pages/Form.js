@@ -87,6 +87,7 @@ function Form({ navigation }) {
     const [relacionPcr, setRelacionPcr] = useState('');
     const [resultado, setResultado] = useState('');
     const [tipoExamen, setTipoExamen] = useState('');
+    const [resultadoTipoExamen, setResultadoTipoExamen] = useState('');
     const [fechaTomaMuestra, setFechaTomaMuestra] = useState('');
     const [codigoBarra, setCodigoBarra] = useState('');
     const [observaciones, setObservaciones] = useState('');
@@ -273,6 +274,9 @@ function Form({ navigation }) {
     const functionSetTipoExamen = (value) => {
         setTipoExamen(value)
     }
+    const functionSetResultadoTipoExamen = (value) => {
+        setResultadoTipoExamen(value)
+    }
     const functionSetFechaTomaMuestra = (value) => {
         setFechaTomaMuestra(value)
     }
@@ -415,6 +419,7 @@ function Form({ navigation }) {
                         functionSetCodigoBarra={functionSetCodigoBarra}
                         functionSetObservaciones={functionSetObservaciones}
                         fechaTomaMuestra={fechaTomaMuestra}
+                        functionSetResultadoTipoExamen={functionSetResultadoTipoExamen}
                     />
                     <Success currentStep={step} />
                 </ScrollView>
