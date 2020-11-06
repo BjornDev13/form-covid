@@ -336,7 +336,7 @@ function Form({ navigation }) {
         medico, sintomatico, fechaSintoma, poblacionRiesgo, nroSemanasGestacion, nroGesta,
         nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion,
         complicacion, nacimiento, edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido,
-        complicacionRecienNacido,relacionPcr, resultado, tipoExamen, fechaTomaMuestra, codigoBarra, observaciones
+        complicacionRecienNacido,relacionPcr, resultado, tipoExamen, resultadoTipoExamen, fechaTomaMuestra, codigoBarra, observaciones
     ];
     async function loadDataAsync() {
         try {
