@@ -8,23 +8,22 @@ import { GlobalContext } from '../context/MyContext'
 
 export default function LoginSceen({ navigation }) {
   const [dataUser, setDataUser] = useState(null);
-  const [tableUserCreate, setTableUserCreate] = useState(false);
-  const [isRegisterLocal, setregisterLocal] = useState(false)
+  const [dataUserPermission, setDataUserPermission] = useState(null);
+  const [dataUserRoles, setDataUserRoles] = useState(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState();
-  const [existTable, setExistTable] = useState(false);
   const gC = useContext(GlobalContext);
 
-  const funcSetregisterLocal = () => {
-    setregisterLocal(true);
-  }
 
-  const functSetExistTable = () => {
-    setExistTable(true)
-  }
 
   const funcSetDataUser = (val) => {
     setDataUser(val)
+  }
+  const funSetDataUserPermission = (val) => {
+    setDataUserPermission(val)
+  }
+  const funSetDataUserRoles = (val) => {
+    setDataUserRoles(val)
   }
 
   /*
@@ -33,33 +32,38 @@ export default function LoginSceen({ navigation }) {
   useEffect(() => {
     database.setupDatabaseAsync();
     database.setupDatabaseUserAsync();
+    database.setupDatabaseUserPermissionAsync();
+    database.setupDatabaseUserRolesAsync();
   }, []);
 
   /*
    * Al cambiar dataUser realiza la accion segun su valor 
    */
   useEffect(() => {
-    //Si es null, no hace nada
-    if (!dataUser) return;
+    // ? Si es null, no hace nada
+    if (!dataUser && !dataUserPermission && !dataUserRoles) return;
 
-    //Si no se encontro el usuario en la BD busca en el suis
-    if (Object.keys(dataUser).length === 0) {
-      console.log("No encontro el usuario en BD");
-      const formData = new FormData();
-      formData.append("user", username);
-      formData.append("password", password);
-      axios.post(`http://sistemas.mpps.gob.ve/index.php/api/login`,
-        formData,
-        {
-          header: {
-            'Content-Type': 'application/x-www-form-urlencoded'
-          }
-        }).then(r => {
-          if (r.data) {
-            database.insertUser(r.data, username, password, funcSetDataUser);
+  // ? Si no se encontro el usuario en la BD busca en el suis
+  if (Object.keys(dataUser).length === 0) {
+    console.log("No encontro el usuario en BD");
+    const formData = new FormData();
+    formData.append("user", username);
+    formData.append("password", password);
+    axios.post(`http://sistemas.mpps.gob.ve/index.php/api/login`,
+      formData,
+      {
+        header: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        }
+      }).then(r => {
+        if (r.data) {
+          //console.log(r.data)
+            database.insertUser(r.data.id, username, password, funcSetDataUser, r.data.roles, r.data.permission, funSetDataUserPermission, funSetDataUserRoles);
           } else {
             gC.setIdUser(null);
             setDataUser(null);
+            setDataUserPermission(null);
+            setDataUserRoles(null);
           }
         })
         .catch(e => {
@@ -67,6 +71,7 @@ export default function LoginSceen({ navigation }) {
           alert('Sus datos son incorrectos');
           gC.setIdUser(null);
           setDataUser(null);
+          
         });
     } else {
       //Encontro el usuario en BD, asigna los valores
@@ -87,6 +92,10 @@ export default function LoginSceen({ navigation }) {
     }
 
     database.getUser(username, password, funcSetDataUser);
+    // database.dropDatabaseTablesUserAsync()
+    // database.dropDatabaseTablesAsync()
+    // database.dropDatabaseUserPermissionAsync()
+    // database.dropDatabaseUserRolesAsync()
   }
 
   return (
