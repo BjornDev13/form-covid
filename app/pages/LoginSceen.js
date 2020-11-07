@@ -32,8 +32,6 @@ export default function LoginSceen({ navigation }) {
   useEffect(() => {
     database.setupDatabaseAsync();
     database.setupDatabaseUserAsync();
-    database.setupDatabaseUserPermissionAsync();
-    database.setupDatabaseUserRolesAsync();
   }, []);
 
   /*
@@ -58,7 +56,16 @@ export default function LoginSceen({ navigation }) {
       }).then(r => {
         if (r.data) {
           //console.log(r.data)
-            database.insertUser(r.data.id, username, password, funcSetDataUser, r.data.roles, r.data.permission, funSetDataUserPermission, funSetDataUserRoles);
+          /**
+           * ? convertimos el array de estados en string
+           */
+          const estados = r.data.idEstados.toString()
+          /**
+           * ? ahora verificamos que el usuario tenga el permiso para registrar los resultados
+           */
+          const permission = r.data.permissions.find(p => p === 'covid19RegistrarResultadoFia')
+          //console.log(estados);
+          database.insertUser(r.data.id, username, password, funcSetDataUser, estados, permission);
           } else {
             gC.setIdUser(null);
             setDataUser(null);
@@ -92,7 +99,7 @@ export default function LoginSceen({ navigation }) {
     }
 
     database.getUser(username, password, funcSetDataUser);
-    // database.dropDatabaseTablesUserAsync()
+    //database.dropDatabaseTablesUserAsync()
     // database.dropDatabaseTablesAsync()
     // database.dropDatabaseUserPermissionAsync()
     // database.dropDatabaseUserRolesAsync()

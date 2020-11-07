@@ -22,12 +22,12 @@ const setupDatabaseUserAsync = async () => {
     return new Promise((resolve, reject) => {
         db.transaction(tx => {
             tx.executeSql(
-                'CREATE TABLE IF NOT EXISTS users ( id INTEGER PRIMARY KEY AUTOINCREMENT,  idsuis INTEGER UNIQUE, username text, password text, dataLocal BOOLEAN DEFAULT FALSE)'
+                'CREATE TABLE IF NOT EXISTS users ( id INTEGER PRIMARY KEY AUTOINCREMENT,  idsuis INTEGER UNIQUE, username text, password text, id_estados text null, has_permission text)'
             )
         },
             (_, error) => { console.warn("db error creating user tables"); console.warn(error); reject(error) },
             (_, success) => { 
-                console.log('tabla de usuarios creada, creadan las demas tablas correspondientes');
+                console.log('tabla de usuarios creada');
          }
         )
     })
@@ -93,7 +93,7 @@ const getUser = (usuario, clave, setDataUser) => {
     db.transaction(
         tx => {
             tx.executeSql(
-                'select idsuis, dataLocal from users where username=? AND password=?',
+                'select idsuis, id_estados, has_permission from users where username=? AND password=?',
                 [usuario, clave],
                 (_, { rows: { _array } }) => {
                     if (_array.length > 0) {
@@ -169,15 +169,13 @@ const insertFicha = (dataFicha, nextStep) => {
 }
 //TODO verificar porque o como insertar el array
 // ? insert by user
-const insertUser = (idSuis, username, pass, setDataUser, role, permission, setDataPermission, setDataRoles) => {
+const insertUser = (idSuis, username, pass, setDataUser, id_estados, has_permission) => {
     db.transaction(tx => {
-        tx.executeSql('insert into users (idsuis, username, password) values (?,?,?)', [idSuis, username, pass])
+        tx.executeSql('insert into users (idsuis, username, password, id_estados, has_permission) values (?,?,?,?,?)', [idSuis, username, pass, id_estados, has_permission])
     },
     (t, error) => { console.log("db error insertUser " + t); console.log(error); },
     (t, success) => {
         getUser(username, pass, setDataUser);
-        insertUserPermission(idSuis, permission, setDataPermission)
-        insertUserRoles(idSuis, role, setDataRoles)
     })
 }
 /**
