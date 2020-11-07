@@ -8,7 +8,6 @@ import municipioVal from '../../data-insert/municipio';
 import {GlobalContext} from '../../../context/MyContext'
 function MunicipioDropDown(props) {
     const gC = useContext(GlobalContext);
-    const [wordToSearch, setWordSearch] = useState('');
     const [municipio, setMunicipio] = useState([]);
     const {setShow, functionSetMunicipio, setTextMunicipioFunc, idEsta} = props;
     const setValor = (val, valText) => {
@@ -47,7 +46,7 @@ function MunicipioDropDown(props) {
             renderItem={
                 ({ item }) =>
                 {
-                    if (item.id_estado === est) {
+                    
                         return (
                             <TouchableHighlight onPress={() => setValor(item.id, item.nombre)} underlayColor='transparent'>
                                 <View style={Form.ContStb}>
@@ -57,7 +56,7 @@ function MunicipioDropDown(props) {
                             </View>
                             </TouchableHighlight>
                         )
-                    }
+                    
                 }
             } />
         </View>

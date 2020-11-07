@@ -82,8 +82,9 @@ export default function LoginSceen({ navigation }) {
         });
     } else {
       //Encontro el usuario en BD, asigna los valores
-      console.log("Encontro el usuario en BD: ", dataUser);
       gC.setIdUser(dataUser.idsuis);
+      gC.setEstadoByEstablecimiento(dataUser.id_estados.split(','));
+      gC.setHasPermission(dataUser.has_permission);
       database.getFicha(gC.setDataGlobal, dataUser.idsuis);
       navigation.navigate('PrincipalPages');
     }
@@ -100,9 +101,6 @@ export default function LoginSceen({ navigation }) {
 
     database.getUser(username, password, funcSetDataUser);
     //database.dropDatabaseTablesUserAsync()
-    // database.dropDatabaseTablesAsync()
-    // database.dropDatabaseUserPermissionAsync()
-    // database.dropDatabaseUserRolesAsync()
   }
 
   return (

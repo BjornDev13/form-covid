@@ -328,7 +328,7 @@ function Form({ navigation }) {
 
 
     const dataSend = [
-        userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado,
+        gC.idUser, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado,
         nacionalidad, tipoDocumento, cedula, pasaporte, primerNombre, segundoNombre, primerApellido, 
         segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, 
         zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf,tlfHabitacion,

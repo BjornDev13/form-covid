@@ -10,6 +10,8 @@ export default class GlobalContextProvider extends React.Component {
     this.setMunicipio = this.setMunicipio.bind(this);
     this.setEstadoTwo = this.setEstadoTwo.bind(this);
     this.setMunicipioTwo = this.setMunicipioTwo.bind(this);
+    this.setEstadoByEstablecimiento = this.setEstadoByEstablecimiento.bind(this);
+    this.setHasPermission = this.setHasPermission.bind(this);
     /**
      * ? DECLARE THE STATE
      */
@@ -26,6 +28,10 @@ export default class GlobalContextProvider extends React.Component {
       setDataGlobal: this.setDataGlobal,
       idUser: null,
       setIdUser: this.setIdUser,
+      estadoByEstablecimiento:null,
+      hasPermission:null,
+      setEstadoByEstablecimiento: this.setEstadoByEstablecimiento,
+      setHasPermission: this.setHasPermission
     };
   }
   setDataGlobal(data) {
@@ -46,6 +52,12 @@ export default class GlobalContextProvider extends React.Component {
   }
   setMunicipioTwo(val) {
     this.setState({municipioTwo: val})
+  }
+  setEstadoByEstablecimiento(arr) {
+    this.setState({estadoByEstablecimiento: arr})
+  }
+  setHasPermission(val) {
+    this.setState({hasPermission: val})
   }
   /**
   * ! Renderiza el componente

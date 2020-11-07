@@ -21,16 +21,13 @@ function ParroquiaDropDown(props) {
      * ? filtramos dependiendo de la palabra
      */
     useEffect(() => {
-        if (wordToSearch.length > 2) {
+        if (municipio_id !== '') {
             const d = parroquiaVal.filter(p => {
-                const regex = new RegExp(wordToSearch, 'gi');
-                return p.nombre.match(regex);
+                return p.idmunicipio === municipio_id;
             })
             setParroquia(d)
-        }else{
-            setParroquia(parroquiaVal)
         }
-    },[wordToSearch])
+    },[municipio_id])
 
     return (
         <View style={Form.ParroquiaDropDown}>
@@ -43,19 +40,12 @@ function ParroquiaDropDown(props) {
                     </View>
                 </TouchableHighlight>
             </View>
-            <View style={Form.inputSearchCont}>
-                <TextInput
-                style={Form.inputSearch}
-                placeholder='Buscar'
-                onChangeText={text => setWordSearch(text)} />
-            </View>
             <FlatList
             data={parroquia}
             keyExtractor={item => item.idparroquia.toString()}
             renderItem={
                 ({ item }) =>
                 {
-                    if (item.idmunicipio === municipio_id) {
                         return (
                             <TouchableHighlight onPress={() => setValor(item.idparroquia, item.nombre)} underlayColor='transparent'>
                                 <View style={Form.ContStb}>
@@ -65,7 +55,7 @@ function ParroquiaDropDown(props) {
                             </View>
                             </TouchableHighlight>
                         )
-                    }
+                    
                 }
             } />
         </View>

@@ -1,13 +1,16 @@
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faSearch, faTimes } from '@fortawesome/free-solid-svg-icons';
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState, useContext} from 'react';
 import { Text, View, TouchableHighlight, TextInput } from 'react-native';
 import Form from '../../../assets/styles/dropDownStyle';
 import { FlatList } from 'react-native-gesture-handler';
 import establecimiento from '../../data-insert/establecimiento'
+import {GlobalContext} from '../../../context/MyContext'
 function EstablecimientoDropDown(props) {
+    const gC = useContext(GlobalContext)
     const [wordSearch, setWordSearch] = useState('');
     const [est, setEst] = useState([]);
+    const [estByEst, setEstByEst] = useState([])
     const {setShow, functionSetEstSalud, setTextEstbFunc} = props;
     const setValor = (val, valText) => {
         functionSetEstSalud(val)
@@ -29,7 +32,6 @@ function EstablecimientoDropDown(props) {
             setEst([])
         }
     },[wordSearch])
-
     return (
         <View style={Form.EstablecimientoDropDown}>
             <View style={Form.ContBtnClose}>
@@ -57,6 +59,9 @@ function EstablecimientoDropDown(props) {
                     <View style={Form.ContStb}>
                     <Text style={Form.EstbText}>
                         {item.nombre}
+                    </Text>
+                    <Text style={{fontSize:10}}>
+                        Estado: {item.estado}
                     </Text>
                 </View>
                 </TouchableHighlight>
