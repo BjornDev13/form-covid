@@ -13,7 +13,7 @@ import {GlobalContext} from '../../context/MyContext'
 import poblacionRiesgoVal from '../data-insert/poblacionRiesgo';
 function StepThreeA(props) {
     const [display, setDisplay] = useState('none');
-    const [sintomatico, setSintomatico] = useState('No');
+    const [sintomatico, setSintomatico] = useState(false);
     const [showFechaSintomas, setShowFechaSintomas] = useState(false);
     const [municipioText, setMunicipioText] = useState('seleccione uno');
     const [parroquiaText, setParroquiaText] = useState('seleccione una');

@@ -67,7 +67,7 @@ function Form({ navigation }) {
     const [municipioLugarAtencion, setMunicipioLugarAtencion] = useState(null);
     const [parroquiaLugarAtencion, setParroquiaLugarAtencion] = useState(null);
     const [medico, setMedico] = useState(null);
-    const [sintomatico, setSintomatico] = useState(null);
+    const [sintomatico, setSintomatico] = useState(false);
     const [fechaSintoma, setFechaSintoma] = useState(null);
     const [poblacionRiesgo, setPoblacionRiesgo] = useState(null);
     const [nroSemanasGestacion, setNroSemanasGestacion] =  useState(null);

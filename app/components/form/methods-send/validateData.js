@@ -25,7 +25,7 @@ function  ValidateData (obj) {
         * * isBoolean
         */
         
-        if (isNumber(obj.tipoExamen)  && isNumber(nacionalidad) &&  isNumber(obj.tipoDocumento) && isString(obj.primerNombre) && isNumber(obj.parroquia) && isBoolean(obj.sintomatico)) {
+        if (isNumber(obj.tipoExamen)  && isNumber(obj.nacionalidad) &&  isNumber(obj.tipoDocumento) && isString(obj.primerNombre) && isNumber(obj.parroquia) && isBoolean(obj.sintomatico)) {
             /**
              * ? validamos ciertos valores dependiendo del caso 
              * ! verificamos que si es menor el campo de nro hijo no este vacio
@@ -43,7 +43,7 @@ function  ValidateData (obj) {
             /**
             * ! verificamos la cedula o el pasaporte
             */
-            else if (obj.tipoDocumento === 'C') {
+            else if (obj.tipoDocumento === 1) {
                 if (obj.cedula !== null) {
                     if (!isNumber(obj.cedula)) {
                         hasError = true
@@ -55,7 +55,7 @@ function  ValidateData (obj) {
                     typeError = camposRequeridos
                     when = 'La cedula puede estar vacia'
                 }
-            }else if (obj.tipoDocumento === 'P') {
+            }else if (obj.tipoDocumento === 2) {
                 if (obj.pasaporte === null) {
                     hasError = true
                     typeError = camposRequeridos
@@ -93,21 +93,28 @@ function  ValidateData (obj) {
                 }
             }
             /**
-             * ! si nada da error mandamos los datos al api
+             * TODO si nada da error mandamos los datos al api
              */
         }else {
+            hasError = true
             typeError = valorNoValido
-            when = 'varifique el tipo de dato que esta ingresando'
+            when = 'varifique el tipo de dato que esta ingresando one'
         }
    }else {
         hasError = true
         typeError = camposRequeridos
-        when = 'debe rellenar los campos requeridos'
+        when = 'debe rellenar los campos requeridos one'
    }
    const result = {
     hasError: hasError,
     typeError: typeError,
-    when: when
+    when: when,
+    tipoExamen: obj.tipoExamen,
+    nacionalidad: obj.nacionalidad,
+    tipoDocumento: obj.tipoDocumento,
+    primerNombre: obj.primerNombre,
+    parroquia: obj.parroquia,
+    sintomatico: obj.sintomatico,
 }
    return result;
    

@@ -21,11 +21,11 @@ function stepTwoA(props) {
     const [modalVisible, setModalVisible] = useState(false);
     const [modalVisibleTwo, setModalVisibleTwo] = useState(false);
     const [modalVisibleThree, setModalVisibleThree] = useState(false);
-    const [selectedValueOne, setSelectedValueOne] = useState("No");
+    const [selectedValueOne, setSelectedValueOne] = useState(false);
     const [showDataPadres, setShowDataPadre] = useState(false);
-    const [selectedValueTwo, setSelectedValueTwo] = useState("V");
-    const [selectedValueThree, setSelectedValueThree] = useState("C");
-    const [selectedValueFour, setSelectedValueFour] = useState("V");
+    const [selectedValueTwo, setSelectedValueTwo] = useState(1);
+    const [selectedValueThree, setSelectedValueThree] = useState(1);
+    const [selectedValueFour, setSelectedValueFour] = useState(1);
     const [date, setDate] = useState(new Date());
     const [show, setShow] = useState(false);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
@@ -110,8 +110,8 @@ function stepTwoA(props) {
                         style={{ height: 50, width: "100%" }}
                         onValueChange={(itemValue, itemIndex) => { setSelectedValueTwo(itemValue); functionSetNacionalidad(itemValue) }}
                     >
-                        <Picker.Item label="V" value='V' />
-                        <Picker.Item label="E" value='E' />
+                        <Picker.Item label="V" value={1} />
+                        <Picker.Item label="E" value={2} />
                     </Picker>
                 </View>
             </View>
@@ -123,11 +123,11 @@ function stepTwoA(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) => { setSelectedValueThree(itemValue); functionSetTipoDocumento(itemValue) }}
                 >
-                    <Picker.Item label="Cedula" value='C' />
-                    <Picker.Item label="Pasaporte" value='P' />
+                    <Picker.Item label="Cedula" value={1} />
+                    <Picker.Item label="Pasaporte" value={2} />
                 </Picker>
             </View>
-            {selectedValueThree === 'C' ?
+            {selectedValueThree === 1 ?
                 (<View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>CEDULA</Text>
                     <TextInput
@@ -336,8 +336,8 @@ function stepTwoA(props) {
                             style={{ height: 50, width: "100%" }}
                             onValueChange={(itemValue, itemIndex) => { setSelectedValueFour(itemValue); functionSetNacionalidadRepresentante(itemValue) }}
                         >
-                            <Picker.Item label="V" value='V' />
-                            <Picker.Item label="E" value='E' />
+                            <Picker.Item label="V" value={1} />
+                            <Picker.Item label="E" value={2} />
                         </Picker>
                     </View>
                     <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
