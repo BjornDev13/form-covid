@@ -16,6 +16,7 @@ import Success from '../components/form/Success';
 import Buttons from '../components/form/Buttons';
 import { database } from "../db/database"
 import { GlobalContext } from '../context/MyContext'
+import {validateData} from '../components/form/methods-send/validateData';
 const height = Dimensions.get("window").height;
 function Form({ navigation }) {
     const gC = useContext(GlobalContext);
@@ -33,64 +34,65 @@ function Form({ navigation }) {
      */
     const [userId, setUserId] = useState(gC.idUsers)
     const [statusSend, setStatusSend] = useState('processing');
-    const [nroFicha, setNroFicha] = useState('');
-    const [fechaElaboracion, setFechaElaboracion] = useState('');
-    const [estSalud, setEstSalud] = useState('');
+    const [nroFicha, setNroFicha] =  useState(null);
+    const [fechaElaboracion, setFechaElaboracion] = useState(null);
+    const [estSalud, setEstSalud] = useState(null);
     const [ninioCdulado, setNinioCdulado] = useState(false);
-    const [nacionalidad, setNacionalidad] = useState('');
-    const [tipoDocumento, setTipoDocumento] = useState('');
-    const [cedula, setCedula] = useState('');
-    const [pasaporte, setPasaporte] = useState('');
-    const [primerNombre, setPrimerNombre] = useState('');
-    const [segundoNombre, setSegundoNombre] = useState('');
-    const [primerApellido, setPrimerApellido] = useState('');
-    const [segundoApellido, setSegundoApellido] = useState('');
-    const [sexo, setSexo] = useState('');
-    const [fechaNacimiento, setFechaNacimiento] = useState('');
-    const [edad, setEdad] = useState(0);
-    const [estado, setEstado] = useState('');
-    const [municipio, setMunicipio] = useState('');
-    const [parroquia, setParroquia] = useState('');
-    const [zonaIndustrial, setZonaIndustrial] = useState('');
-    const [avenidaCalle, setAvenidaCalle] = useState('');
-    const [casaEdificio, setCasaEdificio] = useState('');
-    const [pisoPlanta, setPisoPlanta] = useState('');
-    const [tlf, setTlf] = useState('');
-    const [tlfHabitacion, setTlfHabitacion] = useState('');
-    const [ocupacion, setOcupacion] = useState('');
-    const [nacionalidadRepresentante, setNacionalidadRepresentante] = useState('');
-    const [cedulaRepresentante, setCedulaRepresentante] = useState('');
-    const [nombreRepresentante, setNombreRepresentante] = useState('');
-    const [estadoLugarAtencion, setEstadoLugarAtencion] = useState('');
-    const [municipioLugarAtencion, setMunicipioLugarAtencion] = useState('');
-    const [parroquiaLugarAtencion, setParroquiaLugarAtencion] = useState('');
-    const [medico, setMedico] = useState('');
-    const [sintomatico, setSintomatico] = useState('');
-    const [fechaSintoma, setFechaSintoma] = useState('');
-    const [poblacionRiesgo, setPoblacionRiesgo] = useState('');
-    const [nroSemanasGestacion, setNroSemanasGestacion] = useState(0);
-    const [nroGesta, setNroGesta] = useState(0);
-    const [nroPartos, setNroPartos] = useState(0);
-    const [nroAbortos, setNroAbortos] = useState(0);
-    const [nroCesareas, setNroCesareas] = useState(0);
-    const [culminacionEmbarazo, setCulminacionEmbarazo] = useState('');
-    const [procedimiento, setProcedimiento] = useState('');
+    const [nroHijo, setNroHijo] = useState(null);
+    const [nacionalidad, setNacionalidad] = useState(null);
+    const [tipoDocumento, setTipoDocumento] = useState(null);
+    const [cedula, setCedula] = useState(null);
+    const [pasaporte, setPasaporte] = useState(null);
+    const [primerNombre, setPrimerNombre] = useState(null);
+    const [segundoNombre, setSegundoNombre] = useState(null);
+    const [primerApellido, setPrimerApellido] = useState(null);
+    const [segundoApellido, setSegundoApellido] = useState(null);
+    const [sexo, setSexo] = useState(null);
+    const [fechaNacimiento, setFechaNacimiento] = useState(null);
+    const [edad, setEdad] =  useState(null);
+    const [estado, setEstado] = useState(null);
+    const [municipio, setMunicipio] = useState(null);
+    const [parroquia, setParroquia] = useState(null);
+    const [zonaIndustrial, setZonaIndustrial] = useState(null);
+    const [avenidaCalle, setAvenidaCalle] = useState(null);
+    const [casaEdificio, setCasaEdificio] = useState(null);
+    const [pisoPlanta, setPisoPlanta] = useState(null);
+    const [tlf, setTlf] = useState(null);
+    const [tlfHabitacion, setTlfHabitacion] = useState(null);
+    const [ocupacion, setOcupacion] = useState(null);
+    const [nacionalidadRepresentante, setNacionalidadRepresentante] = useState(null);
+    const [cedulaRepresentante, setCedulaRepresentante] = useState(null);
+    const [nombreRepresentante, setNombreRepresentante] = useState(null);
+    const [estadoLugarAtencion, setEstadoLugarAtencion] = useState(null);
+    const [municipioLugarAtencion, setMunicipioLugarAtencion] = useState(null);
+    const [parroquiaLugarAtencion, setParroquiaLugarAtencion] = useState(null);
+    const [medico, setMedico] = useState(null);
+    const [sintomatico, setSintomatico] = useState(null);
+    const [fechaSintoma, setFechaSintoma] = useState(null);
+    const [poblacionRiesgo, setPoblacionRiesgo] = useState(null);
+    const [nroSemanasGestacion, setNroSemanasGestacion] =  useState(null);
+    const [nroGesta, setNroGesta] =  useState(null);
+    const [nroPartos, setNroPartos] =  useState(null);
+    const [nroAbortos, setNroAbortos] =  useState(null);
+    const [nroCesareas, setNroCesareas] =  useState(null);
+    const [culminacionEmbarazo, setCulminacionEmbarazo] = useState(null);
+    const [procedimiento, setProcedimiento] = useState(null);
     const [isComplicacion, setIsComplicacion] = useState(false);
-    const [complicacion, setComplicacion] = useState('');
-    const [nacimiento, setNacimiento] = useState('');
-    const [edadGesta, setEdadGesta] = useState(0);
-    const [sexoRecienNacido, setSexoRecienNacido] = useState('');
-    const [peso, setPeso] = useState(0);
-    const [talla, setTalla] = useState(0);
+    const [complicacion, setComplicacion] = useState(null);
+    const [nacimiento, setNacimiento] = useState(null);
+    const [edadGesta, setEdadGesta] =  useState(null);
+    const [sexoRecienNacido, setSexoRecienNacido] = useState(null);
+    const [peso, setPeso] =  useState(null);
+    const [talla, setTalla] =  useState(null);
     const [isComplicacionRecienNacido, setIsComplicacionRecienNacido] = useState(false);
-    const [complicacionRecienNacido, setComplicacionRecienNacido] = useState('');
-    const [relacionPcr, setRelacionPcr] = useState('');
-    const [resultado, setResultado] = useState('');
-    const [tipoExamen, setTipoExamen] = useState('');
-    const [resultadoTipoExamen, setResultadoTipoExamen] = useState('');
-    const [fechaTomaMuestra, setFechaTomaMuestra] = useState('');
-    const [codigoBarra, setCodigoBarra] = useState('');
-    const [observaciones, setObservaciones] = useState('');
+    const [complicacionRecienNacido, setComplicacionRecienNacido] = useState(null);
+    const [relacionPcr, setRelacionPcr] = useState(null);
+    const [resultado, setResultado] = useState(null);
+    const [tipoExamen, setTipoExamen] = useState(null);
+    const [resultadoTipoExamen, setResultadoTipoExamen] = useState(null);
+    const [fechaTomaMuestra, setFechaTomaMuestra] = useState(null);
+    const [codigoBarra, setCodigoBarra] = useState(null);
+    const [observaciones, setObservaciones] = useState(null);
     /**
      * ? methods that set values of form
      */
@@ -125,6 +127,9 @@ function Form({ navigation }) {
      */
     const functionSetNinioCdulado = (value) => {
         setNinioCdulado(value)
+    }
+    const functionSetNroHijo = (val) => {
+        setNroHijo(val)
     }
     const functionSetNacionalidad = (value) => {
         setNacionalidad(value)
@@ -325,19 +330,24 @@ function Form({ navigation }) {
         }
     }, [step]);
 
-
-
-    const dataSend = [
-        gC.idUser, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado,
-        nacionalidad, tipoDocumento, cedula, pasaporte, primerNombre, segundoNombre, primerApellido, 
-        segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, 
-        zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf,tlfHabitacion,
-        ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, municipioLugarAtencion, parroquiaLugarAtencion,
-        medico, sintomatico, fechaSintoma, poblacionRiesgo, nroSemanasGestacion, nroGesta,
-        nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion,
-        complicacion, nacimiento, edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido,
-        complicacionRecienNacido,relacionPcr, resultado, tipoExamen, resultadoTipoExamen, fechaTomaMuestra, codigoBarra, observaciones
-    ];
+    const dataSend = {
+        idUser:gC.idUser, statusSend:statusSend, nroFicha:nroFicha, fechaElaboracion:fechaElaboracion, 
+        estSalud:estSalud, ninioCdulado:ninioCdulado, nroHijo:nroHijo, nacionalidad:nacionalidad, 
+        tipoDocumento:tipoDocumento, cedula:cedula, pasaporte:pasaporte, primerNombre:primerNombre, 
+        segundoNombre:segundoNombre, primerApellido:primerApellido, 
+        segundoApellido:segundoApellido, sexo:sexo, fechaNacimiento:fechaNacimiento, 
+        edad:edad, estado:estado, municipio:municipio, parroquia:parroquia, 
+        zonaIndustrial:zonaIndustrial, avenidaCalle:avenidaCalle, casaEdificio:casaEdificio, 
+        pisoPlanta:pisoPlanta, tlf:tlf,tlfHabitacion:tlfHabitacion,
+        ocupacion:ocupacion, nacionalidadRepresentante:nacionalidadRepresentante, cedulaRepresentante:cedulaRepresentante, 
+        nombreRepresentante:nombreRepresentante, estadoLugarAtencion:estadoLugarAtencion, municipioLugarAtencion:municipioLugarAtencion, 
+        parroquiaLugarAtencion:parroquiaLugarAtencion, medico:medico, sintomatico:sintomatico, fechaSintoma:fechaSintoma, poblacionRiesgo:poblacionRiesgo, 
+        nroSemanasGestacion:nroSemanasGestacion, nroGesta:nroGesta,
+        nroPartos:nroPartos, nroAbortos:nroAbortos, nroCesareas:nroCesareas, culminacionEmbarazo:culminacionEmbarazo, 
+        procedimiento:procedimiento, isComplicacion:isComplicacion,
+        complicacion:complicacion, nacimiento:nacimiento, edadGesta:edadGesta, sexoRecienNacido:sexoRecienNacido, peso:peso, talla:talla, isComplicacionRecienNacido:isComplicacionRecienNacido,
+        complicacionRecienNacido:complicacionRecienNacido, relacionPcr:relacionPcr, resultado:resultado, tipoExamen:tipoExamen, resultadoTipoExamen:resultadoTipoExamen, fechaTomaMuestra:fechaTomaMuestra, codigoBarra:codigoBarra, observaciones:observaciones
+    };
     async function loadDataAsync() {
         try {
             await database.getFicha(gC.setDataGlobal, gC.idUser);
@@ -346,9 +356,11 @@ function Form({ navigation }) {
         }
     }
     const saveData = () => {
-        loadDataAsync();
-        database.insertFicha(dataSend, nextStep)
-        database.getFicha(gC.setDataGlobal, gC.idUser);
+        const response = validateData.ValidateData(dataSend);
+        console.log(response)
+        // loadDataAsync();
+        // database.insertFicha(dataSend, nextStep)
+        // database.getFicha(gC.setDataGlobal, gC.idUser);
     }
     return (
         <View style={[FormStyle.container, { height: height }]}>
@@ -395,6 +407,7 @@ function Form({ navigation }) {
                         functionSetNacionalidadRepresentante={functionSetNacionalidadRepresentante}
                         functionSetCedulaRepresentante={functionSetCedulaRepresentante}
                         functionSetNombreRepresentante={functionSetNombreRepresentante}
+                        functionSetNroHijo={functionSetNroHijo}
                     />
                     <StepThreeA 
                         currentStep={step}

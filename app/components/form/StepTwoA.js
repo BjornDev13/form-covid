@@ -77,7 +77,7 @@ function stepTwoA(props) {
     const { functionSetNinioCdulado, functionSetNacionalidad, functionSetTipoDocumento, functionSetCedula,
         functionSetPrimerNombre, functionSetSegundoNombre, functionSetPrimerApellido, functionSetSegundoApellido,
         functionSetSexo, functionSetFechaNacimiento, functionSetEdad, ocupacion,
-        estado, municipio, parroquia, fechaNacimiento,
+        estado, municipio, parroquia, fechaNacimiento, functionSetNroHijo,
         functionSetEstado, functionSetMunicipio, functionSetParroquia,
         functionSetZonaIndustrial, functionSetAvenidaCalle, functionSetCasaEdificio, functionSetPisoPlanta,
         functionSetTlf, functionSetTlfHabitacion, functionSetOcupacion,
@@ -352,6 +352,13 @@ function stepTwoA(props) {
                         <TextInput
                             style={Form.Input}
                             onChangeText={text => functionSetNombreRepresentante(text)}
+                        />
+                    </View>
+                    <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 25 }]}>
+                        <Text style={Form.InputLabel}>NRO HIJO</Text>
+                        <TextInput
+                            style={Form.Input}
+                            onChangeText={text => functionSetNroHijo(text)}
                         />
                     </View>
                 </>
