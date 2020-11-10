@@ -361,7 +361,17 @@ function Form({ navigation }) {
         complicacion:complicacion, nacimiento:nacimiento, edadGesta:parseInt(edadGesta), sexoRecienNacido:sexoRecienNacido, peso:parseInt(peso), talla:parseInt(talla), isComplicacionRecienNacido:isComplicacionRecienNacido,
         complicacionRecienNacido:complicacionRecienNacido, relacionPcr:relacionPcr, resultado:resultado, tipoExamen:tipoExamen, resultadoTipoExamen:resultadoTipoExamen, fechaTomaMuestra:fechaTomaMuestra, codigoBarra:codigoBarra, observaciones:observaciones
     };
-
+    const dataSendArr = 
+    [
+        parseInt(gC.idUser), statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado, nroHijo, nacionalidad, 
+        tipoDocumento, cedula, pasaporte, primerNombre, segundoNombre, primerApellido, segundoApellido, sexo, 
+        fechaNacimiento, edad, estado, municipio, parroquia, zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, 
+        tlf, tlfHabitacion, ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, 
+        municipioLugarAtencion, parroquiaLugarAtencion, medico, sintomatico, fechaSintoma, poblacionRiesgo.toString(), nroSemanasGestacion, 
+        nroGesta, nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion, complicacion, nacimiento, 
+        edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido, complicacionRecienNacido, relacionPcr, resultado, 
+        tipoExamen, resultadoTipoExamen, fechaTomaMuestra, codigoBarra, observaciones
+    ]
     async function loadDataAsync() {
         try {
             await database.getFicha(gC.setDataGlobal, gC.idUser);
@@ -373,7 +383,9 @@ function Form({ navigation }) {
         const validator = validateData.ValidateData(dataSend);
         
         if (!validator.hasError) {
-            sendToApiSuisF.sendToApiSuis(dataSend, loadDataAsync, nextStep, functSetStatusSend, gC.setDataGlobal, gC.idUser)
+            sendToApiSuisF.sendToApiSuis(dataSend, nextStep, functSetStatusSend, gC.setDataGlobal, gC.idUser, dataSendArr)
+            //database.insertFicha(dataSendArr, nextStep)
+            //console.log(dataSendArr)
         }else {
             alert(validator.when)
         }

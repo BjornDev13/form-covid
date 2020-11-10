@@ -94,6 +94,7 @@ export default function LoginSceen({ navigation }) {
 
     database.getUser(username, password, funcSetDataUser);
     //database.dropDatabaseTablesUserAsync()
+    //database.dropDatabaseTablesAsync()
   }
 
   return (
