@@ -74,7 +74,6 @@ const getFicha = (setDataFunc, userId) => {
                 [userId],
                 (_, { rows: { _array } }) => {
                     setDataFunc(_array)
-                    console.log(_array)
                 }
             );
         },
