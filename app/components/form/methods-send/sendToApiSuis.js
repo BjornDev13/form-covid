@@ -1,8 +1,6 @@
 import axios from 'axios'
-const sendToApiSuis = (obj) => {
-    var hasError = false;
-    var successMsg = ''
-    var errorMsg = ''
+import {database} from "../../../db/database"
+const sendToApiSuis = (obj,loadDataAsync, nextStep, functSetStatusSend, setDataGlobal, idUser) => {
     const formData = new FormData();
     // * Caso
     formData.append("user", obj.username);
@@ -44,9 +42,12 @@ const sendToApiSuis = (obj) => {
     formData.append("sintomatico", parseInt(obj.sintomatico))
     formData.append("fechaInicioSintoma", obj.fechaSintoma)
     // * Poblacion Riesgo
-    obj.poblacionRiesgo.map(id => {
+     obj.poblacionRiesgo.map(id => {
         formData.append("idsPoblacionRiesgo[]", id)
-    })
+     })
+    // for (const id of obj.poblacionRieso) {
+    //     formData.append("idsPoblacionRiesgo[]", id)
+    //   }
     
     // * Embarazada
     formData.append("nroSemanasGestacion", obj.nroSemanasGestacion)
@@ -82,20 +83,22 @@ const sendToApiSuis = (obj) => {
                 'Content-Type': 'application/x-www-form-urlencoded'
             }
         }).then(r => {
-            console.log(r.data)
-            successMsg = r;
+            console.log('otra cosa:', r.data)
+            if (r.data.status) {
+                if (r.data.status === 200) {
+                    database.insertFicha(obj, nextStep)
+                    database.getFicha(setDataGlobal, idUser)
+                    functSetStatusSend('done')
+                }else {
+                    alert(r.data)
+                }
+            }else {
+                return r.data
+            }
         }).catch(e => {
-            console.log(e)
-            errorMsg = e
-            hasError = true
-        });
+            console.log('error:',e)
+        })
 
-        //var dataObj = {
-          //  hasError: hasError,
-          //  successMsg: successMsg,
-          //  errorMsg: errorMsg
-        //}
-        //return dataObj;
 }
 export const sendToApiSuisF = {
     sendToApiSuis

@@ -59,8 +59,8 @@ function Form({ navigation }) {
     const [avenidaCalle, setAvenidaCalle] = useState("");
     const [casaEdificio, setCasaEdificio] = useState("");
     const [pisoPlanta, setPisoPlanta] = useState("");
-    const [tlf, setTlf] = useState(0);
-    const [tlfHabitacion, setTlfHabitacion] = useState(0);
+    const [tlf, setTlf] = useState("");
+    const [tlfHabitacion, setTlfHabitacion] = useState("");
     const [ocupacion, setOcupacion] = useState(null);
     const [nacionalidadRepresentante, setNacionalidadRepresentante] = useState(1);
     const [cedulaRepresentante, setCedulaRepresentante] = useState(0);
@@ -331,6 +331,13 @@ function Form({ navigation }) {
             setWidthBtnNext(340)
         }
     }, [step]);
+    /**
+     * cambiamos el status
+     */
+
+    const functSetStatusSend = (val) => {
+        setStatusSend(val)
+    }
 
     const dataSend = {
         idUser:gC.idUser, username:gC.username, password:gC.password, statusSend:statusSend, nroFicha:nroFicha, fechaElaboracion:fechaElaboracion, 
@@ -340,7 +347,7 @@ function Form({ navigation }) {
         segundoApellido:segundoApellido, sexo:sexo, fechaNacimiento:fechaNacimiento, 
         edad:parseInt(edad), estado:estado, municipio:municipio, parroquia:parroquia, 
         zonaIndustrial:zonaIndustrial, avenidaCalle:avenidaCalle, casaEdificio:casaEdificio, 
-        pisoPlanta:pisoPlanta, tlf:parseInt(tlf),tlfHabitacion:parseInt(tlfHabitacion),
+        pisoPlanta:pisoPlanta, tlf:tlf,tlfHabitacion:tlfHabitacion,
         ocupacion:ocupacion, nacionalidadRepresentante:nacionalidadRepresentante, 
         cedulaRepresentante:parseInt(cedulaRepresentante), 
         nombreRepresentante:nombreRepresentante, estadoLugarAtencion:estadoLugarAtencion, 
@@ -354,6 +361,7 @@ function Form({ navigation }) {
         complicacion:complicacion, nacimiento:nacimiento, edadGesta:parseInt(edadGesta), sexoRecienNacido:sexoRecienNacido, peso:parseInt(peso), talla:parseInt(talla), isComplicacionRecienNacido:isComplicacionRecienNacido,
         complicacionRecienNacido:complicacionRecienNacido, relacionPcr:relacionPcr, resultado:resultado, tipoExamen:tipoExamen, resultadoTipoExamen:resultadoTipoExamen, fechaTomaMuestra:fechaTomaMuestra, codigoBarra:codigoBarra, observaciones:observaciones
     };
+
     async function loadDataAsync() {
         try {
             await database.getFicha(gC.setDataGlobal, gC.idUser);
@@ -365,11 +373,9 @@ function Form({ navigation }) {
         const validator = validateData.ValidateData(dataSend);
         
         if (!validator.hasError) {
-            const send = sendToApiSuisF.sendToApiSuis(dataSend)
-            console.log(send)
-            //console.log(dataSend)
+            sendToApiSuisF.sendToApiSuis(dataSend, loadDataAsync, nextStep, functSetStatusSend, gC.setDataGlobal, gC.idUser)
         }else {
-            console.log(validator)
+            alert(validator.when)
         }
         // loadDataAsync();
         // database.insertFicha(dataSend, nextStep)
