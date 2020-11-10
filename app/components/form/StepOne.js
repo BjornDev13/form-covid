@@ -27,7 +27,7 @@ function StepOne(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
-        functionSetFechaElaboracion(dd + '/' + mm + '/' + yyyy)
+        functionSetFechaElaboracion(dd + '-' + mm + '-' + yyyy)
     };
     const toggleDropDown = () => {
         setModalVisible(!modalVisible);

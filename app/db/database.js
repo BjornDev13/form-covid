@@ -93,7 +93,7 @@ const updateFicha = (setDataFunc, userId) => {
             );
         },
         (t, error) => { console.log('erro en obtener la ficha') },
-        (_t, _success) => { console.info("data de la ficha cargada") }
+        (_t, _success) => { console.info(200) }
     );
 }
 /**
@@ -108,7 +108,7 @@ const getUser = (usuario, clave, setDataUser) => {
     db.transaction(
         tx => {
             tx.executeSql(
-                'select idsuis, id_estados, has_permission from users where username=? AND password=?',
+                'select idsuis, password, username, id_estados, has_permission from users where username=? AND password=?',
                 [usuario, clave],
                 (_, { rows: { _array } }) => {
                     if (_array.length > 0) {
@@ -123,7 +123,7 @@ const getUser = (usuario, clave, setDataUser) => {
             //console.warn(t);
             setupDatabaseUserAsync()
         },
-        (_t, _success) => { console.info("data del usuario cargada") }
+        (_t, _success) => { console.info(200) }
     );
 }
 // ? data permission
@@ -145,7 +145,7 @@ const getUserPermission = (usuario, setDataUserPermision, ) => {
         (t, error) => { 
             console.warn('error:', t);
         },
-        (_t, _success) => { console.info("data de los permisos del usuario cargada") }
+        (_t, _success) => { console.info(200) }
     );
 }
 // ? get data roles
@@ -167,7 +167,7 @@ const getUserRoles = (usuario, setDataUserRoles) => {
         (t, error) => { 
             console.warn('error:', t);
         },
-        (_t, _success) => { console.info("data de los permisos del usuario cargada") }
+        (_t, _success) => { console.info(200) }
     );
 }
 /**
@@ -187,7 +187,7 @@ const insertFicha = (dataFicha, nextStep) => {
             dataFicha.complicacion, dataFicha.nacimiento, dataFicha.edadGesta, dataFicha.sexoRecienNacido, dataFicha.peso, dataFicha.talla, dataFicha.isComplicacionRecienNacido, dataFicha.complicacionRecienNacido, 
             dataFicha.relacionPcr, dataFicha.resultado, dataFicha.tipoExamen, dataFicha.resultadoT, dataFicha.fechaTomaMuestra, dataFicha.codigoBarra, dataFicha.observaciones ]);
     },
-        (t, error) => { console.log("db error ficha "); console.info(error); console.info(t) },
+        (t, error) => { console.log("db error ficha"); console.info(error); console.info(t) },
         (t, success) => { nextStep() }
     )
 }
@@ -244,7 +244,7 @@ const dropDatabaseTablesAsync = async () => {
         tx.executeSql(
           'drop table covid',
           [],
-          (_, result) => { console.log('tabla covid eliminada correctamente') },
+          (_, result) => { console.log(200) },
           (_, error) => { console.log("error dropping users table"); reject(error)
           }
         )
@@ -258,7 +258,7 @@ const dropDatabaseTablesAsync = async () => {
         tx.executeSql(
           'drop table user_permission',
           [],
-          (_, result) => { console.log('tabla de permisos eliminada correctamente') },
+          (_, result) => { console.log(200) },
           (_, error) => { console.log("error dropping users table"); reject(error)
           }
         )
@@ -272,7 +272,7 @@ const dropDatabaseTablesAsync = async () => {
         tx.executeSql(
           'drop table user_roles',
           [],
-          (_, result) => { console.log('tabla de roles eliminada correctamente') },
+          (_, result) => { console.log(200) },
           (_, error) => { console.log("error dropping users table"); reject(error)
           }
         )
@@ -286,7 +286,7 @@ const dropDatabaseTablesAsync = async () => {
         tx.executeSql(
           'drop table users',
           [],
-          (_, result) => { console.log('ok') },
+          (_, result) => { console.log(200) },
           (_, error) => { console.log("error dropping users table"); reject(error)
           }
         )

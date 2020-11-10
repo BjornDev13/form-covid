@@ -17,10 +17,6 @@ function PrincipalPages({ navigation }) {
     useEffect(() => {
         if (gC.idUser === null) {
             navigation.navigate('LoginScreen')
-        }else{
-            console.log(gC.idUser);
-            console.log(gC.estadoByEstablecimiento)
-            console.log(gC.hasPermission)
         }
     }, [gC.idUser])
     return (

@@ -17,6 +17,7 @@ function StepFourA(props) {
     const [show, setShow] = useState(false);
     const [dateTwo, setDateTwo] = useState(new Date());
     const [showTwo, setShowTwo] = useState(false);
+    const [pcr, setPcr] = useState(false)
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
     const {
         functionSetNroSemanasGestacion, functionSetNroGesta, functionSetNroPartos, functionSetNroAbortos, functionSetNroCesareas,
@@ -31,7 +32,7 @@ function StepFourA(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
-        functionSetCulminacionEmbarazo(dd + '/' + mm + '/' + yyyy);
+        functionSetCulminacionEmbarazo(dd + '-' + mm + '-' + yyyy);
     };
     const onChangeTwo = (event, selectedDate) => {
         const currentDate = selectedDate || dateTwo;
@@ -40,7 +41,7 @@ function StepFourA(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
-        functionSetNacimiento(dd + '/' + mm + '/' + yyyy);
+        functionSetNacimiento(dd + '-' + mm + '-' + yyyy);
     };
 
     const showDatepicker = () => {
@@ -168,7 +169,7 @@ function StepFourA(props) {
                     DATOS DEL RECIÉN NACIDO
                 </Text>
             </View>
-            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+            {/* <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>NACIMIENTO</Text>
                     <View style={Form.InputAndBtnSearch}>
                         <TextInput
@@ -184,6 +185,14 @@ function StepFourA(props) {
                             </View>
                         </TouchableHighlight>
                     </View>
+                </View> */}
+                <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+                    <Text style={Form.InputLabel}>NACIMIENTO</Text>
+                    <TextInput
+                        onChangeText={text => functionSetNacimiento(text)}
+                        style={Form.Input}
+                        keyboardType={'numeric'}
+                    />
                 </View>
             <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
@@ -251,6 +260,16 @@ function StepFourA(props) {
                         style={Form.Input}
                         onChangeText={text => functionSetRelacionPcr(text)}
                     />
+
+                    <Picker
+                    prompt="Seleccione"
+                    selectedValue={pcr}
+                    style={{ height: 50, width: "100%" }}
+                    onValueChange={(itemValue, itemIndex) => {setPcr(itemValue); functionSetRelacionPcr(itemValue)}}
+                >
+                    <Picker.Item label="No" value={false} />
+                    <Picker.Item label="Si" value={true} />
+                </Picker>
                 </View>
                 <View style={[Form.InputContTwo, { marginTop: 15, marginBottom: 15 }]}>
                     <Text style={Form.InputLabel}>RESULTADO</Text>

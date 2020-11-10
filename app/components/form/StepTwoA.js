@@ -37,7 +37,7 @@ function stepTwoA(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
         var yyyy = selectedDate.getFullYear();
-        functionSetFechaNacimiento(dd + '/' + mm + '/' + yyyy)
+        functionSetFechaNacimiento(dd + '-' + mm + '-' + yyyy)
     };
     const textOcupacionV = (val) => {
         setTextOcupacion(val)
@@ -110,6 +110,7 @@ function stepTwoA(props) {
                         style={{ height: 50, width: "100%" }}
                         onValueChange={(itemValue, itemIndex) => { setSelectedValueTwo(itemValue); functionSetNacionalidad(itemValue) }}
                     >
+                        <Picker.Item label="Seleccione" value={0} />
                         <Picker.Item label="V" value={1} />
                         <Picker.Item label="E" value={2} />
                     </Picker>
@@ -123,6 +124,7 @@ function stepTwoA(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) => { setSelectedValueThree(itemValue); functionSetTipoDocumento(itemValue) }}
                 >
+                    <Picker.Item label="Seleccione" value={0} />
                     <Picker.Item label="Cedula" value={1} />
                     <Picker.Item label="Pasaporte" value={2} />
                 </Picker>
@@ -133,6 +135,7 @@ function stepTwoA(props) {
                     <TextInput
                         onChangeText={text => functionSetCedula(text)}
                         style={Form.Input}
+                        keyboardType={'numeric'}
                     />
                 </View>) :
                 (<View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
@@ -183,8 +186,9 @@ function stepTwoA(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) => { setSexo(itemValue); functionSetSexo(itemValue) }}
                 >
-                    <Picker.Item label="F" value='F' />
-                    <Picker.Item label="M" value='M' />
+                    <Picker.Item label="Seleccione" value={0} />
+                    <Picker.Item label="F" value={1} />
+                    <Picker.Item label="M" value={2} />
                 </Picker>
             </View>
             <View style={{ width: "100%", display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
@@ -221,6 +225,7 @@ function stepTwoA(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) =>  estadoSetValues(itemValue) }
                 >
+                    <Picker.Item label="Seleccione" value={0} />
                     {estadoVal.map((v, i) => (
                         <Picker.Item label={v.nombre} value={v.id} key={i} />
                     ))}
@@ -336,6 +341,7 @@ function stepTwoA(props) {
                             style={{ height: 50, width: "100%" }}
                             onValueChange={(itemValue, itemIndex) => { setSelectedValueFour(itemValue); functionSetNacionalidadRepresentante(itemValue) }}
                         >
+                            <Picker.Item label="Seleccione" value={0} />
                             <Picker.Item label="V" value={1} />
                             <Picker.Item label="E" value={2} />
                         </Picker>

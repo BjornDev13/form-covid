@@ -32,7 +32,7 @@ function StepThreeA(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0');
         var yyyy = selectedDate.getFullYear();
-        functionSetFechaSintoma(dd + '/' + mm + '/' + yyyy);
+        functionSetFechaSintoma(dd + '-' + mm + '-' + yyyy);
     };
     const showDatepicker = () => {
         setShow(true);
@@ -93,6 +93,7 @@ function StepThreeA(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) =>  estadoSetValues(itemValue) }
                 >
+                     <Picker.Item label="Seleccione" value={0}  />
                     {estadoVal.map((v, i) => (
                         <Picker.Item label={v.nombre} value={v.id} key={i} />
                     ))}
@@ -151,11 +152,12 @@ function StepThreeA(props) {
                         style={{ height: 50, width: "100%" }}
                         onValueChange={(itemValue, itemIndex) => sintomaticoSetValues(itemValue)}
                     >
-                        <Picker.Item label="No" value={false} />
-                        <Picker.Item label="Si" value={true} />
+                        <Picker.Item label="Seleccione" value="" />
+                        <Picker.Item label="No" value="0" />
+                        <Picker.Item label="Si" value="1" />
                     </Picker>
             </View>
-            {showFechaSintomas && (
+            {showFechaSintomas === "1"  && (
                 <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>FECHA INICIO DE SINTOMAS</Text>
                 <View style={Form.InputAndBtnSearch}>
@@ -187,6 +189,7 @@ function StepThreeA(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) =>  poblacionRiesgoSetValues(itemValue) }
                 >
+                    <Picker.Item label="Seleccione" value={0}  />
                     {poblacionRiesgoVal.map((v, i) => (
                         <Picker.Item label={v.descripcion} value={v.id} key={i} />
                     ))}

@@ -1,4 +1,102 @@
+import axios from 'axios'
 const sendToApiSuis = (obj) => {
+    var hasError = false;
+    var successMsg = ''
+    var errorMsg = ''
+    const formData = new FormData();
+    // * Caso
+    formData.append("user", obj.username);
+    formData.append("password", obj.password);
+    formData.append("nroFicha", obj.nroFicha)
+    formData.append("fechaElaboracion", obj.fechaElaboracion)
+    formData.append("idEstablecimiento", obj.estSalud)
+    // * Persona
+    formData.append("menorNoCedulado", obj.ninioCdulado ? 1 : 0)
+    formData.append("nroHijo", obj.nroHijo)
+    formData.append("idNacionalidad", obj.nacionalidad)
+    formData.append("idTipoDocumento", obj.tipoDocumento)
+    formData.append("cedula", obj.cedula)
+    formData.append("pasaporte", obj.pasaporte)
+    formData.append("primerNombre", obj.primerNombre)
+    formData.append("segundoNombre", obj.segundoNombre)
+    formData.append("primerApellido", obj.primerApellido)
+    formData.append("segundoApellido", obj.segundoApellido)
+    formData.append("idSexo", obj.sexo)
+    formData.append("fechaNacimiento", obj.fechaNacimiento)
+    formData.append("edad", obj.edad)
+    formData.append("idParroquia", obj.parroquia)
+    // * Direccion
+    formData.append("urbanizacion", obj.zonaIndustrial)
+    formData.append("calle", obj.avenidaCalle)
+    formData.append("casa", obj.casaEdificio)
+    formData.append("piso", obj.pisoPlanta)
+    formData.append("telfMovil", obj.tlf)
+    formData.append("telfLocal", obj.tlfHabitacion)
+    formData.append("idOcupacion", obj.ocupacion)
+    // * Representante
+    formData.append("idNacionalidadRepresentante", obj.nacionalidadRepresentante)
+    formData.append("cedulaRepresentante", obj.cedulaRepresentante)
+    formData.append("nombreRepresentante", obj.nombreRepresentante)
+    // * Lugar atencion
+    formData.append("idParroquiaLugarAtencion", parseInt(obj.parroquiaLugarAtencion))
+    // * Condicion sospecha
+    formData.append("medico", obj.medico)
+    formData.append("sintomatico", parseInt(obj.sintomatico))
+    formData.append("fechaInicioSintoma", obj.fechaSintoma)
+    // * Poblacion Riesgo
+    obj.poblacionRiesgo.map(id => {
+        formData.append("idsPoblacionRiesgo[]", id)
+    })
+    
+    // * Embarazada
+    formData.append("nroSemanasGestacion", obj.nroSemanasGestacion)
+    formData.append("nroGesta", obj.nroGesta)
+    formData.append("nroPartos", obj.nroPartos)
+    formData.append("nroAbortos", obj.nroAbortos)
+    formData.append("nroCesareas", obj.nroCesareas)
+    formData.append("culminacionEmbarazo", obj.culminacionEmbarazo)
+    formData.append("procedimiento", obj.procedimiento)
+    formData.append("isComplicacion", obj.isComplicacion ? 1 : 0)
+    formData.append("complicacion", obj.complicacion)
+    // * Recien nacido
+    formData.append("nacimiento", parseInt(obj.nacimiento))
+    formData.append("edadGesta", obj.edadGesta)
+    formData.append("sexoRecienNacido", obj.sexoRecienNacido)
+    formData.append("peso", obj.peso)
+    formData.append("talla", obj.talla)
+    formData.append("isComplicacionRecienNacido", obj.isComplicacionRecienNacido ? 1 : 0)
+    formData.append("complicacionRecienNacido", obj.complicacionRecienNacido ? 1 : 0)
+    formData.append("realizoPcrRecienNacido", obj.relacionPcr ? 1 : 0)
+    formData.append("resultadoRecienNacido", obj.resultado)
+    // * Muestra
+    formData.append("idTipoExamen", parseInt(obj.tipoExamen))
+    formData.append("resultado", parseInt(obj.resultadoTipoExamen))
+    formData.append("fechaTomaMuestra", obj.fechaTomaMuestra)
+    formData.append("codigoBarras", obj.codigoBarra)
+    formData.append("observaciones", obj.observaciones)
+    //console.log(formData)
+    axios.post('http://sistemas.mpps.gob.ve/index.php/api/registro-simple-covid19',
+        formData,
+        {
+            header: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        }).then(r => {
+            console.log(r.data)
+            successMsg = r;
+        }).catch(e => {
+            console.log(e)
+            errorMsg = e
+            hasError = true
+        });
 
+        //var dataObj = {
+          //  hasError: hasError,
+          //  successMsg: successMsg,
+          //  errorMsg: errorMsg
+        //}
+        //return dataObj;
 }
-export default sendToApiSuis
+export const sendToApiSuisF = {
+    sendToApiSuis
+}   

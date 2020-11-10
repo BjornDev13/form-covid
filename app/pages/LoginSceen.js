@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
 import axios from 'axios';
-import qs from 'qs';
 import { Image, View, TextInput, Text, TouchableHighlight, KeyboardAvoidingView, Platform, Alert } from "react-native";
 import login from "../assets/styles/loginStyles";
 import { database } from "../db/database";
@@ -18,12 +17,6 @@ export default function LoginSceen({ navigation }) {
 
   const funcSetDataUser = (val) => {
     setDataUser(val)
-  }
-  const funSetDataUserPermission = (val) => {
-    setDataUserPermission(val)
-  }
-  const funSetDataUserRoles = (val) => {
-    setDataUserRoles(val)
   }
 
   /*
@@ -69,8 +62,6 @@ export default function LoginSceen({ navigation }) {
           } else {
             gC.setIdUser(null);
             setDataUser(null);
-            setDataUserPermission(null);
-            setDataUserRoles(null);
           }
         })
         .catch(e => {
@@ -83,6 +74,8 @@ export default function LoginSceen({ navigation }) {
     } else {
       //Encontro el usuario en BD, asigna los valores
       gC.setIdUser(dataUser.idsuis);
+      gC.setPasswordUser(dataUser.password)
+      gC.setUsername(dataUser.username)
       gC.setEstadoByEstablecimiento(dataUser.id_estados.split(','));
       gC.setHasPermission(dataUser.has_permission);
       database.getFicha(gC.setDataGlobal, dataUser.idsuis);

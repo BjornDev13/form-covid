@@ -30,7 +30,7 @@ function StepFive(props) {
         var dd = String(selectedDate.getDate()).padStart(2, '0');
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
         var yyyy = selectedDate.getFullYear();
-        functionSetFechaTomaMuestra(dd + '/' + mm + '/' + yyyy);
+        functionSetFechaTomaMuestra(dd + '-' + mm + '-' + yyyy);
     };
     const showDatepicker = () => {
         setShow(true);
@@ -57,6 +57,7 @@ function StepFive(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) => {setTipoExamen(itemValue); functionSetTipoExamen(itemValue)}}
                 >
+                    <Picker.Item label="Seleccione" value={0} />
                     {tipoExamenVal.map((v, i)=> ( 
                         <Picker.Item label={v.descripcion} value={v.idexamen} key={i} />
                         ))}

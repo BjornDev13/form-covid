@@ -25,7 +25,7 @@ function  ValidateData (obj) {
         * * isBoolean
         */
         
-        if (isNumber(obj.tipoExamen)  && isNumber(obj.nacionalidad) &&  isNumber(obj.tipoDocumento) && isString(obj.primerNombre) && isNumber(obj.parroquia) && isBoolean(obj.sintomatico)) {
+        if (isNumber(obj.tipoExamen)  && isNumber(obj.nacionalidad) &&  isNumber(obj.tipoDocumento) && isString(obj.primerNombre) && isNumber(obj.parroquia) && isNumber(obj.sintomatico)) {
             /**
              * ? validamos ciertos valores dependiendo del caso 
              * ! verificamos que si es menor el campo de nro hijo no este vacio
@@ -115,6 +115,7 @@ function  ValidateData (obj) {
     primerNombre: obj.primerNombre,
     parroquia: obj.parroquia,
     sintomatico: obj.sintomatico,
+    cedula: obj.cedula
 }
    return result;
    
