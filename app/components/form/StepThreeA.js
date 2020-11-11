@@ -153,11 +153,11 @@ function StepThreeA(props) {
                         onValueChange={(itemValue, itemIndex) => sintomaticoSetValues(itemValue)}
                     >
                         <Picker.Item label="Seleccione" value="" />
-                        <Picker.Item label="No" value="0" />
-                        <Picker.Item label="Si" value="1" />
+                        <Picker.Item label="No" value={0} />
+                        <Picker.Item label="Si" value={1} />
                     </Picker>
             </View>
-            {showFechaSintomas === "1"  && (
+            {showFechaSintomas === 1  && (
                 <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>FECHA INICIO DE SINTOMAS</Text>
                 <View style={Form.InputAndBtnSearch}>

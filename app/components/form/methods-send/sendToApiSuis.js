@@ -39,7 +39,7 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("idParroquiaLugarAtencion", parseInt(obj.parroquiaLugarAtencion))
     // * Condicion sospecha
     formData.append("medico", obj.medico)
-    formData.append("sintomatico", parseInt(obj.sintomatico))
+    formData.append("sintomatico",obj.sintomatico)
     formData.append("fechaInicioSintoma", obj.fechaSintoma)
     // * Poblacion Riesgo
      obj.poblacionRiesgo.map(id => {

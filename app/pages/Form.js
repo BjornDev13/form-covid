@@ -69,8 +69,8 @@ function Form({ navigation }) {
     const [municipioLugarAtencion, setMunicipioLugarAtencion] = useState(null);
     const [parroquiaLugarAtencion, setParroquiaLugarAtencion] = useState(null);
     const [medico, setMedico] = useState(null);
-    const [sintomatico, setSintomatico] = useState(null);
-    const [fechaSintoma, setFechaSintoma] = useState(null);
+    const [sintomatico, setSintomatico] = useState(0);
+    const [fechaSintoma, setFechaSintoma] = useState('');
     const [poblacionRiesgo, setPoblacionRiesgo] = useState([]);
     const [nroSemanasGestacion, setNroSemanasGestacion] =  useState(0);
     const [nroGesta, setNroGesta] =  useState(0);
@@ -384,14 +384,15 @@ function Form({ navigation }) {
         setActive(val)
     }
     const saveData = () => {
-        setActive(true);
-        const validator = validateData.ValidateData(dataSend, funcSetAvtive);
-        if (!validator.hasError) {
-            sendToApiSuisF.sendToApiSuis(dataSend, nextStep, functSetStatusSend, gC.setDataGlobal, gC.idUser, dataSendArr, funcSetAvtive)
+         setActive(true);
+         const validator = validateData.ValidateData(dataSend, funcSetAvtive);
+         if (!validator.hasError) {
+             sendToApiSuisF.sendToApiSuis(dataSend, nextStep, functSetStatusSend, gC.setDataGlobal, gC.idUser, dataSendArr, funcSetAvtive)
             
-        }else {
-            alert(validator.when)
-        }
+         }else {
+         alert(validator.when)
+         }
+        //console.log(dataSend)
     }
     return (
         <View style={[FormStyle.container, { height: height }]}>

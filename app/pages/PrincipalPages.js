@@ -19,7 +19,6 @@ function PrincipalPages({ navigation }) {
             navigation.navigate('LoginScreen')
         }
     }, [gC.idUser])
-    console.log(gC.dataGlobal)
     return (
         <KeyboardAvoidingView
             behavior={Platform.OS == "ios" ? "padding" : "height"}
