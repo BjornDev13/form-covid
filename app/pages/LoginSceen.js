@@ -1,16 +1,18 @@
 import React, { useContext, useEffect, useState } from "react";
 import axios from 'axios';
-import { Image, View, TextInput, Text, TouchableHighlight, KeyboardAvoidingView, Platform, Alert } from "react-native";
+import { Image, View, TextInput, Text, TouchableHighlight, KeyboardAvoidingView, Platform, StyleSheet } from "react-native";
 import login from "../assets/styles/loginStyles";
 import { database } from "../db/database";
+import Loader from '../components/modal-loader/Loader'
+import Spinner from 'react-native-loading-spinner-overlay';
 import { GlobalContext } from '../context/MyContext'
-
 export default function LoginSceen({ navigation }) {
   const [dataUser, setDataUser] = useState(null);
   const [dataUserPermission, setDataUserPermission] = useState(null);
   const [dataUserRoles, setDataUserRoles] = useState(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState();
+  const [active, setActive] = useState(false);
   const gC = useContext(GlobalContext);
 
 
@@ -69,10 +71,11 @@ export default function LoginSceen({ navigation }) {
           alert('Sus datos son incorrectos');
           gC.setIdUser(null);
           setDataUser(null);
-          
+          setActive(false);
         });
     } else {
       //Encontro el usuario en BD, asigna los valores
+      setActive(false);
       gC.setIdUser(dataUser.idsuis);
       gC.setPasswordUser(dataUser.password)
       gC.setUsername(dataUser.username)
@@ -95,6 +98,7 @@ export default function LoginSceen({ navigation }) {
     database.getUser(username, password, funcSetDataUser);
     //database.dropDatabaseTablesUserAsync()
     //database.dropDatabaseTablesAsync()
+    setActive(true);
   }
 
   return (
@@ -102,6 +106,11 @@ export default function LoginSceen({ navigation }) {
       behavior={Platform.OS == "ios" ? "padding" : "height"}
       style={login.container}
     >
+      <Spinner
+                visible={active}
+                textContent={'Cargando...'}
+                textStyle={styles.spinnerTextStyle}
+            />
       <View style={login.bgGroundDark}>
         <View style={login.logoLogin}>
           <Image source={require("../assets/images/mpps-logo.png")} />
@@ -157,3 +166,25 @@ export default function LoginSceen({ navigation }) {
     </KeyboardAvoidingView>
   );
 }
+
+const styles = StyleSheet.create({
+  spinnerTextStyle: {
+      color: '#FFF'
+  },
+  container: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: '#F5FCFF'
+  },
+  welcome: {
+      fontSize: 20,
+      textAlign: 'center',
+      margin: 10
+  },
+  instructions: {
+      textAlign: 'center',
+      color: '#333333',
+      marginBottom: 5
+  }
+});

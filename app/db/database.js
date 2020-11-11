@@ -174,12 +174,12 @@ const getUserRoles = (usuario, setDataUserRoles) => {
  * ! inserts by table
  */
 // ? insert ficha covid
-const insertFicha = (dataSendArr, nextStep) => {
+const insertFicha = (dataSendArr, nextStep, funcSetAvtive) => {
     db.transaction(tx => {
         tx.executeSql('insert into covid ( userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado, nroHijo, nacionalidad, tipoDocumento, cedula, pasaporte, primerNombre, segundoNombre, primerApellido, segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf, tlfHabitacion, ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, municipioLugarAtencion, parroquiaLugarAtencion, medico, sintomatico, fechaSintoma, poblacionRiesgo, nroSemanasGestacion, nroGesta, nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion, complicacion, nacimiento, edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido, complicacionRecienNacido, relacionPcr, resultado, tipoExamen, resultadoT, fechaTomaMuestra, codigoBarra, observaciones ) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', dataSendArr);
     },
         (t, error) => { console.log("Error al incertar la ficha--", error); console.warn(t) },
-        (t, success) => { nextStep() }
+        (t, success) => { nextStep(),funcSetAvtive(false) }
     )
 }
 //TODO verificar porque o como insertar el array

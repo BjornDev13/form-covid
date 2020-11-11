@@ -1,6 +1,6 @@
 import axios from 'axios'
 import {database} from "../../../db/database"
-const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser, dataSendArr) => {
+const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser, dataSendArr, funcSetAvtive) => {
     const formData = new FormData();
     // * Caso
     formData.append("user", obj.username);
@@ -86,19 +86,25 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
             console.log('otra cosa:', r.data)
             if (r.data.status) {
                 if (r.data.status === 200) {
-                    functSetStatusSend('done')
-                    database.insertFicha(dataSendArr, nextStep)
+                    dataSendArr[1] = 'done'
+                    database.insertFicha(dataSendArr, nextStep, funcSetAvtive)
                     database.getFicha(setDataGlobal, idUser)
+                    funcSetAvtive(false)
                 }else {
+                    funcSetAvtive(false)
                     alert(r.data)
                 }
             }else {
                 alert(r.data)
+                funcSetAvtive(false)
             }
         }).catch(e => {
             console.log('error:',e)
+            dataSendArr[1] = 'processing'
+            database.insertFicha(dataSendArr, nextStep, funcSetAvtive)
+            funcSetAvtive(false)
+            database.getFicha(setDataGlobal, idUser)
         })
-
 }
 export const sendToApiSuisF = {
     sendToApiSuis

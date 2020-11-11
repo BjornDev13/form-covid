@@ -18,7 +18,7 @@ function dataTable(props) {
                         </Text>
                     </View>
                     <View style={props.styleIconTables}>
-                        {(item.status === "done") ? (
+                        {(item.statusSend === "done") ? (
                             <View style={props.styleIconStatusDone}>
                                 <FontAwesomeIcon icon={faCheckCircle} style={{ color: '#81f499' }}/>
                             </View>

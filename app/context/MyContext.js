@@ -14,6 +14,7 @@ export default class GlobalContextProvider extends React.Component {
     this.setHasPermission = this.setHasPermission.bind(this);
     this.setPasswordUser = this.setPasswordUser.bind(this);
     this.setUsername = this.setUsername.bind(this);
+    this.setSpinner = this.setSpinner.bind(this);
     /**
      * ? DECLARE THE STATE
      */
@@ -37,8 +38,13 @@ export default class GlobalContextProvider extends React.Component {
       estadoByEstablecimiento:null,
       hasPermission:null,
       setEstadoByEstablecimiento: this.setEstadoByEstablecimiento,
-      setHasPermission: this.setHasPermission
+      setHasPermission: this.setHasPermission,
+      spinner:false,
+      setSpinner: this.setSpinner
     };
+  }
+  setSpinner() {
+    this.setState({spinner: !spinner})
   }
   setDataGlobal(data) {
     this.setState({dataGlobal:data})

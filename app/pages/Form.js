@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useContext } from 'react';
 import {
-    View, Text,
-    TouchableHighlight,
+    View,
+    StyleSheet,
     ScrollView,
     Dimensions
 } from 'react-native';
@@ -18,7 +18,7 @@ import { database } from "../db/database"
 import { GlobalContext } from '../context/MyContext'
 import {validateData} from '../components/form/methods-send/validateData';
 import {sendToApiSuisF} from '../components/form/methods-send/sendToApiSuis'
-import { parse } from '@fortawesome/fontawesome-svg-core';
+import Spinner from 'react-native-loading-spinner-overlay';
 const height = Dimensions.get("window").height;
 function Form({ navigation }) {
     const gC = useContext(GlobalContext);
@@ -95,6 +95,7 @@ function Form({ navigation }) {
     const [fechaTomaMuestra, setFechaTomaMuestra] = useState(null);
     const [codigoBarra, setCodigoBarra] = useState(null);
     const [observaciones, setObservaciones] = useState(null);
+    const [active, setActive] = useState(false);
     /**
      * ? methods that set values of form
      */
@@ -379,19 +380,18 @@ function Form({ navigation }) {
             console.warn(e);
         }
     }
+    const funcSetAvtive = (val) => {
+        setActive(val)
+    }
     const saveData = () => {
-        const validator = validateData.ValidateData(dataSend);
-        
+        setActive(true);
+        const validator = validateData.ValidateData(dataSend, funcSetAvtive);
         if (!validator.hasError) {
-            sendToApiSuisF.sendToApiSuis(dataSend, nextStep, functSetStatusSend, gC.setDataGlobal, gC.idUser, dataSendArr)
-            //database.insertFicha(dataSendArr, nextStep)
-            //console.log(dataSendArr)
+            sendToApiSuisF.sendToApiSuis(dataSend, nextStep, functSetStatusSend, gC.setDataGlobal, gC.idUser, dataSendArr, funcSetAvtive)
+            
         }else {
             alert(validator.when)
         }
-        // loadDataAsync();
-        // database.insertFicha(dataSend, nextStep)
-        // database.getFicha(gC.setDataGlobal, gC.idUser);
     }
     return (
         <View style={[FormStyle.container, { height: height }]}>
@@ -497,8 +497,34 @@ function Form({ navigation }) {
                 btnBackActive={btnBackActive}
                 btnNextActive={btnNextActive}
                 contBtnJustify={contBtnJustify} />
+                <Spinner
+                visible={active}
+                textContent={'Cargando...'}
+                textStyle={styles.spinnerTextStyle}
+            />
         </View>
     );
 }
+const styles = StyleSheet.create({
+    spinnerTextStyle: {
+        color: '#FFF'
+    },
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#F5FCFF'
+    },
+    welcome: {
+        fontSize: 20,
+        textAlign: 'center',
+        margin: 10
+    },
+    instructions: {
+        textAlign: 'center',
+        color: '#333333',
+        marginBottom: 5
+    }
+  });
 
 export default Form;
