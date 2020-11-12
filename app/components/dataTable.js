@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View, FlatList } from "react-native";
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome'
-import { faHourglassStart, faCheckCircle, faWrench, faTrashAlt } from '@fortawesome/free-solid-svg-icons';
+import { faHourglassStart, faCheckCircle } from '@fortawesome/free-solid-svg-icons';
 function dataTable(props) {
     return (
         <FlatList data={props.dataTable}
@@ -27,12 +27,7 @@ function dataTable(props) {
                                     <FontAwesomeIcon icon={faHourglassStart} style={{ color: "#E63946" }} />
                                 </View>
                             )}
-                        <View style={props.styleIconUpdate}>
-                            <FontAwesomeIcon icon={faWrench} style={{ color:"#98C1D9" }} />
-                        </View>
-                        <View style={props.styleIconTrash}>
-                            <FontAwesomeIcon icon={faTrashAlt} style={{ color:"#E63946" }} />
-                        </View>
+                        
                     </View>
                 </View>
             }

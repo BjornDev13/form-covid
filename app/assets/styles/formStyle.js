@@ -206,7 +206,24 @@ const Form = StyleSheet.create({
     /**
      * ! end 
      */
-
+    multiSelect: {
+        width:'90%', 
+        display:"flex", 
+        flexDirection:'row', 
+        justifyContent:'flex-start', 
+        alignItems:'center'
+    },
+    multiSelectItems: {
+        width:90, 
+        height:40, 
+        backgroundColor: "#BBBBBB",
+        borderRadius:50,
+        display:"flex", 
+        flexDirection:'column', 
+        justifyContent:'center', 
+        alignItems:'center',
+        marginRight:7
+    },
 
     /**
      * ?styled modal drop down

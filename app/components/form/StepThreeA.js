@@ -7,10 +7,12 @@ import MyModal from './MyModal';
 import MunicipioDropDown from './drop-down/MunicipioDropDown'
 import ParroquiaDropDown from './drop-down/ParroquiaDropDown';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
-import { faSearch,faCalendar } from '@fortawesome/free-solid-svg-icons';
+import { faSearch, faCalendar } from '@fortawesome/free-solid-svg-icons';
 import estadoVal from '../data-insert/estado';
-import {GlobalContext} from '../../context/MyContext'
+import { GlobalContext } from '../../context/MyContext'
 import poblacionRiesgoVal from '../data-insert/poblacionRiesgo';
+import DropDownPicker from 'react-native-dropdown-picker';
+import PoblacionRiesgoDropDown from './drop-down/PoblacionRiesgoDropDown';
 function StepThreeA(props) {
     const [display, setDisplay] = useState('none');
     const [sintomatico, setSintomatico] = useState(false);
@@ -23,6 +25,8 @@ function StepThreeA(props) {
     const [show, setShow] = useState(false);
     const [modalVisible, setModalVisible] = useState(false);
     const [modalVisibleTwo, setModalVisibleTwo] = useState(false);
+    const [modalVisibleThree, setModalVisibleThree] = useState(false);
+    const [poblacionText, setPoblacionText] = useState([]);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
     const gC = useContext(GlobalContext);
     const onChange = (event, selectedDate) => {
@@ -50,12 +54,15 @@ function StepThreeA(props) {
     const toggleDropDownTwo = () => {
         setModalVisibleTwo(!modalVisibleTwo);
     }
+    const toggleDropDownThree = () => {
+        setModalVisibleThree(!modalVisibleThree)
+    }
     const estadoSetValues = (itemvalues) => {
         setEstadoSelect(itemvalues);
         functionSetEstadoLugarAtencion(itemvalues)
     }
-    const poblacionRiesgoSetValues = (itemvalues) => {
-        setPoblacionRiesgoSelect(itemvalues);
+    const poblacionRiesgoSetValues = (itemvalues, itemText) => {
+        setPoblacionText(itemText)
         functionSetPoblacionRiesgo(itemvalues)
     }
     const {
@@ -69,8 +76,8 @@ function StepThreeA(props) {
         fechaSintoma
     } = props;
     const sintomaticoSetValues = (itemValue) => {
-        setSintomatico(itemValue); 
-        functionSetSintomatico(itemValue); 
+        setSintomatico(itemValue);
+        functionSetSintomatico(itemValue);
         setShowFechaSintomas(itemValue)
     }
     return (
@@ -91,9 +98,9 @@ function StepThreeA(props) {
                     prompt="Seleccione"
                     selectedValue={estadoSelect}
                     style={{ height: 50, width: "100%" }}
-                    onValueChange={(itemValue, itemIndex) =>  estadoSetValues(itemValue) }
+                    onValueChange={(itemValue, itemIndex) => estadoSetValues(itemValue)}
                 >
-                     <Picker.Item label="Seleccione" value={0}  />
+                    <Picker.Item label="Seleccione" value={0} />
                     {estadoVal.map((v, i) => (
                         <Picker.Item label={v.nombre} value={v.id} key={i} />
                     ))}
@@ -148,32 +155,32 @@ function StepThreeA(props) {
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>¿SINTOMATICO?</Text>
                 <Picker
-                        selectedValue={sintomatico}
-                        style={{ height: 50, width: "100%" }}
-                        onValueChange={(itemValue, itemIndex) => sintomaticoSetValues(itemValue)}
-                    >
-                        <Picker.Item label="Seleccione" value="" />
-                        <Picker.Item label="No" value={0} />
-                        <Picker.Item label="Si" value={1} />
-                    </Picker>
+                    selectedValue={sintomatico}
+                    style={{ height: 50, width: "100%" }}
+                    onValueChange={(itemValue, itemIndex) => sintomaticoSetValues(itemValue)}
+                >
+                    <Picker.Item label="Seleccione" value="" />
+                    <Picker.Item label="No" value={0} />
+                    <Picker.Item label="Si" value={1} />
+                </Picker>
             </View>
-            {showFechaSintomas === 1  && (
+            {showFechaSintomas === 1 && (
                 <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
-                <Text style={Form.InputLabel}>FECHA INICIO DE SINTOMAS</Text>
-                <View style={Form.InputAndBtnSearch}>
-                    <TextInput
-                        style={Form.InputAndButton}
-                        editable={false}
-                        defaultValue={fechaSintoma}
-                    />
-                    <TouchableHighlight onPress={showDatepicker} underlayColor='transparent'>
-                        <View style={Form.BtnSeaerchInput}>
-                            <Text style={{ color: '#FFFFFF' }}>
-                                <FontAwesomeIcon icon={faCalendar} style={{ color: '#FFFFFF' }} />
-                            </Text>
-                        </View>
-                    </TouchableHighlight>
-                </View>
+                    <Text style={Form.InputLabel}>FECHA INICIO DE SINTOMAS</Text>
+                    <View style={Form.InputAndBtnSearch}>
+                        <TextInput
+                            style={Form.InputAndButton}
+                            editable={false}
+                            defaultValue={fechaSintoma}
+                        />
+                        <TouchableHighlight onPress={showDatepicker} underlayColor='transparent'>
+                            <View style={Form.BtnSeaerchInput}>
+                                <Text style={{ color: '#FFFFFF' }}>
+                                    <FontAwesomeIcon icon={faCalendar} style={{ color: '#FFFFFF' }} />
+                                </Text>
+                            </View>
+                        </TouchableHighlight>
+                    </View>
                 </View>
             )}
             <View style={Form.FormSubHead}>
@@ -181,7 +188,7 @@ function StepThreeA(props) {
                     ANTECEDENTES
                 </Text>
             </View>
-            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+            {/* <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>POBLACIÓN DE RIESGO</Text>
                 <Picker
                     prompt="Seleccione"
@@ -194,6 +201,27 @@ function StepThreeA(props) {
                         <Picker.Item label={v.descripcion} value={v.id} key={i} />
                     ))}
                 </Picker>
+            </View> */}
+            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+                <Text style={Form.InputLabel}>POBLACIÓN DE RIESGO</Text>
+                <View style={Form.InputAndBtnSearch}>
+                    <View style={Form.multiSelect}>
+                        {poblacionText.map(t => (
+                            <View style={Form.multiSelectItems}>
+                                <Text>
+                                    {t}
+                                </Text>
+                            </View>
+                        ))}
+                    </View>
+                    <TouchableHighlight onPress={toggleDropDownThree} underlayColor='transparent'>
+                        <View style={Form.BtnSeaerchInput}>
+                            <Text style={{ color: '#FFFFFF' }}>
+                                <FontAwesomeIcon icon={faSearch} style={{ color: '#FFFFFF' }} />
+                            </Text>
+                        </View>
+                    </TouchableHighlight>
+                </View>
             </View>
             {show && (
                 <DateTimePicker
@@ -207,20 +235,26 @@ function StepThreeA(props) {
             <MyModal
                 modalVisible={modalVisible}
             >
-                <MunicipioDropDown 
-                setShow={toggleDropDown}
-                functionSetMunicipio={functionSetMunicipioLugarAtencion}
-                setTextMunicipioFunc={setMunicipioText}
-                idEsta={gC.estadoTwo} />
+                <MunicipioDropDown
+                    setShow={toggleDropDown}
+                    functionSetMunicipio={functionSetMunicipioLugarAtencion}
+                    setTextMunicipioFunc={setMunicipioText}
+                    idEsta={gC.estadoTwo} />
             </MyModal>
             <MyModal
                 modalVisible={modalVisibleTwo}
             >
-                <ParroquiaDropDown 
-                setShow={toggleDropDownTwo}
-                functionSetParroquia={functionSetParroquiaLugarAtencion}
-                setTextParroquiaFunc={setParroquiaText}
-                idMuni={gC.municipioTwo} />
+                <ParroquiaDropDown
+                    setShow={toggleDropDownTwo}
+                    functionSetParroquia={functionSetParroquiaLugarAtencion}
+                    setTextParroquiaFunc={setParroquiaText}
+                    idMuni={gC.municipioTwo} />
+            </MyModal>
+            <MyModal modalVisible={modalVisibleThree}>
+                <PoblacionRiesgoDropDown
+                    setShow={toggleDropDownThree}
+                    functionSetPoblacionRiesgo={functionSetPoblacionRiesgo}
+                    poblacionRiesgoSetValues={poblacionRiesgoSetValues} />
             </MyModal>
         </View>
     );

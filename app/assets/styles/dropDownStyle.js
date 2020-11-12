@@ -64,6 +64,25 @@ const DropDownS = StyleSheet.create({
         color: "#BBBBBB",
         fontWeight:'bold',
         fontSize:14,
+    },
+    ContStbMulti: {
+        flex:3,
+        width:"100%",
+        height:"100%",
+        borderBottomWidth:0.5,
+        borderBottomColor:"#BBBBBB",
+        paddingHorizontal:5,
+        paddingVertical:3,
+        height:50,
+        display:'flex',
+        flexDirection: 'row',
+        justifyContent:'space-between',
+        alignItems:'center',
+    },
+    EstbTextMulti:{
+        color: "#BBBBBB",
+        fontWeight:'bold',
+        fontSize:14,
     }
 })
 
