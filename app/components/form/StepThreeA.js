@@ -61,8 +61,8 @@ function StepThreeA(props) {
         setEstadoSelect(itemvalues);
         functionSetEstadoLugarAtencion(itemvalues)
     }
-    const poblacionRiesgoSetValues = (itemvalues, itemText) => {
-        setPoblacionText(itemText)
+    const poblacionRiesgoSetValues = (itemvalues) => {
+        setPoblacionRiesgoSelect(itemvalues)
         functionSetPoblacionRiesgo(itemvalues)
     }
     const {
@@ -188,7 +188,7 @@ function StepThreeA(props) {
                     ANTECEDENTES
                 </Text>
             </View>
-            {/* <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>POBLACIÓN DE RIESGO</Text>
                 <Picker
                     prompt="Seleccione"
@@ -201,8 +201,8 @@ function StepThreeA(props) {
                         <Picker.Item label={v.descripcion} value={v.id} key={i} />
                     ))}
                 </Picker>
-            </View> */}
-            <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
+            </View> 
+            {/* <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
                 <Text style={Form.InputLabel}>POBLACIÓN DE RIESGO</Text>
                 <View style={Form.InputAndBtnSearch}>
                     <View style={Form.multiSelect}>
@@ -222,7 +222,7 @@ function StepThreeA(props) {
                         </View>
                     </TouchableHighlight>
                 </View>
-            </View>
+            </View> */}
             {show && (
                 <DateTimePicker
                     testID="dateTimePicker"

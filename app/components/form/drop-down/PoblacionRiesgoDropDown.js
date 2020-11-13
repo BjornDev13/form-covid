@@ -9,20 +9,22 @@ export default function PoblacionRiesgoDropDown(props) {
     const [data, setData] =useState([])
     const { setShow, functionSetPoblacionRiesgo, poblacionRiesgoSetValues } = props;
     var dataArr = []
+
     const addItemToData = (item) => {
-        /**
-         * buscamos a ver si ya el valorexiste
-         */
-        const found = dataArr.find(e => e === item)
-        if (found !== item) {
-            dataArr.push(item)
+        const found = dataArr.find(e => e === item.id)
+        if (found !== item.id) {
+            dataArr.push(item.id)
+            item.isSelected = true
+            
         }else {
-            var i = dataArr.indexOf( item );
+            var i = dataArr.indexOf( item.id );
             dataArr.splice( i, 1 );
+            item.isSelected = false
+            
         }
-        console.log(dataArr)
     }
-   
+console.log(data)
+
     return (
         <View style={Form.poblacionDropDown}>
             <View style={Form.ContBtnClose}>
@@ -40,11 +42,16 @@ export default function PoblacionRiesgoDropDown(props) {
                 renderItem={
                     ({ item }) => {
                         return (
-                            <TouchableHighlight underlayColor='transparent' onPress={() => addItemToData(item.id)}>
-                                <View style={Form.ContStbMulti}>
+                            <TouchableHighlight underlayColor='transparent' onPress={() => addItemToData(item)}>
+                                <View style={Form.ContStbMulti} >
                                 <Text style={Form.EstbTextMulti}>
                                     {item.descripcion}
                                 </Text>
+                                {item.isSelected  && (
+                                    <Text>
+                                        ok
+                                    </Text>
+                                )}
                             </View>
                             </TouchableHighlight>
                         )

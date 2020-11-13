@@ -4890,6 +4890,11 @@ react-native-loading-spinner-overlay@^2.0.0:
   dependencies:
     prop-types "^15.6.2"
 
+react-native-multiselect@^3.0.2:
+  version "3.0.2"
+  resolved "https://registry.yarnpkg.com/react-native-multiselect/-/react-native-multiselect-3.0.2.tgz#758472c5dcf900bebc70f88559a3d8331d14b7a7"
+  integrity sha512-huIHtIkuQ96/A/wBk5ZG34e40nfxPagmsEjwShX54DMDm8jQA7T6zRcOuaAY35o5bhLU5GKxzTqwuKNIoet6kA==
+
 react-native-reanimated@^1.13.1:
   version "1.13.1"
   resolved "https://registry.yarnpkg.com/react-native-reanimated/-/react-native-reanimated-1.13.1.tgz#c370c32cc4d447ae896cb029bb9c6a2f7608c5b4"
