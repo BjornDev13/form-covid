@@ -90,9 +90,9 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
                     database.insertFicha(dataSendArr, nextStep, funcSetAvtive)
                     database.getFicha(setDataGlobal, idUser)
                     funcSetAvtive(false)
-                }else {
+                }else if(r.data.status === 400) {
                     funcSetAvtive(false)
-                    alert(r.data)
+                    alert(r.data.errors)
                 }
             }else {
                 alert(r.data)

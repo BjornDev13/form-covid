@@ -120,7 +120,7 @@ const getUser = (usuario, clave, setDataUser) => {
             );
         },
         (t, error) => { 
-            //console.warn(t);
+            console.warn(t);
             setupDatabaseUserAsync()
         },
         (_t, _success) => { console.info(200) }

@@ -71,9 +71,12 @@ function StepFive(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) => {setTipoResultado(itemValue); functionSetResultadoTipoExamen(itemValue)}}
                 >
-                    {tipoResultadoVal.map((v, i)=> ( 
-                        <Picker.Item label={v.descripcion} value={v.idresultado} key={i} />
-                        ))}
+                    {tipoResultadoVal.map((v, i)=> {
+                        if(tipoExamen === v.idexamen){
+                            return <Picker.Item label={v.descripcion} value={v.idresultado} key={i} />
+                        }
+                        
+                    })}
                 </Picker>
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>

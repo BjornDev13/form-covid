@@ -11,6 +11,7 @@ import MunicipioDropDown from './drop-down/MunicipioDropDown'
 import ParroquiaDropDown from './drop-down/ParroquiaDropDown';
 import estadoVal from '../data-insert/estado';
 import {GlobalContext} from '../../context/MyContext'
+import { get } from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 function stepTwoA(props) {
     const [display, setDisplay] = useState('none');
     const [textOcupacion, setTextOcupacion] = useState('seleccione una...')
@@ -27,6 +28,7 @@ function stepTwoA(props) {
     const [selectedValueThree, setSelectedValueThree] = useState(1);
     const [selectedValueFour, setSelectedValueFour] = useState(1);
     const [date, setDate] = useState(new Date());
+    const [edadS, setEdadS] = useState('')
     const [show, setShow] = useState(false);
     const DisplayData = Platform.OS === 'ios' ? 'spinner' : 'calendar';
     const gC = useContext(GlobalContext);
@@ -38,6 +40,8 @@ function stepTwoA(props) {
         var mm = String(selectedDate.getMonth() + 1).padStart(2, '0'); //January is 0!
         var yyyy = selectedDate.getFullYear();
         functionSetFechaNacimiento(dd + '-' + mm + '-' + yyyy)
+        setEdadS(getEdad(currentDate))
+        functionSetEdad(getEdad(currentDate))
     };
     const textOcupacionV = (val) => {
         setTextOcupacion(val)
@@ -66,6 +70,20 @@ function stepTwoA(props) {
     const showDatepicker = () => {
         setShow(true);
     };
+
+    const  getEdad = (dateString) => {
+        let hoy = new Date()
+        let fechaNacimiento = new Date(dateString)
+        let edad = hoy.getFullYear() - fechaNacimiento.getFullYear()
+        let diferenciaMeses = hoy.getMonth() - fechaNacimiento.getMonth()
+        if (
+          diferenciaMeses < 0 ||
+          (diferenciaMeses === 0 && hoy.getDate() < fechaNacimiento.getDate())
+        ) {
+          edad--
+        }
+        return edad
+      }
     
     useEffect(() => {
         if (props.currentStep === 2) {
@@ -76,8 +94,7 @@ function stepTwoA(props) {
     }, [props.currentStep]);
     const { functionSetNinioCdulado, functionSetNacionalidad, functionSetTipoDocumento, functionSetCedula,
         functionSetPrimerNombre, functionSetSegundoNombre, functionSetPrimerApellido, functionSetSegundoApellido,
-        functionSetSexo, functionSetFechaNacimiento, functionSetEdad, ocupacion,
-        estado, municipio, parroquia, fechaNacimiento, functionSetNroHijo,
+        functionSetSexo, functionSetFechaNacimiento, functionSetEdad, fechaNacimiento, functionSetNroHijo,
         functionSetEstado, functionSetMunicipio, functionSetParroquia,
         functionSetZonaIndustrial, functionSetAvenidaCalle, functionSetCasaEdificio, functionSetPisoPlanta,
         functionSetTlf, functionSetTlfHabitacion, functionSetOcupacion,
@@ -127,6 +144,7 @@ function stepTwoA(props) {
                     <Picker.Item label="Seleccione" value={0} />
                     <Picker.Item label="Cedula" value={1} />
                     <Picker.Item label="Pasaporte" value={2} />
+                    <Picker.Item label="Indocumenado" value={3} />
                 </Picker>
             </View>
             {selectedValueThree === 1 ?
@@ -213,7 +231,8 @@ function stepTwoA(props) {
                     <Text style={Form.InputLabel}>EDAD</Text>
                     <TextInput
                         style={Form.Input}
-                        onChangeText={text => functionSetEdad(text)}
+                        editable={false}
+                        defaultValue={edadS.toString()}
                     />
                 </View>
             </View>

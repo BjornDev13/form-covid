@@ -426,6 +426,7 @@ function Form({ navigation }) {
                         functionSetSexo={functionSetSexo}
                         functionSetFechaNacimiento={functionSetFechaNacimiento}
                         functionSetEdad={functionSetEdad}
+                        edad={edad}
                         functionSetEstado={functionSetEstado}
                         functionSetMunicipio={functionSetMunicipio}
                         functionSetParroquia={functionSetParroquia}
