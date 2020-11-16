@@ -23,9 +23,10 @@ function EstablecimientoDropDown(props) {
      */
     useEffect(() => {
         if (wordSearch.length > 4) {
+            const regex = new RegExp(wordSearch, 'gi');
+            const estado = gC.estadoByEstablecimiento;
             const d = establecimiento.filter(est => {
-                const regex = new RegExp(wordSearch, 'gi');
-                return est.nombre.match(regex);
+                return estado.indexOf(est.idestado) != -1 && regex.test(est.nombre);
             })
             setEst(d)
         }else{
