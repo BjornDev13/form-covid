@@ -32,6 +32,7 @@ function StepFive(props) {
         var yyyy = selectedDate.getFullYear();
         functionSetFechaTomaMuestra(dd + '-' + mm + '-' + yyyy);
     };
+    
     const showDatepicker = () => {
         setShow(true);
     };
@@ -71,11 +72,8 @@ function StepFive(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) => {setTipoResultado(itemValue); functionSetResultadoTipoExamen(itemValue)}}
                 >
-                    {tipoResultadoVal.map((v, i)=> {
-                        if(tipoExamen === v.idexamen){
-                            return <Picker.Item label={v.descripcion} value={v.idresultado} key={i} />
-                        }
-                        
+                    {tipoResultadoVal.filter(t => t.idexamen === tipoExamen).map((v)=> {
+                        return <Picker.Item label={v.descripcion} value={v.idresultado} key={v.idresultado} />
                     })}
                 </Picker>
             </View>

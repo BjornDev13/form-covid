@@ -92,7 +92,16 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
                     funcSetAvtive(false)
                 }else if(r.data.status === 400) {
                     funcSetAvtive(false)
-                    alert(r.data.errors)
+                    let  errors = ''
+                    const  errorsIndex = Object.keys(r.data.errors)
+                    //console.log(r.data.errors)
+                    for( let errorsTwo of errorsIndex) {
+                        if (r.data.errors[errorsTwo].length > 0) {
+                            errors += r.data.errors[errorsTwo][0] + "\n"
+                            
+                        }
+                    }
+                    alert(errors)
                 }
             }else {
                 alert(r.data)
