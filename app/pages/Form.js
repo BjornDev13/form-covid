@@ -95,6 +95,13 @@ function Form({ navigation }) {
     const [fechaTomaMuestra, setFechaTomaMuestra] = useState(null);
     const [codigoBarra, setCodigoBarra] = useState(null);
     const [observaciones, setObservaciones] = useState(null);
+    const [ultimaEscala, setUltimaEscala] = useState('');
+    const [nroVuelo, setNroVuelo] = useState('');
+    const [idAerolinea, setIdAerolinea ] = useState('');
+    const [idPaisProcedencia, setIdPaisProcedencia] = useState('');
+    const [fechaArribo, setFechaArribo ] = useState('');
+    const [idAeropuerto, setIdAeropuerto ] = useState('');
+    const [viaIngreso, setViaIngreso] = useState('');
     const [active, setActive] = useState(false);
     /**
      * ? methods that set values of form
@@ -312,6 +319,30 @@ function Form({ navigation }) {
         setObservaciones(value)
     }
     /**
+     * !campos de viajes
+     */
+    const  functionSetUltimaEscala = (value) => {
+        setUltimaEscala(value);
+    }
+    const  functionSetNroVuelo = (value) => {
+            setNroVuelo(value);
+    }
+    const  functionSetIdAerolinea  = (value) => {
+            setIdAerolinea (value);
+    }
+    const  functionSetIdPaisProcedencia = (value) => {
+            setIdPaisProcedencia(value);
+    }
+    const  functionSetFechaArribo  = (value) => {
+            setFechaArribo (value);
+    }
+    const  functionSetIdAeropuerto  = (value) => {
+            setIdAeropuerto (value);
+    }
+    const  functionSetViaIngreso = (value) => {
+            setViaIngreso(value);
+    }
+    /**
      * ? this method set the  value of step add one more 
      * ? set the width of the btns and change the display
      */
@@ -360,7 +391,14 @@ function Form({ navigation }) {
         culminacionEmbarazo:culminacionEmbarazo, 
         procedimiento:procedimiento, isComplicacion:isComplicacion,
         complicacion:complicacion, nacimiento:nacimiento, edadGesta:parseInt(edadGesta), sexoRecienNacido:sexoRecienNacido, peso:parseInt(peso), talla:parseInt(talla), isComplicacionRecienNacido:isComplicacionRecienNacido,
-        complicacionRecienNacido:complicacionRecienNacido, relacionPcr:relacionPcr, resultado:resultado, tipoExamen:tipoExamen, resultadoTipoExamen:resultadoTipoExamen, fechaTomaMuestra:fechaTomaMuestra, codigoBarra:codigoBarra, observaciones:observaciones
+        complicacionRecienNacido:complicacionRecienNacido, relacionPcr:relacionPcr, resultado:resultado, tipoExamen:tipoExamen, resultadoTipoExamen:resultadoTipoExamen, fechaTomaMuestra:fechaTomaMuestra, codigoBarra:codigoBarra, observaciones:observaciones,
+        ultimaEscala: parseInt(ultimaEscala),
+        nroVuelo: parseInt(nroVuelo),
+        idAerolinea: parseInt(idAerolinea),
+        idPaisProcedencia: parseInt(idPaisProcedencia),
+        fechaArribo: fechaArribo,
+        idAeropuerto: parseInt(idAeropuerto),
+        viaIngreso: parseInt(viaIngreso),
     };
     const dataSendArr = 
     [
@@ -371,7 +409,8 @@ function Form({ navigation }) {
         municipioLugarAtencion, parroquiaLugarAtencion, medico, sintomatico, fechaSintoma, poblacionRiesgo.toString(), nroSemanasGestacion, 
         nroGesta, nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion, complicacion, nacimiento, 
         edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido, complicacionRecienNacido, relacionPcr, resultado, 
-        tipoExamen, resultadoTipoExamen, fechaTomaMuestra, codigoBarra, observaciones
+        tipoExamen, resultadoTipoExamen, fechaTomaMuestra, codigoBarra, observaciones,ultimaEscala, nroVuelo, idAerolinea, 
+        idPaisProcedencia, fechaArribo, idAeropuerto, viaIngreso
     ]
     async function loadDataAsync() {
         try {
@@ -406,6 +445,14 @@ function Form({ navigation }) {
                         functionSetNroFicha={functionSetNroFicha}
                         functionSetFechaElaboracion={functionSetFechaElaboracion}
                         estSalud={estSalud}
+                        functionSetUltimaEscala={functionSetUltimaEscala}
+                        functionSetNroVuelo={functionSetNroVuelo}
+                        functionSetIdAerolinea={functionSetIdAerolinea}
+                        functionSetIdPaisProcedencia={functionSetIdPaisProcedencia}
+                        functionSetFechaArribo={functionSetFechaArribo}
+                        fechaArribo={fechaArribo}
+                        functionSetIdAeropuerto={functionSetIdAeropuerto}
+                        functionSetViaIngreso={functionSetViaIngreso}
                     />
                     <StepTwoA 
                         currentStep={step}

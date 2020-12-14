@@ -4,10 +4,17 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     const formData = new FormData();
     // * Caso
     formData.append("user", obj.username);
-    formData.append("password", obj.password);
+    formData.append("password", obj.password)
     formData.append("nroFicha", obj.nroFicha)
     formData.append("fechaElaboracion", obj.fechaElaboracion)
     formData.append("idEstablecimiento", obj.estSalud)
+    formData.append("ultimaEscala",obj.ultimaEscala)
+    formData.append("nroVuelo", obj.nroVuelo)
+    formData.append("idAerolinea", obj.idAerolinea)
+    formData.append("idPaisProcedencia", obj.idPaisProcedencia)
+    formData.append("fechaArribo", obj.fechaArribo)
+    formData.append("idAeropuerto", obj.idAeropuerto)
+    formData.append("viaIngreso", obj.viaIngreso)
     // * Persona
     formData.append("menorNoCedulado", obj.ninioCdulado ? 1 : 0)
     formData.append("nroHijo", obj.nroHijo)
@@ -75,8 +82,9 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("fechaTomaMuestra", obj.fechaTomaMuestra)
     formData.append("codigoBarras", obj.codigoBarra)
     formData.append("observaciones", obj.observaciones)
-    //console.log(formData)
+    console.log(formData)
     axios.post('http://sistemas.mpps.gob.ve/index.php/api/registro-simple-covid19',
+    //axios.post('http://127.0.0.1:8080/suis/web/index.php/api/registro-simple-covid19',
         formData,
         {
             header: {
@@ -94,7 +102,7 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
                     funcSetAvtive(false)
                     let  errors = ''
                     const  errorsIndex = Object.keys(r.data.errors)
-                    //console.log(r.data.errors)
+                    console.log(r.data.errors)
                     for( let errorsTwo of errorsIndex) {
                         if (r.data.errors[errorsTwo].length > 0) {
                             errors += r.data.errors[errorsTwo][0] + "\n"
