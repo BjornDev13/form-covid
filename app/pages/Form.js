@@ -63,7 +63,7 @@ function Form({ navigation }) {
     const [tlfHabitacion, setTlfHabitacion] = useState("");
     const [ocupacion, setOcupacion] = useState(null);
     const [nacionalidadRepresentante, setNacionalidadRepresentante] = useState(1);
-    const [cedulaRepresentante, setCedulaRepresentante] = useState(0);
+    const [cedulaRepresentante, setCedulaRepresentante] = useState(null);
     const [nombreRepresentante, setNombreRepresentante] = useState(null);
     const [estadoLugarAtencion, setEstadoLugarAtencion] = useState(null);
     const [municipioLugarAtencion, setMunicipioLugarAtencion] = useState(null);
@@ -381,7 +381,7 @@ function Form({ navigation }) {
         zonaIndustrial:zonaIndustrial, avenidaCalle:avenidaCalle, casaEdificio:casaEdificio, 
         pisoPlanta:pisoPlanta, tlf:tlf,tlfHabitacion:tlfHabitacion,
         ocupacion:ocupacion, nacionalidadRepresentante:nacionalidadRepresentante, 
-        cedulaRepresentante:parseInt(cedulaRepresentante), 
+        cedulaRepresentante:cedulaRepresentante, 
         nombreRepresentante:nombreRepresentante, estadoLugarAtencion:estadoLugarAtencion, 
         municipioLugarAtencion:municipioLugarAtencion, 
         parroquiaLugarAtencion:parroquiaLugarAtencion, medico:medico, sintomatico:parseInt(sintomatico), 

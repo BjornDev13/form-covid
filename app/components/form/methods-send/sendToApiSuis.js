@@ -5,9 +5,9 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     // * Caso
     formData.append("user", obj.username);
     formData.append("password", obj.password)
-    formData.append("nroFicha", obj.nroFicha)
-    formData.append("fechaElaboracion", obj.fechaElaboracion)
-    formData.append("idEstablecimiento", obj.estSalud)
+    obj.nroFicha !== null && formData.append("nroFicha", obj.nroFicha)
+    obj.fechaElaboracion !== null && formData.append("fechaElaboracion", obj.fechaElaboracion)
+    obj.estSalud !== null && formData.append("idEstablecimiento", obj.estSalud)
     formData.append("ultimaEscala",obj.ultimaEscala)
     formData.append("nroVuelo", obj.nroVuelo)
     formData.append("idAerolinea", obj.idAerolinea)
@@ -20,12 +20,12 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("nroHijo", obj.nroHijo)
     formData.append("idNacionalidad", obj.nacionalidad)
     formData.append("idTipoDocumento", obj.tipoDocumento)
-    formData.append("cedula", obj.cedula)
-    formData.append("pasaporte", obj.pasaporte)
-    formData.append("primerNombre", obj.primerNombre)
-    formData.append("segundoNombre", obj.segundoNombre)
-    formData.append("primerApellido", obj.primerApellido)
-    formData.append("segundoApellido", obj.segundoApellido)
+    obj.cedula !== null && formData.append("cedula", obj.cedula)
+    obj.pasaporte !== null && formData.append("pasaporte", obj.pasaporte)
+    obj.primerNombre !== null && formData.append("primerNombre", obj.primerNombre)
+    obj.segundoNombre !== null && formData.append("segundoNombre", obj.segundoNombre)
+    obj.primerApellido !== null && formData.append("primerApellido", obj.primerApellido)
+    obj.segundoApellido !== null && formData.append("segundoApellido", obj.segundoApellido)
     formData.append("idSexo", obj.sexo)
     formData.append("fechaNacimiento", obj.fechaNacimiento)
     formData.append("edad", obj.edad)
@@ -40,12 +40,12 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("idOcupacion", obj.ocupacion)
     // * Representante
     formData.append("idNacionalidadRepresentante", obj.nacionalidadRepresentante)
-    formData.append("cedulaRepresentante", obj.cedulaRepresentante)
-    formData.append("nombreRepresentante", obj.nombreRepresentante)
+    obj.cedulaRepresentante !== null && formData.append("cedulaRepresentante", obj.cedulaRepresentante)
+    obj.nombreRepresentante !== null && formData.append("nombreRepresentante", obj.nombreRepresentante)
     // * Lugar atencion
-    formData.append("idParroquiaLugarAtencion", parseInt(obj.parroquiaLugarAtencion))
+    obj.parroquiaLugarAtencion !== null && formData.append("idParroquiaLugarAtencion", parseInt(obj.parroquiaLugarAtencion))
     // * Condicion sospecha
-    formData.append("medico", obj.medico)
+    obj.medico !== null && formData.append("medico", obj.medico)
     formData.append("sintomatico",obj.sintomatico)
     formData.append("fechaInicioSintoma", obj.fechaSintoma)
     // * Poblacion Riesgo
@@ -62,10 +62,10 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("nroPartos", obj.nroPartos)
     formData.append("nroAbortos", obj.nroAbortos)
     formData.append("nroCesareas", obj.nroCesareas)
-    formData.append("culminacionEmbarazo", obj.culminacionEmbarazo)
-    formData.append("procedimiento", obj.procedimiento)
+    obj.culminacionEmbarazo !== null && formData.append("culminacionEmbarazo", obj.culminacionEmbarazo)
+    obj.procedimiento !== null && formData.append("procedimiento", obj.procedimiento)
     formData.append("isComplicacion", obj.isComplicacion ? 1 : 0)
-    formData.append("complicacion", obj.complicacion)
+    obj.complicacion !== null && formData.append("complicacion", obj.complicacion)
     // * Recien nacido
     formData.append("nacimiento", parseInt(obj.nacimiento))
     formData.append("edadGesta", obj.edadGesta)
@@ -73,25 +73,26 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("peso", obj.peso)
     formData.append("talla", obj.talla)
     formData.append("isComplicacionRecienNacido", obj.isComplicacionRecienNacido ? 1 : 0)
-    formData.append("complicacionRecienNacido", obj.complicacionRecienNacido ? 1 : 0)
+    obj.complicacionRecienNacido !== null && formData.append("complicacionRecienNacido", obj.complicacionRecienNacido ? 1 : 0)
     formData.append("realizoPcrRecienNacido", obj.relacionPcr ? 1 : 0)
-    formData.append("resultadoRecienNacido", obj.resultado)
+    obj.resultado !== null && formData.append("resultadoRecienNacido", obj.resultado)
     // * Muestra
-    formData.append("idTipoExamen", parseInt(obj.tipoExamen))
-    formData.append("resultado", parseInt(obj.resultadoTipoExamen))
-    formData.append("fechaTomaMuestra", obj.fechaTomaMuestra)
-    formData.append("codigoBarras", obj.codigoBarra)
-    formData.append("observaciones", obj.observaciones)
+    obj.tipoExamen !== null && formData.append("idTipoExamen", parseInt(obj.tipoExamen))
+    obj.resultadoTipoExamen !== null && formData.append("resultado", parseInt(obj.resultadoTipoExamen))
+    obj.fechaTomaMuestra !== null && formData.append("fechaTomaMuestra", obj.fechaTomaMuestra)
+    obj.codigoBarra !== null && formData.append("codigoBarras", obj.codigoBarra)
+    obj.observaciones !== null && formData.append("observaciones", obj.observaciones)
     console.log(formData)
-    axios.post('http://sistemas.mpps.gob.ve/index.php/api/registro-simple-covid19',
-    //axios.post('http://127.0.0.1:8080/suis/web/index.php/api/registro-simple-covid19',
+    //axios.post('http://sistemas.mpps.gob.ve/index.php/api/registro-simple-covid19',
+    axios.post('http://127.0.0.1:8080/suis/web/index.php/api/registro-simple-covid19',
         formData,
         {
             header: {
                 'Content-Type': 'application/x-www-form-urlencoded'
             }
         }).then(r => {
-            console.log('otra cosa:', r.data)
+            console.log('otra cosa:')
+            console.log(r.data)
             if (r.data.status) {
                 if (r.data.status === 200) {
                     dataSendArr[1] = 'done'
@@ -99,7 +100,6 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
                     database.getFicha(setDataGlobal, idUser)
                     funcSetAvtive(false)
                 }else if(r.data.status === 400) {
-                    funcSetAvtive(false)
                     let  errors = ''
                     const  errorsIndex = Object.keys(r.data.errors)
                     console.log(r.data.errors)
@@ -109,6 +109,31 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
                             
                         }
                     }
+                    funcSetAvtive(false)
+                    alert(errors)
+                }else if(r.data.status === 500) {
+                    let  errors = ''
+                    const  errorsIndex = Object.keys(r.data.errors)
+                    console.log(r.data.errors)
+                    for( let errorsTwo of errorsIndex) {
+                        if (r.data.errors[errorsTwo].length > 0) {
+                            errors += r.data.errors[errorsTwo][0] + "\n"
+                            
+                        }
+                    }
+                    funcSetAvtive(false)
+                    alert(errors)
+                }else {
+                    let  errors = ''
+                    const  errorsIndex = Object.keys(r.data.errors)
+                    console.log(r.data.errors)
+                    for( let errorsTwo of errorsIndex) {
+                        if (r.data.errors[errorsTwo].length > 0) {
+                            errors += r.data.errors[errorsTwo][0] + "\n"
+                            
+                        }
+                    }
+                    funcSetAvtive(false)
                     alert(errors)
                 }
             }else {
@@ -116,11 +141,22 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
                 funcSetAvtive(false)
             }
         }).catch(e => {
-            console.log('error:',e)
-            dataSendArr[1] = 'processing'
-            database.insertFicha(dataSendArr, nextStep, funcSetAvtive)
-            funcSetAvtive(false)
-            database.getFicha(setDataGlobal, idUser)
+            console.warn(e.message);
+            if (e.message === "Network Error") {
+                alert("Por favor, revise su conexion e intente de nuevo")
+                dataSendArr[1] = 'processing'
+                database.insertFicha(dataSendArr, nextStep, funcSetAvtive)
+                funcSetAvtive(false)
+                database.getFicha(setDataGlobal, idUser)
+            }else {
+                funcSetAvtive(false)
+                alert("Estamos teniaendo errores internos, por favor espere")
+                dataSendArr[1] = 'processing'
+                database.insertFicha(dataSendArr, nextStep, funcSetAvtive)
+                funcSetAvtive(false)
+                database.getFicha(setDataGlobal, idUser)
+            }
+            
         })
 }
 export const sendToApiSuisF = {

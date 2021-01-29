@@ -7,12 +7,12 @@ const db = SQLite.openDatabase('db.suis');
 // ? create table ficha
 const setupDatabaseAsync = async () => {
     return new Promise((resolve, reject) => {
-       db.transaction(tx => {
+        db.transaction(tx => {
             tx.executeSql(
                 'CREATE TABLE IF NOT EXISTS covid ( id INTEGER PRIMARY KEY AUTOINCREMENT,  userId INTEGER,  statusSend text, nroFicha text, fechaElaboracion text, estSalud text, ninioCdulado text, nroHijo text,  nacionalidad text,  tipoDocumento text,  cedula text, pasaporte text,  primerNombre text,  segundoNombre text,  primerApellido text,  segundoApellido text,  sexo text,  fechaNacimiento text,  edad text,  estado text,  municipio text,  parroquia text,  zonaIndustrial text,  avenidaCalle text,  casaEdificio text,  pisoPlanta text,  tlf text,  tlfHabitacion text,  ocupacion text,  nacionalidadRepresentante text,  cedulaRepresentante text,  nombreRepresentante text,  estadoLugarAtencion text,  municipioLugarAtencion text,  parroquiaLugarAtencion text,  medico text,  sintomatico text,  fechaSintoma text,  poblacionRiesgo text,  nroSemanasGestacion text,  nroGesta text,  nroPartos text,  nroAbortos text,  nroCesareas text,  culminacionEmbarazo text,  procedimiento text,  isComplicacion text,  complicacion text,  nacimiento text,  edadGesta text,  sexoRecienNacido text,  peso text,  talla text,  isComplicacionRecienNacido text,  complicacionRecienNacido text,  relacionPcr text,  resultado text,  tipoExamen text, resultadoT text,  fechaTomaMuestra text,  codigoBarra text,  observaciones text, ultimaEscala text, nroVuelo text,idAerolinea text, idPaisProcedencia text, fechaArribo text,  idAeropuerto text,  viaIngreso text )'
             )
         },
-            (t, error) => { console.warn("db error creating covid table"), reject(t) },
+            (t, error) => { console.warn("db error creating covid table"), console.error(error); reject(t) },
             (_, success) => { resolve(success); }
         )
     })
@@ -26,9 +26,9 @@ const setupDatabaseUserAsync = async () => {
             )
         },
             (_, error) => { console.warn("db error creating user tables"); console.warn(error); reject(error) },
-            (_, success) => { 
+            (_, success) => {
                 console.log('tabla de usuarios creada');
-         }
+            }
         )
     })
 }
@@ -119,7 +119,7 @@ const getUser = (usuario, clave, setDataUser) => {
                 }
             );
         },
-        (t, error) => { 
+        (t, error) => {
             console.warn(t);
             setupDatabaseUserAsync()
         },
@@ -127,7 +127,7 @@ const getUser = (usuario, clave, setDataUser) => {
     );
 }
 // ? data permission
-const getUserPermission = (usuario, setDataUserPermision, ) => {
+const getUserPermission = (usuario, setDataUserPermision,) => {
     db.transaction(
         tx => {
             tx.executeSql(
@@ -142,7 +142,7 @@ const getUserPermission = (usuario, setDataUserPermision, ) => {
                 }
             );
         },
-        (t, error) => { 
+        (t, error) => {
             console.warn('error:', t);
         },
         (_t, _success) => { console.info(200) }
@@ -164,7 +164,7 @@ const getUserRoles = (usuario, setDataUserRoles) => {
                 }
             );
         },
-        (t, error) => { 
+        (t, error) => {
             console.warn('error:', t);
         },
         (_t, _success) => { console.info(200) }
@@ -178,8 +178,8 @@ const insertFicha = (dataSendArr, nextStep, funcSetAvtive) => {
     db.transaction(tx => {
         tx.executeSql('insert into covid ( userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado, nroHijo, nacionalidad, tipoDocumento, cedula, pasaporte, primerNombre, segundoNombre, primerApellido, segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf, tlfHabitacion, ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, municipioLugarAtencion, parroquiaLugarAtencion, medico, sintomatico, fechaSintoma, poblacionRiesgo, nroSemanasGestacion, nroGesta, nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion, complicacion, nacimiento, edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido, complicacionRecienNacido, relacionPcr, resultado, tipoExamen, resultadoT, fechaTomaMuestra, codigoBarra, observaciones, ultimaEscala, nroVuelo,idAerolinea, idPaisProcedencia, fechaArribo,  idAeropuerto,  viaIngreso ) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', dataSendArr);
     },
-        (t, error) => { console.log("Error al incertar la ficha--", error); console.warn(t) },
-        (t, success) => { nextStep(),funcSetAvtive(false) }
+        (t, error) => { console.log("Error al insertar la ficha--"); console.error(error); console.warn(t) },
+        (t, success) => { nextStep(), funcSetAvtive(false) }
     )
 }
 //TODO verificar porque o como insertar el array
@@ -188,10 +188,10 @@ const insertUser = (idSuis, username, pass, setDataUser, id_estados, has_permiss
     db.transaction(tx => {
         tx.executeSql('insert into users (idsuis, username, password, id_estados, has_permission) values (?,?,?,?,?)', [idSuis, username, pass, id_estados, has_permission])
     },
-    (t, error) => { console.log("db error insertUser " + t); console.log(error); },
-    (t, success) => {
-        getUser(username, pass, setDataUser);
-    })
+        (t, error) => { console.log("db error insertUser " + t); console.log(error); },
+        (t, success) => {
+            getUser(username, pass, setDataUser);
+        })
 }
 /**
  * 
@@ -203,10 +203,10 @@ const insertUserPermission = (idUser, permission, setDataPermission) => {
     db.transaction(tx => {
         tx.executeSql('insert into user_permission (id_user,permission) values (?,?)', [idUser, permission])
     },
-    (t, error) => { console.info("error al insertar permisos"); },
-    (t, success) => {
-        getUserPermission(idUser, setDataPermission)
-    })
+        (t, error) => { console.info("error al insertar permisos"); },
+        (t, success) => {
+            getUserPermission(idUser, setDataPermission)
+        })
 }
 
 /**
@@ -219,10 +219,10 @@ const insertUserRoles = (idUser, roles, setDataRoles) => {
     db.transaction(tx => {
         tx.executeSql('insert into user_roles (id_user,roles) values (?,?)', [idUser, roles])
     },
-    (t, error) => { console.log("db error insertUser "); },
-    (t, success) => {
-        getUserRoles(idUser, setDataRoles)
-    })
+        (t, error) => { console.log("db error insertUser "); },
+        (t, success) => {
+            getUserRoles(idUser, setDataRoles)
+        })
 }
 
 /**
@@ -231,67 +231,71 @@ const insertUserRoles = (idUser, roles, setDataRoles) => {
 // ? drop by table covid
 const dropDatabaseTablesAsync = async () => {
     return new Promise((resolve, reject) => {
-      db.transaction(tx => {
-        tx.executeSql(
-          'drop table covid',
-          [],
-          (_, result) => { console.log(200) },
-          (_, error) => { console.log("error dropping users table"); reject(error)
-          }
-        )
-      })
+        db.transaction(tx => {
+            tx.executeSql(
+                'drop table covid',
+                [],
+                (_, result) => { console.log(200) },
+                (_, error) => {
+                    console.log("error dropping users table"); reject(error)
+                }
+            )
+        })
     })
-  }
+}
 // ? drop by table user_permission
-  const dropDatabaseUserPermissionAsync = async () => {
+const dropDatabaseUserPermissionAsync = async () => {
     return new Promise((resolve, reject) => {
-      db.transaction(tx => {
-        tx.executeSql(
-          'drop table user_permission',
-          [],
-          (_, result) => { console.log(200) },
-          (_, error) => { console.log("error dropping users table"); reject(error)
-          }
-        )
-      })
+        db.transaction(tx => {
+            tx.executeSql(
+                'drop table user_permission',
+                [],
+                (_, result) => { console.log(200) },
+                (_, error) => {
+                    console.log("error dropping users table"); reject(error)
+                }
+            )
+        })
     })
-  }
-  // ? drop by table user_roles
-  const dropDatabaseUserRolesAsync = async () => {
+}
+// ? drop by table user_roles
+const dropDatabaseUserRolesAsync = async () => {
     return new Promise((resolve, reject) => {
-      db.transaction(tx => {
-        tx.executeSql(
-          'drop table user_roles',
-          [],
-          (_, result) => { console.log(200) },
-          (_, error) => { console.log("error dropping users table"); reject(error)
-          }
-        )
-      })
+        db.transaction(tx => {
+            tx.executeSql(
+                'drop table user_roles',
+                [],
+                (_, result) => { console.log(200) },
+                (_, error) => {
+                    console.log("error dropping users table"); reject(error)
+                }
+            )
+        })
     })
-  }
-  // ? drop by table user
-  const dropDatabaseTablesUserAsync = async () => {
+}
+// ? drop by table user
+const dropDatabaseTablesUserAsync = async () => {
     return new Promise((resolve, reject) => {
-      db.transaction(tx => {
-        tx.executeSql(
-          'drop table users',
-          [],
-          (_, result) => { console.log(200) },
-          (_, error) => { console.log("error dropping users table"); reject(error)
-          }
-        )
-      })
+        db.transaction(tx => {
+            tx.executeSql(
+                'drop table users',
+                [],
+                (_, result) => { console.log(200) },
+                (_, error) => {
+                    console.log("error dropping users table"); reject(error)
+                }
+            )
+        })
     })
-  }
+}
 
 export const database = {
     setupDatabaseAsync,
     getFicha,
     insertFicha,
-    dropDatabaseTablesAsync, 
-    setupDatabaseUserAsync, 
-    getUser, 
+    dropDatabaseTablesAsync,
+    setupDatabaseUserAsync,
+    getUser,
     insertUser,
     dropDatabaseTablesUserAsync,
     setupDatabaseUserPermissionAsync,
