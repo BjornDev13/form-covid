@@ -36,7 +36,7 @@ export default function LoginSceen({ navigation }) {
    */
   useEffect(() => {
     // ? Si es null, no hace nada
-    if (!dataUser && !dataUserPermission && !dataUserRoles) return;
+    if (!dataUser) return;
 
   // ? Si no se encontro el usuario en la BD busca en el suis
   if (Object.keys(dataUser).length === 0) {

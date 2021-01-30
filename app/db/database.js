@@ -124,14 +124,14 @@ const updateFichaAll = () => {
     db.transaction(
         tx => {
             tx.executeSql(
-                'update covid set statusSend="processing"',
+                'update covid set tlf="04241433496"',
                 (_, { rows: { _array } }) => {
                     
                 }
             );
         },
         (t, error) => { console.log('erro en actualizar la ficha'); console.warn(error) },
-        (_t, _success) => { console.info(200) }
+        (_t, _success) => { console.info(2098980) }
     );
 }
 /**
@@ -216,7 +216,7 @@ const insertFicha = (dataSendArr, nextStep, funcSetAvtive) => {
     db.transaction(tx => {
         tx.executeSql('insert into covid ( userId, statusSend, nroFicha, fechaElaboracion, estSalud, ninioCdulado, nroHijo, nacionalidad, tipoDocumento, cedula, pasaporte, primerNombre, segundoNombre, primerApellido, segundoApellido, sexo, fechaNacimiento, edad, estado, municipio, parroquia, zonaIndustrial, avenidaCalle, casaEdificio, pisoPlanta, tlf, tlfHabitacion, ocupacion, nacionalidadRepresentante, cedulaRepresentante, nombreRepresentante, estadoLugarAtencion, municipioLugarAtencion, parroquiaLugarAtencion, medico, sintomatico, fechaSintoma, poblacionRiesgo, nroSemanasGestacion, nroGesta, nroPartos, nroAbortos, nroCesareas, culminacionEmbarazo, procedimiento, isComplicacion, complicacion, nacimiento, edadGesta, sexoRecienNacido, peso, talla, isComplicacionRecienNacido, complicacionRecienNacido, relacionPcr, resultado, tipoExamen, resultadoT, fechaTomaMuestra, codigoBarra, observaciones, ultimaEscala, nroVuelo,idAerolinea, idPaisProcedencia, fechaArribo,  idAeropuerto,  viaIngreso ) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', dataSendArr);
     },
-        (t, error) => { console.log("Error al insertar la ficha--"); console.error(error); console.warn(t) },
+        (t, error) => { console.log("Error al insertar la ficha--"); console.error(error); alert(error + '\n' + t ) },
         (t, success) => { nextStep(), funcSetAvtive(false) }
     )
 }

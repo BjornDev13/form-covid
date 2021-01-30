@@ -95,13 +95,13 @@ function Form({ navigation }) {
     const [fechaTomaMuestra, setFechaTomaMuestra] = useState(null);
     const [codigoBarra, setCodigoBarra] = useState(null);
     const [observaciones, setObservaciones] = useState(null);
-    const [ultimaEscala, setUltimaEscala] = useState('');
-    const [nroVuelo, setNroVuelo] = useState('');
-    const [idAerolinea, setIdAerolinea ] = useState('');
-    const [idPaisProcedencia, setIdPaisProcedencia] = useState('');
-    const [fechaArribo, setFechaArribo ] = useState('');
-    const [idAeropuerto, setIdAeropuerto ] = useState('');
-    const [viaIngreso, setViaIngreso] = useState('');
+    const [ultimaEscala, setUltimaEscala] = useState(null);
+    const [nroVuelo, setNroVuelo] = useState(null);
+    const [idAerolinea, setIdAerolinea ] = useState(null);
+    const [idPaisProcedencia, setIdPaisProcedencia] = useState(null);
+    const [fechaArribo, setFechaArribo ] = useState(null);
+    const [idAeropuerto, setIdAeropuerto ] = useState(null);
+    const [viaIngreso, setViaIngreso] = useState(null);
     const [active, setActive] = useState(false);
     /**
      * ? methods that set values of form
