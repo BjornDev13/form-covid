@@ -138,7 +138,7 @@ function StepOne(props) {
                 </View>
             </View>
             <View style={[Form.InputContOne, { marginTop: 15, marginBottom: 15 }]}>
-                <Text style={Form.InputLabel}>ULTIMA SCALA</Text>
+                <Text style={Form.InputLabel}>ULTIMA ESCALA</Text>
                 <View style={Form.InputAndBtnSearch}>
                     <TextInput
                         style={Form.InputAndButton}
