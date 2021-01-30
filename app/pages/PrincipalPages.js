@@ -16,7 +16,8 @@ function PrincipalPages({ navigation }) {
     const gC = useContext(GlobalContext);
     const [dataBySync, setDataBySync] = useState([]);
     const [total, setTotal] = useState(0)
-    const [init, setInit] = useState(false)
+    const [init, setInit] = useState(false);
+    const [errorsSync, setErrorsSync] = useState([])
     const closeSession = () => {
         gC.setIdUser(null)
     }
@@ -50,13 +51,16 @@ function PrincipalPages({ navigation }) {
             if (total > 0) {
                 setInit(true)
                 dataBySync.map(d => {
-                    syncToApiSuisF.syncToApiSuis(gC.username, gC.password, d, stopSync, setTotalRowsFunc, total, gC.setDataGlobal, gC.idUser);
+                    syncToApiSuisF.syncToApiSuis(gC.username, gC.password, d, stopSync, setTotalRowsFunc, total, gC.setDataGlobal, gC.idUser, setErrorsSync, errorsSync);
                 })
             }else if(total <= 0) {
                 setInit(false)
+                if (errorsSync.length > 0) {
+                    alert(errorsSync)
+                }
             }
             
-    }, [gC.idUser, total])
+    }, [gC.idUser, total, errorsSync])
     
     return (
         <KeyboardAvoidingView

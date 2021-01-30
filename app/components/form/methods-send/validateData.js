@@ -42,6 +42,21 @@ function ValidateData(obj, funcSetAvtive) {
                 }
             }
             /**
+             * ! verificamos nro de telefono
+             */
+            else if (obj.tlfHabitacion < 12 || obj.tlfHabitacion > 12) {
+                hasError = true
+                typeError = valorNoValido
+                when = 'El Nro de telefono debe contener 12 caracteres'
+                funcSetAvtive(false)
+            }
+            else if (obj.tlf < 12 || obj.tlf > 12) {
+                hasError = true
+                typeError = valorNoValido
+                when = 'El Nro de telefono debe contener 12 caracteres'
+                funcSetAvtive(false)
+            }
+            /**
             * ! verificamos la cedula o el pasaporte
             */
             else if (obj.tipoDocumento === 1) {

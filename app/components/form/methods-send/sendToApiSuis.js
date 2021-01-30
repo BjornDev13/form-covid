@@ -8,16 +8,16 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     obj.nroFicha !== null && formData.append("nroFicha", obj.nroFicha)
     obj.fechaElaboracion !== null && formData.append("fechaElaboracion", obj.fechaElaboracion)
     obj.estSalud !== null && formData.append("idEstablecimiento", obj.estSalud)
-    formData.append("ultimaEscala",obj.ultimaEscala)
-    formData.append("nroVuelo", obj.nroVuelo)
-    formData.append("idAerolinea", obj.idAerolinea)
-    formData.append("idPaisProcedencia", obj.idPaisProcedencia)
-    formData.append("fechaArribo", obj.fechaArribo)
-    formData.append("idAeropuerto", obj.idAeropuerto)
-    formData.append("viaIngreso", obj.viaIngreso)
+    obj.ultimaEscala !== null && formData.append("ultimaEscala",obj.ultimaEscala)
+    obj.nroVuelo !== null && formData.append("nroVuelo", obj.nroVuelo)
+    obj.idAerolinea !== null && formData.append("idAerolinea", obj.idAerolinea)
+    obj.idPaisProcedencia !== null && formData.append("idPaisProcedencia", obj.idPaisProcedencia)
+    obj.fechaArribo !== null && formData.append("fechaArribo", obj.fechaArribo)
+    obj.idAeropuerto !== null && formData.append("idAeropuerto", obj.idAeropuerto)
+    obj.viaIngreso !== null && formData.append("viaIngreso", obj.viaIngreso)
     // * Persona
     formData.append("menorNoCedulado", obj.ninioCdulado ? 1 : 0)
-    formData.append("nroHijo", obj.nroHijo)
+    formData.append("nroHijo", parseInt(obj.nroHijo))
     formData.append("idNacionalidad", obj.nacionalidad)
     formData.append("idTipoDocumento", obj.tipoDocumento)
     obj.cedula !== null && formData.append("cedula", obj.cedula)
@@ -37,7 +37,7 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("piso", obj.pisoPlanta)
     formData.append("telfMovil", obj.tlf)
     formData.append("telfLocal", obj.tlfHabitacion)
-    formData.append("idOcupacion", obj.ocupacion)
+    formData.append("idOcupacion", Math.trunc(obj.ocupacion))
     // * Representante
     formData.append("idNacionalidadRepresentante", obj.nacionalidadRepresentante)
     obj.cedulaRepresentante !== null && formData.append("cedulaRepresentante", obj.cedulaRepresentante)
@@ -137,18 +137,18 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
             }
         }).catch(e => {
             if (e.message === "Network Error") {
+                dataSendArr[1] = 'processing'
+                database.insertFicha(dataSendArr, nextStep, funcSetAvtive)
+                database.getFicha(setDataGlobal, idUser)
+                funcSetAvtive(false)
                 alert("Por favor, revise su conexion e intente de nuevo")
-                dataSendArr[1] = 'processing'
-                database.insertFicha(dataSendArr, nextStep, funcSetAvtive)
-                funcSetAvtive(false)
-                database.getFicha(setDataGlobal, idUser)
             }else {
-                funcSetAvtive(false)
-                alert("Estamos teniaendo errores internos, por favor espere")
                 dataSendArr[1] = 'processing'
                 database.insertFicha(dataSendArr, nextStep, funcSetAvtive)
                 funcSetAvtive(false)
                 database.getFicha(setDataGlobal, idUser)
+                alert("Estamos teniendo errores internos, por favor espere")
+                alert(e);
             }
             
         })

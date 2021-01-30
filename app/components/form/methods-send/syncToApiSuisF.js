@@ -9,22 +9,19 @@ import { database } from "../../../db/database"
  * @param {*} id id del registro para actualizar en db local
  */
 const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total, setDataGlobal ,idUser) => {
-    // console.log('this')
-    // setTotalRowsFunc(total - 1);
-    // console.log(total)
     const formData = new FormData();
     formData.append("user", username);
     formData.append("password", password);
     d.nroFicha !== null && formData.append("nroFicha", d.nroFicha);
     d.fechaElaboracion !== null && formData.append("fechaElaboracion", d.fechaElaboracion);
     d.estSalud !== null && formData.append("idEstablecimiento", d.estSalud);
-    formData.append("ultimaEscala", Math.trunc(d.ultimaEscala));
-    formData.append("nroVuelo", d.nroVuelo);
-    formData.append("idAerolinea", Math.trunc(d.idAerolinea));
-    formData.append("idPaisProcedencia", Math.trunc(d.idPaisProcedencia));
-    formData.append("fechaArribo", d.fechaArribo);
-    formData.append("idAeropuerto", Math.trunc(d.idAeropuerto));
-    formData.append("viaIngreso", Math.trunc(d.viaIngreso));
+    d.ultimaEscala !== null && formData.append("ultimaEscala", Math.trunc(d.ultimaEscala));
+    d.nroVuelo !== null && formData.append("nroVuelo", d.nroVuelo);
+    d.idAerolinea !== null && formData.append("idAerolinea", Math.trunc(d.idAerolinea));
+    d.idPaisProcedencia !== null && formData.append("idPaisProcedencia", Math.trunc(d.idPaisProcedencia));
+    d.fechaArribo !== null && formData.append("fechaArribo", d.fechaArribo);
+    d.idAeropuerto !== null && formData.append("idAeropuerto", Math.trunc(d.idAeropuerto));
+    d.viaIngreso !== null && formData.append("viaIngreso", Math.trunc(d.viaIngreso));
     // * Persona
     formData.append("menorNoCedulado", parseInt(d.ninioCdulado));
     formData.append("nroHijo", Math.trunc(d.nroHijo));
@@ -87,6 +84,7 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
     d.fechaTomaMuestra.length > 0 && formData.append("fechaTomaMuestra", d.fechaTomaMuestra)
     d.codigoBarra !== null && formData.append("codigoBarras", d.codigoBarra)
     d.observaciones !== null && formData.append("observaciones", d.observaciones)
+    console.log(formData)
     axios.post('http://sistemas.mpps.gob.ve/index.php/api/registro-simple-covid19',
         //axios.post('http://127.0.0.1:8080/suis/web/index.php/api/registro-simple-covid19',
         formData,
@@ -111,17 +109,18 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
                 } else if (r.data.status === 400) {
                     let errors = ''
                     console.log(r.data.errors)
+                    const errorsIndex = Object.keys(r.data.errors)
                     for (let errorsTwo of errorsIndex) {
                         if (r.data.errors[errorsTwo].length > 0) {
                             errors += r.data.errors[errorsTwo][0] + "\n"
                         }
                     }
-                    stopSync()
+                    //stopSync()
                     database.getFicha(setDataGlobal, idUser)
                     setTotalRowsFunc(0)
                     console.log(r.data.status)
                     console.log(r.data.errors)
-                    alert(errors)
+                    alert('Para la cedula ' + d.cedula + '\n'+ errors)
                 } else if (r.data.status === 500) {
                     let errors = ''
                     const errorsIndex = Object.keys(r.data.errors)
@@ -130,12 +129,12 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
                             errors += r.data.errors[errorsTwo][0] + "\n"
                         }
                     }
-                    stopSync()
+                    //stopSync()
                     database.getFicha(setDataGlobal, idUser)
                     setTotalRowsFunc(0)
                     console.log(r.data.status)
                     console.log(r.data.errors)
-                    alert(errors)
+                    alert('Para la cedula ' + d.cedula + '\n'+ errors)
                 } else {
                     let errors = ''
                     const errorsIndex = Object.keys(r.data.errors)
@@ -146,12 +145,12 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
 
                         }
                     }
-                    stopSync()
+                    //stopSync()
                     database.getFicha(setDataGlobal, idUser)
                     setTotalRowsFunc(0)
                     console.log(r.data.status)
                     console.log(r.data.errors)
-                    alert(errors)
+                    alert('Para la cedula ' + d.cedula + '\n'+ errors)
                 }
             } else {
                 stopSync()
@@ -169,7 +168,9 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
                 stopSync()
                 database.getFicha(setDataGlobal, idUser)
                 setTotalRowsFunc(0)
-                alert("Estamos teniaendo errores internos, por favor espere")
+                console.log(e)
+                alert(e);
+                alert("Estamos teniendo errores internos, por favor espere")
             }
 
         })
