@@ -73,7 +73,7 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("peso", obj.peso)
     formData.append("talla", obj.talla)
     formData.append("isComplicacionRecienNacido", obj.isComplicacionRecienNacido ? 1 : 0)
-    obj.complicacionRecienNacido !== null && formData.append("complicacionRecienNacido", obj.complicacionRecienNacido ? 1 : 0)
+    obj.complicacionRecienNacido !== null && formData.append("complicacionRecienNacido", parseInt(obj.complicacionRecienNacido))
     formData.append("realizoPcrRecienNacido", obj.relacionPcr ? 1 : 0)
     obj.resultado !== null && formData.append("resultadoRecienNacido", obj.resultado)
     // * Muestra
@@ -82,17 +82,15 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     obj.fechaTomaMuestra !== null && formData.append("fechaTomaMuestra", obj.fechaTomaMuestra)
     obj.codigoBarra !== null && formData.append("codigoBarras", obj.codigoBarra)
     obj.observaciones !== null && formData.append("observaciones", obj.observaciones)
-    console.log(formData)
-    //axios.post('http://sistemas.mpps.gob.ve/index.php/api/registro-simple-covid19',
-    axios.post('http://127.0.0.1:8080/suis/web/index.php/api/registro-simple-covid19',
+    //console.log(formData)
+    axios.post('http://sistemas.mpps.gob.ve/index.php/api/registro-simple-covid19',
+    //axios.post('http://127.0.0.1:8080/suis/web/index.php/api/registro-simple-covid19',
         formData,
         {
             header: {
                 'Content-Type': 'application/x-www-form-urlencoded'
             }
         }).then(r => {
-            console.log('otra cosa:')
-            console.log(r.data)
             if (r.data.status) {
                 if (r.data.status === 200) {
                     dataSendArr[1] = 'done'
@@ -102,7 +100,6 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
                 }else if(r.data.status === 400) {
                     let  errors = ''
                     const  errorsIndex = Object.keys(r.data.errors)
-                    console.log(r.data.errors)
                     for( let errorsTwo of errorsIndex) {
                         if (r.data.errors[errorsTwo].length > 0) {
                             errors += r.data.errors[errorsTwo][0] + "\n"
@@ -114,7 +111,6 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
                 }else if(r.data.status === 500) {
                     let  errors = ''
                     const  errorsIndex = Object.keys(r.data.errors)
-                    console.log(r.data.errors)
                     for( let errorsTwo of errorsIndex) {
                         if (r.data.errors[errorsTwo].length > 0) {
                             errors += r.data.errors[errorsTwo][0] + "\n"
@@ -126,7 +122,6 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
                 }else {
                     let  errors = ''
                     const  errorsIndex = Object.keys(r.data.errors)
-                    console.log(r.data.errors)
                     for( let errorsTwo of errorsIndex) {
                         if (r.data.errors[errorsTwo].length > 0) {
                             errors += r.data.errors[errorsTwo][0] + "\n"
@@ -141,7 +136,6 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
                 funcSetAvtive(false)
             }
         }).catch(e => {
-            console.warn(e.message);
             if (e.message === "Network Error") {
                 alert("Por favor, revise su conexion e intente de nuevo")
                 dataSendArr[1] = 'processing'

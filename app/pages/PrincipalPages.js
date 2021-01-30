@@ -1,24 +1,63 @@
 import React, { useContext, useEffect, useState } from 'react';
 import {
-    Text, View, ImageBackground, TouchableHighlight, Platform, KeyboardAvoidingView
+    Text, View, ImageBackground, TouchableHighlight, Platform, KeyboardAvoidingView, StyleSheet
 } from "react-native";
 import principal from "../assets/styles/principalStyle";
 import InputSearch from "../components/InputSearch";
 import Paginator from "../components/Paginator";
 import DataTable from "../components/dataTable"
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
-import { faPowerOff } from '@fortawesome/free-solid-svg-icons';
-import {GlobalContext} from '../context/MyContext'
+import { faPowerOff, faCloudUploadAlt } from '@fortawesome/free-solid-svg-icons';
+import { GlobalContext } from '../context/MyContext';
+import { database } from "../db/database"
+import Spinner from 'react-native-loading-spinner-overlay';
+import { syncToApiSuisF } from '../components/form/methods-send/syncToApiSuisF';
 function PrincipalPages({ navigation }) {
-    const gC = useContext(GlobalContext)
+    const gC = useContext(GlobalContext);
+    const [dataBySync, setDataBySync] = useState([]);
+    const [total, setTotal] = useState(0)
+    const [init, setInit] = useState(false)
     const closeSession = () => {
         gC.setIdUser(null)
     }
+    const setDataBySyncFunc = (v) => {
+        setDataBySync(v)
+    }
+    const setTotalRowsFunc = (v) => {
+        setTotal(v)
+    }
+
+    const stopSync = () => {
+        setInit(false)
+    }
+
+    const syncData = () => {
+        const idUser = gC.idUser;
+        database.getFichaBySync(setDataBySyncFunc, idUser, setTotalRowsFunc);
+    }
+    
     useEffect(() => {
         if (gC.idUser === null) {
             navigation.navigate('LoginScreen')
         }
-    }, [gC.idUser])
+        /**
+         * ? en esta seccion del codigo ejecutaremos
+         * * la carga de ls registros para  los de estatus en proceso
+         * ! totalRows los usaremos para el total de registros
+         * ! dataBySync se usuara para almacenar la data de de los registro si guardar en la db del suis
+         */
+            
+            if (total > 0) {
+                setInit(true)
+                dataBySync.map(d => {
+                    syncToApiSuisF.syncToApiSuis(gC.username, gC.password, d, stopSync, setTotalRowsFunc, total, gC.setDataGlobal, gC.idUser);
+                })
+            }else if(total <= 0) {
+                setInit(false)
+            }
+            
+    }, [gC.idUser, total])
+    
     return (
         <KeyboardAvoidingView
             behavior={Platform.OS == "ios" ? "padding" : "height"}
@@ -27,7 +66,7 @@ function PrincipalPages({ navigation }) {
             <View style={principal.bgGroundLight}>
                 <ImageBackground source={require("../assets/images/bgPrincipal.jpg")} style={principal.bgImage}>
                     <View style={principal.btnLogout}>
-                        <TouchableHighlight onPress={() => {navigation.navigate('LoginScreen');closeSession()}}>
+                        <TouchableHighlight onPress={() => { navigation.navigate('LoginScreen'); closeSession() }}>
                             <FontAwesomeIcon icon={faPowerOff} style={{ color: "#ffffff" }} />
                         </TouchableHighlight>
                     </View>
@@ -61,15 +100,19 @@ function PrincipalPages({ navigation }) {
                         <View style={principal.theadTable}>
                             <Text style={principal.theadTableText}>
                                 N
-                                </Text>
+                            </Text>
                             <Text style={principal.theadTableText}>
                                 DATOS DE LA PERSONA
-                                </Text>
+                            </Text>
+                            <View style={principal.btnSync}>
+                                <TouchableHighlight onPress={() => syncData()}>
+                                    <FontAwesomeIcon icon={faCloudUploadAlt} style={{ color: "#ffffff" }} />
+                                </TouchableHighlight>
+                            </View>
                         </View>
                         <DataTable
                             styleInfoTable={principal.styleInfoTable}
                             styleIconTables={principal.styleIconTables}
-                            dataTable={gC.dataGlobal}
                             styeContItemList={principal.contItemList}
                             styleItemList={principal.itemList}
                             styleIconStatusDone={principal.styleIconStatusDone}
@@ -85,7 +128,33 @@ function PrincipalPages({ navigation }) {
                     />
                 </ImageBackground>
             </View>
+            <Spinner
+                visible={init}
+                textContent={'Cargando...'}
+                textStyle={styles.spinnerTextStyle}
+            />
         </KeyboardAvoidingView>
     );
 }
+const styles = StyleSheet.create({
+    spinnerTextStyle: {
+        color: '#FFF'
+    },
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#F5FCFF'
+    },
+    welcome: {
+        fontSize: 20,
+        textAlign: 'center',
+        margin: 10
+    },
+    instructions: {
+        textAlign: 'center',
+        color: '#333333',
+        marginBottom: 5
+    }
+  });
 export default PrincipalPages;

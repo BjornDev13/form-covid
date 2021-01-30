@@ -7,7 +7,7 @@ const tipoExamen = [
     {idexamen: 6, descripcion:'Aspirado Endotraqueal'},
     {idexamen: 7, descripcion:'Tejido Biopsia/Autop'},
     {idexamen: 8, descripcion:'Organos (Pulmon)'},
-    {idexamen: 9, descripcion:'Muestra Rápida'},
+    {idexamen: 9, descripcion:'Sangre (PDR)'},
     {idexamen: 24, descripcion:'Lavado Endotraqueal'},
     {idexamen: 26, descripcion:'Líquido Cefalorraquídeo'},
     {idexamen: 27, descripcion:'Líquido Pleural'},
