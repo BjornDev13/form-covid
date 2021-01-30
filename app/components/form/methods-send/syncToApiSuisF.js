@@ -163,6 +163,7 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
                 stopSync()
                 database.getFicha(setDataGlobal, idUser)
                 setTotalRowsFunc(0)
+                alert(e)
                 alert("Por favor, revise su conexion e intente de nuevo")
             } else {
                 stopSync()
