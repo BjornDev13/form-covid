@@ -81,18 +81,56 @@ const getFicha = (setDataFunc, userId) => {
         (_t, _success) => { console.info("data de la ficha cargada") }
     );
 }
-const updateFicha = (setDataFunc, userId) => {
+/**
+ * 
+ * ? get data ficha with status processing
+ */
+const getFichaBySync = (setDataFunc, userId, setTotalRowsFunc) => {
+    
     db.transaction(
         tx => {
             tx.executeSql(
-                'update covid set userId= ?',
+                'select * from covid where statusSend = "processing" AND userId = ?',
                 [userId],
                 (_, { rows: { _array } }) => {
-                    setDataFunc(_array)
+                    setDataFunc(_array);
+                    setTotalRowsFunc(_array.length);
+                    if (_array.length <= 0) {
+                        alert('No hay datos para sincronizar')
+                    }
                 }
             );
         },
-        (t, error) => { console.log('erro en obtener la ficha') },
+        (t, error) => { console.log('erro en obtener la ficha'); console.error(error, t) },
+        (_t, _success) => {console.info("data de la ficha cargada para sincronizar") }
+    );
+}
+const updateFicha = (statusSend, id) => {
+    db.transaction(
+        tx => {
+            tx.executeSql(
+                'update covid set statusSend= ? WHERE id =?',
+                [statusSend,id],
+                (_, { rows: { _array } }) => {
+                    
+                }
+            );
+        },
+        (t, error) => { console.log('erro en actualizar la ficha'); console.warn(error) },
+        (_t, _success) => { console.info(200) }
+    );
+}
+const updateFichaAll = () => {
+    db.transaction(
+        tx => {
+            tx.executeSql(
+                'update covid set statusSend="processing"',
+                (_, { rows: { _array } }) => {
+                    
+                }
+            );
+        },
+        (t, error) => { console.log('erro en actualizar la ficha'); console.warn(error) },
         (_t, _success) => { console.info(200) }
     );
 }
@@ -305,7 +343,10 @@ export const database = {
     insertUserPermission,
     insertUserRoles,
     getUserPermission,
-    getUserRoles
+    getUserRoles,
+    getFichaBySync,
+    updateFicha,
+    updateFichaAll
 }
 
 function newFunction() {

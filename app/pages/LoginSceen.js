@@ -27,6 +27,8 @@ export default function LoginSceen({ navigation }) {
   useEffect(() => {
     database.setupDatabaseAsync();
     database.setupDatabaseUserAsync();
+    //database.dropDatabaseTablesAsync();
+    //database.updateFichaAll();
   }, []);
 
   /*

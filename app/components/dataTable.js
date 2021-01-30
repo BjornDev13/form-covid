@@ -1,10 +1,16 @@
-import React from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Text, View, FlatList } from "react-native";
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome'
 import { faHourglassStart, faCheckCircle } from '@fortawesome/free-solid-svg-icons';
+import { GlobalContext } from '../context/MyContext';
 function dataTable(props) {
+    const [dataTable, setDataTable] = useState([]);
+    const globaContext = useContext(GlobalContext);
+    useEffect(()=>{
+        setDataTable(globaContext.dataGlobal)
+    }, [globaContext.dataGlobal,dataTable])
     return (
-        <FlatList data={props.dataTable}
+        <FlatList data={dataTable}
             keyExtractor={item => item.id.toString()}
             renderItem={
                 ({ item }) => 
