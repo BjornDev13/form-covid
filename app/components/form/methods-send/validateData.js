@@ -16,7 +16,7 @@ function ValidateData(obj, funcSetAvtive) {
     /**
      * ! Validamos que los campos requeridos existan o no esten vacios
      */
-    if (obj.tipoExamen !== null && obj.nacionalidad !== null && obj.tipoDocumento !== null && obj.primerNombre.length !== null & obj.parroquia !== null) {
+    if (obj.tipoExamen !== null && obj.nacionalidad !== null && obj.tipoDocumento !== null && obj.primerNombre !== null & obj.parroquia !== null) {
         /**
          * ! ahora validamos el tipo de datos que traen
          * ? para eso creamos las variables que nos ayudaran a verificar su tipo de dato
