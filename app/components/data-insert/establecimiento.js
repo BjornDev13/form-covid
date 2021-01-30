@@ -1,4 +1,5 @@
 const establecimiento =[
+    {idestablecimiento: '87699', nombre: 'OSI - OFICINA SANITARIA INTERNACIONAL', idestado: '24', estado:'LA GUAIRA'},
     {idestablecimiento: '13499', nombre: 'CLINICA PANAMERICANA', idestado: '1', estado: 'DISTRITO CAPITAL'},
     {idestablecimiento: '13500', nombre: 'CENTRO DE CIRUGIA ENDOSCOPICA Y MINIMAMENTE INVASIVA VIDAMED C.A', idestado: '1', estado: 'DISTRITO CAPITAL'},
     {idestablecimiento: '13501', nombre: 'CENTRO MEDICO QUIRURGICO VIDAMED C.A', idestado: '1', estado: 'DISTRITO CAPITAL'},
