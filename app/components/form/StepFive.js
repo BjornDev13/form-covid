@@ -72,6 +72,7 @@ function StepFive(props) {
                     style={{ height: 50, width: "100%" }}
                     onValueChange={(itemValue, itemIndex) => {setTipoResultado(itemValue); functionSetResultadoTipoExamen(itemValue)}}
                 >
+                    <Picker.Item label="Seleccione" value={null} />
                     {tipoResultadoVal.filter(t => t.idexamen === tipoExamen).map((v)=> {
                         return <Picker.Item label={v.descripcion} value={v.descripcion} key={v.idresultado} />
                     })}
