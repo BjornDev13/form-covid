@@ -1,6 +1,7 @@
 import axios from 'axios'
 import {database} from "../../../db/database"
 const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser, dataSendArr, funcSetAvtive) => {
+    console.log(obj);
     const formData = new FormData();
     // * Caso
     formData.append("user", obj.username);
@@ -20,7 +21,7 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("nroHijo", parseInt(obj.nroHijo))
     formData.append("idNacionalidad", obj.nacionalidad)
     formData.append("idTipoDocumento", obj.tipoDocumento)
-    obj.cedula !== null && formData.append("cedula", obj.cedula)
+    obj.cedula !== null && formData.append("cedula", parseInt(obj.cedula))
     obj.pasaporte !== null && formData.append("pasaporte", obj.pasaporte)
     obj.primerNombre !== null && formData.append("primerNombre", obj.primerNombre)
     obj.segundoNombre !== null && formData.append("segundoNombre", obj.segundoNombre)
@@ -29,12 +30,12 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("idSexo", obj.sexo)
     formData.append("fechaNacimiento", obj.fechaNacimiento)
     formData.append("edad", obj.edad)
-    formData.append("idParroquia", obj.parroquia)
+    formData.append("idParroquia", parseInt(obj.parroquia))
     // * Direccion
-    formData.append("urbanizacion", obj.zonaIndustrial)
-    formData.append("calle", obj.avenidaCalle)
-    formData.append("casa", obj.casaEdificio)
-    formData.append("piso", obj.pisoPlanta)
+    obj.zonaIndustrial.length > 0 && formData.append("urbanizacion", obj.zonaIndustrial)
+    obj.avenidaCalle.length > 0 && formData.append("calle", obj.avenidaCalle)
+    obj.casaEdificio.length > 0 && formData.append("casa", obj.casaEdificio)
+     obj.pisoPlanta.length > 0 && formData.append("piso", obj.pisoPlanta)
     formData.append("telfMovil", obj.tlf)
     formData.append("telfLocal", obj.tlfHabitacion)
     formData.append("idOcupacion", Math.trunc(obj.ocupacion))
@@ -49,42 +50,43 @@ const sendToApiSuis = (obj, nextStep, functSetStatusSend, setDataGlobal, idUser,
     formData.append("sintomatico",obj.sintomatico)
     formData.append("fechaInicioSintoma", obj.fechaSintoma)
     // * Poblacion Riesgo
-     obj.poblacionRiesgo.map(id => {
-        formData.append("idsPoblacionRiesgo[]", id)
+    obj.poblacionRiesgo.length > 0 && obj.poblacionRiesgo.map(id => {
+        formData.append("idsPoblacionRiesgo[]", parseInt(id))
      })
     // for (const id of obj.poblacionRieso) {
     //     formData.append("idsPoblacionRiesgo[]", id)
     //   }
     
     // * Embarazada
-    formData.append("nroSemanasGestacion", obj.nroSemanasGestacion)
-    formData.append("nroGesta", obj.nroGesta)
-    formData.append("nroPartos", obj.nroPartos)
-    formData.append("nroAbortos", obj.nroAbortos)
-    formData.append("nroCesareas", obj.nroCesareas)
+    parseInt(obj.nroSemanasGestacion) > 0 && formData.append("nroSemanasGestacion", obj.nroSemanasGestacion)
+    parseInt(obj.nroGesta) > 0 &&  formData.append("nroGesta", obj.nroGesta)
+    parseInt(obj.nroPartos) > 0 &&  formData.append("nroPartos", obj.nroPartos)
+    parseInt(obj.nroAbortos) > 0 &&  formData.append("nroAbortos", obj.nroAbortos)
+    parseInt(obj.nroCesareas) > 0 &&  formData.append("nroCesareas", obj.nroCesareas)
     obj.culminacionEmbarazo !== null && formData.append("culminacionEmbarazo", obj.culminacionEmbarazo)
     obj.procedimiento !== null && formData.append("procedimiento", obj.procedimiento)
     formData.append("isComplicacion", obj.isComplicacion ? 1 : 0)
     obj.complicacion !== null && formData.append("complicacion", obj.complicacion)
     // * Recien nacido
-    formData.append("nacimiento", parseInt(obj.nacimiento))
-    formData.append("edadGesta", obj.edadGesta)
-    formData.append("sexoRecienNacido", obj.sexoRecienNacido)
-    formData.append("peso", obj.peso)
-    formData.append("talla", obj.talla)
+    parseInt(obj.nacimiento) > 0 && formData.append("nacimiento", parseInt(obj.nacimiento))
+    parseInt(obj.edadGesta) > 0 && formData.append("edadGesta", obj.edadGesta)
+    obj.sexoRecienNacido !== null && formData.append("sexoRecienNacido", obj.sexoRecienNacido)
+    parseInt(obj.peso) > 0 && formData.append("peso", obj.peso)
+    parseInt(obj.talla) > 0 && formData.append("talla", obj.talla)
     formData.append("isComplicacionRecienNacido", obj.isComplicacionRecienNacido ? 1 : 0)
     obj.complicacionRecienNacido !== null && formData.append("complicacionRecienNacido", parseInt(obj.complicacionRecienNacido))
-    formData.append("realizoPcrRecienNacido", obj.relacionPcr ? 1 : 0)
+    parseInt(obj.relacionPcr) !== 0 && formData.append("realizoPcrRecienNacido", obj.relacionPcr ? 1 : 0)
     obj.resultado !== null && formData.append("resultadoRecienNacido", obj.resultado)
     // * Muestra
     obj.tipoExamen !== null && formData.append("idTipoExamen", parseInt(obj.tipoExamen))
-    obj.resultadoTipoExamen !== null && formData.append("resultado", parseInt(obj.resultadoTipoExamen))
-    obj.fechaTomaMuestra !== null && formData.append("fechaTomaMuestra", obj.fechaTomaMuestra)
+    obj.resultadoTipoExamen !== null && formData.append("resultado", obj.resultadoTipoExamen)
+    obj.fechaTomaMuestra.length > 0 && formData.append("fechaTomaMuestra", obj.fechaTomaMuestra)
     obj.codigoBarra !== null && formData.append("codigoBarras", obj.codigoBarra)
     obj.observaciones !== null && formData.append("observaciones", obj.observaciones)
-    //console.log(formData)
+    console.log(formData)
     axios.post('http://sistemas.mpps.gob.ve/index.php/api/registro-simple-covid19',
     //axios.post('http://127.0.0.1:8080/suis/web/index.php/api/registro-simple-covid19',
+    //24039921
         formData,
         {
             header: {

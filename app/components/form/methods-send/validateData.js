@@ -61,7 +61,7 @@ function ValidateData(obj, funcSetAvtive) {
             */
             else if (obj.tipoDocumento === 1) {
                 if (obj.cedula !== null) {
-                    if (!isNumber(obj.cedula)) {
+                    if (!isNumber(parseInt(obj.cedula))) {
                         hasError = true
                         typeError = valorNoValido
                         when = 'La cedula tiene que ser numerica'

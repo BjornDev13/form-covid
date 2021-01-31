@@ -9,6 +9,7 @@ import { database } from "../../../db/database"
  * @param {*} id id del registro para actualizar en db local
  */
 const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total, setDataGlobal ,idUser) => {
+    console.log(d)
     const formData = new FormData();
     formData.append("user", username);
     formData.append("password", password);
@@ -38,10 +39,10 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
     formData.append("edad", Math.trunc(d.edad))
     formData.append("idParroquia", Math.trunc(d.parroquia))
     // * Direccion
-    formData.append("urbanizacion", d.zonaIndustrial);
-    formData.append("calle", d.avenidaCalle)
-    formData.append("casa", d.casaEdificio)
-    formData.append("piso", d.pisoPlanta)
+    d.zonaIndustrial.length > 0 && formData.append("urbanizacion", d.zonaIndustrial);
+    d.avenidaCalle.length > 0 && formData.append("calle", d.avenidaCalle)
+    d.casaEdificio.length > 0 && formData.append("casa", d.casaEdificio)
+    d.pisoPlanta.length > 0 && formData.append("piso", d.pisoPlanta)
     formData.append("telfMovil", d.tlf)
     formData.append("telfLocal", d.tlfHabitacion)
     formData.append("idOcupacion", Math.trunc(d.ocupacion))
@@ -59,28 +60,28 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
     formData.append("idsPoblacionRiesgo[]", d.poblacionRiesgo)
 
     // * Embarazada
-    formData.append("nroSemanasGestacion", Math.trunc(d.nroSemanasGestacion))
-    formData.append("nroGesta", Math.trunc(d.nroGesta))
-    formData.append("nroPartos", Math.trunc(d.nroPartos))
-    formData.append("nroAbortos", Math.trunc(d.nroAbortos))
-    formData.append("nroCesareas", Math.trunc(d.nroCesareas))
+    Math.trunc(d.nroSemanasGestacion) > 0 && formData.append("nroSemanasGestacion", Math.trunc(d.nroSemanasGestacion))
+     Math.trunc(d.nroGesta) > 0 && formData.append("nroGesta", Math.trunc(d.nroGesta))
+     Math.trunc(d.nroPartos) > 0 && formData.append("nroPartos", Math.trunc(d.nroPartos))
+    Math.trunc(d.nroAbortos) > 0 && formData.append("nroAbortos", Math.trunc(d.nroAbortos))
+    Math.trunc(d.nroCesareas) > 0 && formData.append("nroCesareas", Math.trunc(d.nroCesareas))
     d.culminacionEmbarazo !== null && formData.append("culminacionEmbarazo", d.culminacionEmbarazo)
     d.procedimiento !== null && formData.append("procedimiento", d.procedimiento)
     formData.append("isComplicacion", Math.trunc(d.isComplicacion) ? 1 : 0)
     d.complicacion !== null && formData.append("complicacion", d.complicacion)
     // * Recien nacido
     formData.append("nacimiento", Math.trunc(d.nacimiento))
-    formData.append("edadGesta", Math.trunc(d.edadGesta))
-    formData.append("sexoRecienNacido", Math.trunc(d.sexoRecienNacido))
-    formData.append("peso", Math.trunc(d.peso))
-    formData.append("talla", Math.trunc(d.talla));
+    Math.trunc(d.edadGesta) !== 0 && formData.append("edadGesta", Math.trunc(d.edadGesta))
+    Math.trunc(d.sexoRecienNacido) > 0 && formData.append("sexoRecienNacido", Math.trunc(d.sexoRecienNacido))
+    Math.trunc(d.peso) > 0 && formData.append("peso", Math.trunc(d.peso))
+    Math.trunc(d.talla) > 0 && formData.append("talla", Math.trunc(d.talla));
     formData.append("isComplicacionRecienNacido", Math.trunc(d.isComplicacionRecienNacido) ? 1 : 0)
     d.complicacionRecienNacido !== null && formData.append("complicacionRecienNacido", Math.trunc(d.complicacionRecienNacido));
     formData.append("realizoPcrRecienNacido", Math.trunc(d.relacionPcr))
     d.resultado !== null && formData.append("resultadoRecienNacido", d.resultado)
     // * Muestra
     d.tipoExamen !== null && formData.append("idTipoExamen", Math.trunc(d.tipoExamen))
-    d.resultadoT !== null && formData.append("resultado", Math.trunc(d.resultadoT))
+    d.resultadoT !== null && formData.append("resultado", d.resultadoT)
     d.fechaTomaMuestra.length > 0 && formData.append("fechaTomaMuestra", d.fechaTomaMuestra)
     d.codigoBarra !== null && formData.append("codigoBarras", d.codigoBarra)
     d.observaciones !== null && formData.append("observaciones", d.observaciones)

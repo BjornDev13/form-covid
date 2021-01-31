@@ -83,7 +83,7 @@ function Form({ navigation }) {
     const [complicacion, setComplicacion] = useState(null);
     const [nacimiento, setNacimiento] = useState(0);
     const [edadGesta, setEdadGesta] =  useState(0);
-    const [sexoRecienNacido, setSexoRecienNacido] = useState(1);
+    const [sexoRecienNacido, setSexoRecienNacido] = useState(null);
     const [peso, setPeso] =  useState(0);
     const [talla, setTalla] =  useState(0);
     const [isComplicacionRecienNacido, setIsComplicacionRecienNacido] = useState(false);
@@ -373,8 +373,8 @@ function Form({ navigation }) {
 
     const dataSend = {
         idUser:gC.idUser, username:gC.username, password:gC.password, statusSend:statusSend, nroFicha:nroFicha, fechaElaboracion:fechaElaboracion, 
-        estSalud:parseInt(estSalud), ninioCdulado:ninioCdulado, nroHijo:parseInt(nroHijo), nacionalidad:nacionalidad, 
-        tipoDocumento:tipoDocumento, cedula:parseInt(cedula), pasaporte:pasaporte, primerNombre:primerNombre, 
+        estSalud:parseInt(estSalud), ninioCdulado:ninioCdulado, nroHijo:nroHijo, nacionalidad:nacionalidad, 
+        tipoDocumento:tipoDocumento, cedula:cedula, pasaporte:pasaporte, primerNombre:primerNombre, 
         segundoNombre:segundoNombre, primerApellido:primerApellido, 
         segundoApellido:segundoApellido, sexo:sexo, fechaNacimiento:fechaNacimiento, 
         edad:parseInt(edad), estado:estado, municipio:municipio, parroquia:parroquia, 
@@ -385,20 +385,20 @@ function Form({ navigation }) {
         nombreRepresentante:nombreRepresentante, estadoLugarAtencion:estadoLugarAtencion, 
         municipioLugarAtencion:municipioLugarAtencion, 
         parroquiaLugarAtencion:parroquiaLugarAtencion, medico:medico, sintomatico:parseInt(sintomatico), 
-        fechaSintoma:fechaSintoma, poblacionRiesgo:poblacionRiesgo.map(p=> parseInt(p)), 
-        nroSemanasGestacion:parseInt(nroSemanasGestacion), nroGesta:parseInt(nroGesta),
-        nroPartos:parseInt(nroPartos), nroAbortos:parseInt(nroAbortos), nroCesareas:parseInt(nroCesareas), 
+        fechaSintoma:fechaSintoma, poblacionRiesgo:poblacionRiesgo.map(p=> p), 
+        nroSemanasGestacion:nroSemanasGestacion, nroGesta:nroGesta,
+        nroPartos:nroPartos, nroAbortos:nroAbortos, nroCesareas:nroCesareas, 
         culminacionEmbarazo:culminacionEmbarazo, 
         procedimiento:procedimiento, isComplicacion:isComplicacion,
-        complicacion:complicacion, nacimiento:nacimiento, edadGesta:parseInt(edadGesta), sexoRecienNacido:sexoRecienNacido, peso:parseInt(peso), talla:parseInt(talla), isComplicacionRecienNacido:isComplicacionRecienNacido,
+        complicacion:complicacion, nacimiento:nacimiento, edadGesta:edadGesta, sexoRecienNacido:sexoRecienNacido, peso:peso, talla:talla, isComplicacionRecienNacido:isComplicacionRecienNacido,
         complicacionRecienNacido:complicacionRecienNacido, relacionPcr:relacionPcr, resultado:resultado, tipoExamen:tipoExamen, resultadoTipoExamen:resultadoTipoExamen, fechaTomaMuestra:fechaTomaMuestra, codigoBarra:codigoBarra, observaciones:observaciones,
-        ultimaEscala: parseInt(ultimaEscala),
-        nroVuelo: parseInt(nroVuelo),
-        idAerolinea: parseInt(idAerolinea),
-        idPaisProcedencia: parseInt(idPaisProcedencia),
+        ultimaEscala: ultimaEscala,
+        nroVuelo: nroVuelo,
+        idAerolinea: idAerolinea,
+        idPaisProcedencia: idPaisProcedencia,
         fechaArribo: fechaArribo,
-        idAeropuerto: parseInt(idAeropuerto),
-        viaIngreso: parseInt(viaIngreso),
+        idAeropuerto: idAeropuerto,
+        viaIngreso: viaIngreso,
     };
     const dataSendArr = 
     [
