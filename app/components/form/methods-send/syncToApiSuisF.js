@@ -9,7 +9,7 @@ import { database } from "../../../db/database"
  * @param {*} id id del registro para actualizar en db local
  */
 const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total, setDataGlobal ,idUser) => {
-    console.log(d)
+    //console.log(d)
     const formData = new FormData();
     formData.append("user", username);
     formData.append("password", password);
@@ -57,7 +57,7 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
     formData.append("sintomatico", Math.trunc(d.sintomatico))
     d.fechaSintoma.length > 0 && formData.append("fechaInicioSintoma", d.fechaSintoma)
     // * Poblacion Riesgo
-    formData.append("idsPoblacionRiesgo[]", d.poblacionRiesgo)
+    d.poblacionRiesgo.length > 0 && formData.append("idsPoblacionRiesgo[]", Math.trunc(d.poblacionRiesgo))
 
     // * Embarazada
     Math.trunc(d.nroSemanasGestacion) > 0 && formData.append("nroSemanasGestacion", Math.trunc(d.nroSemanasGestacion))
