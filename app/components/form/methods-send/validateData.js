@@ -41,21 +41,21 @@ function ValidateData(obj, funcSetAvtive) {
                     funcSetAvtive(false)
                 }
             }
-            /**
-             * ! verificamos nro de telefono
-             */
-            else if (obj.tlfHabitacion < 11 || obj.tlfHabitacion > 11) {
-                hasError = true
-                typeError = valorNoValido
-                when = 'El Nro de telefono debe contener 11 caracteres'
-                funcSetAvtive(false)
-            }
-            else if (obj.tlf < 11 || obj.tlf > 11) {
-                hasError = true
-                typeError = valorNoValido
-                when = 'El Nro de telefono debe contener 11 caracteres'
-                funcSetAvtive(false)
-            }
+            // /**
+            //  * ! verificamos nro de telefono
+            //  */
+            // else if (obj.tlfHabitacion < 11 || obj.tlfHabitacion > 11) {
+            //     hasError = true
+            //     typeError = valorNoValido
+            //     when = 'El Nro de telefono debe contener 11 caracteres'
+            //     funcSetAvtive(false)
+            // }
+            // else if (obj.tlf < 11 || obj.tlf > 11) {
+            //     hasError = true
+            //     typeError = valorNoValido
+            //     when = 'El Nro de telefono debe contener 11 caracteres'
+            //     funcSetAvtive(false)
+            // }
             /**
             * ! verificamos la cedula o el pasaporte
             */
