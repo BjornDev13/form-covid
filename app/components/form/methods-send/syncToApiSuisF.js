@@ -85,9 +85,9 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
     d.fechaTomaMuestra.length > 0 && formData.append("fechaTomaMuestra", d.fechaTomaMuestra)
     d.codigoBarra !== null && formData.append("codigoBarras", d.codigoBarra)
     d.observaciones !== null && formData.append("observaciones", d.observaciones)
-    console.log(formData)
-    axios.post('http://sistemas.mpps.gob.ve/index.php/api/registro-simple-covid19',
-        //axios.post('http://127.0.0.1:8080/suis/web/index.php/api/registro-simple-covid19',
+    console.log('data a enviar',formData)
+        axios.post('http://sistemas.mpps.gob.ve/index.php/api/registro-simple-covid19',
+        //axios.post('http://127.0.0.1/suis/web/index.php/api/registro-simple-covid19',
         formData,
         {
             header: {
@@ -143,7 +143,6 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
                     for (let errorsTwo of errorsIndex) {
                         if (r.data.errors[errorsTwo].length > 0) {
                             errors += r.data.errors[errorsTwo][0] + "\n"
-
                         }
                     }
                     //stopSync()
@@ -159,6 +158,7 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
                 setTotalRowsFunc(0)
                 alert(r.data)
             }
+            stopSync()
         }).catch(e => {
             if (e.message === "Network Error") {
                 stopSync()
@@ -171,10 +171,8 @@ const syncToApiSuis = (username, password, d, stopSync, setTotalRowsFunc, total,
                 database.getFicha(setDataGlobal, idUser)
                 setTotalRowsFunc(0)
                 console.log(e)
-                alert(e);
                 alert("Estamos teniendo errores internos, por favor espere")
             }
-
         })
 }
 export const syncToApiSuisF = {

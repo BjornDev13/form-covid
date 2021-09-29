@@ -1,13 +1,13 @@
 import React, { useContext, useEffect, useState } from 'react';
 import {
-    Text, View, ImageBackground, TouchableHighlight, Platform, KeyboardAvoidingView, StyleSheet
+    Text, View, ImageBackground, TouchableHighlight, Platform, KeyboardAvoidingView, StyleSheet, Alert
 } from "react-native";
 import principal from "../assets/styles/principalStyle";
 import InputSearch from "../components/InputSearch";
 import Paginator from "../components/Paginator";
 import DataTable from "../components/dataTable"
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
-import { faPowerOff, faCloudUploadAlt } from '@fortawesome/free-solid-svg-icons';
+import { faPowerOff, faCloudUploadAlt, faCloudDownloadAlt } from '@fortawesome/free-solid-svg-icons';
 import { GlobalContext } from '../context/MyContext';
 import { database } from "../db/database"
 import Spinner from 'react-native-loading-spinner-overlay';
@@ -36,31 +36,39 @@ function PrincipalPages({ navigation }) {
         const idUser = gC.idUser;
         database.getFichaBySync(setDataBySyncFunc, idUser, setTotalRowsFunc);
     }
+
+    const runSync = () => {
+        if (total > 0) {
+            dataBySync.map((d) => {
+                syncToApiSuisF.syncToApiSuis(gC.username, gC.password, d, stopSync, setTotalRowsFunc, total, gC.setDataGlobal, gC.idUser, setErrorsSync, errorsSync);
+            })
+            setInit(false)
+        }else if(total <= 0) {
+            setInit(false)
+            if (errorsSync.length > 0) {
+                alert(errorsSync)
+            }
+        }
+    }
+    const createTwoButtonAlert = () =>
+    Alert.alert(
+      "Sincronizar datos",
+      "Esta seguro que deseea sincronizar los datos existentes en su dispositivo?",
+      [
+        {
+          text: "Cancel",
+          onPress: () => console.log("Cancel Pressed"),
+          style: "cancel"
+        },
+        { text: "OK", onPress: () => {setInit(true); runSync()} }
+      ]
+    );
     
     useEffect(() => {
         if (gC.idUser === null) {
             navigation.navigate('LoginScreen')
         }
-        /**
-         * ? en esta seccion del codigo ejecutaremos
-         * * la carga de ls registros para  los de estatus en proceso
-         * ! totalRows los usaremos para el total de registros
-         * ! dataBySync se usuara para almacenar la data de de los registro si guardar en la db del suis
-         */
-            
-            if (total > 0) {
-                setInit(true)
-                dataBySync.map(d => {
-                    syncToApiSuisF.syncToApiSuis(gC.username, gC.password, d, stopSync, setTotalRowsFunc, total, gC.setDataGlobal, gC.idUser, setErrorsSync, errorsSync);
-                })
-            }else if(total <= 0) {
-                setInit(false)
-                if (errorsSync.length > 0) {
-                    alert(errorsSync)
-                }
-            }
-            
-    }, [gC.idUser, total, errorsSync])
+    }, [gC.idUser])
     
     return (
         <KeyboardAvoidingView
@@ -108,11 +116,21 @@ function PrincipalPages({ navigation }) {
                             <Text style={principal.theadTableText}>
                                 DATOS DE LA PERSONA
                             </Text>
-                            <View style={principal.btnSync}>
-                                <TouchableHighlight onPress={() => syncData()}>
-                                    <FontAwesomeIcon icon={faCloudUploadAlt} style={{ color: "#ffffff" }} />
-                                </TouchableHighlight>
-                            </View>
+                            <TouchableHighlight style={{marginLeft: 'auto'}} onPress={() => syncData()}>
+                                <View style={principal.btnSync}>
+                                    <FontAwesomeIcon icon={faCloudDownloadAlt} style={{ color: "#ffffff" }} />
+                                </View>
+                            </TouchableHighlight>
+                            {
+                                (total > 0) && (
+                                    <TouchableHighlight style={{marginLeft: 10}} onPress={() => createTwoButtonAlert()}>
+                                        <View style={principal.btnSendDataSync}>
+                                            <FontAwesomeIcon icon={faCloudUploadAlt} style={{ color: "#ffffff" }} />
+                                        </View>
+                                    </TouchableHighlight>
+                                )
+                            }
+                            
                         </View>
                         <DataTable
                             styleInfoTable={principal.styleInfoTable}

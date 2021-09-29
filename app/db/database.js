@@ -93,10 +93,13 @@ const getFichaBySync = (setDataFunc, userId, setTotalRowsFunc) => {
                 'select * from covid where statusSend = "processing" AND userId = ?',
                 [userId],
                 (_, { rows: { _array } }) => {
+                    alert('Los datos estan listos para ser sincronizados')
                     setDataFunc(_array);
                     setTotalRowsFunc(_array.length);
                     if (_array.length <= 0) {
                         alert('No hay datos para sincronizar')
+                        setDataFunc([]);
+                        setTotalRowsFunc(0);
                     }
                 }
             );

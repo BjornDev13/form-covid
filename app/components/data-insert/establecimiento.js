@@ -1,4 +1,5 @@
 const establecimiento =[
+    {idestablecimiento: '88245', nombre: 'AMB. PETRA MARIA MARCANO', idestado: '25', estado: 'DEPENDENCIAS FEDERALES'},
     {idestablecimiento: '87699', nombre: 'OSI - OFICINA SANITARIA INTERNACIONAL', idestado: '24', estado:'LA GUAIRA'},
     {idestablecimiento: '13499', nombre: 'CLINICA PANAMERICANA', idestado: '1', estado: 'DISTRITO CAPITAL'},
     {idestablecimiento: '87704', nombre: 'Hospital Intermedio de Campaña "Poliedro de Caracas"', idestado: '1', estado: 'DISTRITO CAPITAL'},
